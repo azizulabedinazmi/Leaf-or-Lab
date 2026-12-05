@@ -17,3 +17,7 @@ paper/*.synctex.gz
 
 # keep results
 !results/
+
+# notebook copies made at push time
+kaggle/kernels/*/*.ipynb
+kaggle/outputs/

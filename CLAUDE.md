@@ -2,8 +2,14 @@
 
 ## Code
 - Experiments are **Jupyter notebooks only** (`notebooks/NN_name.ipynb`). Do not create `.py` modules or scripts.
-- Run notebooks in place so outputs are saved in the notebook:
-  `.\.venv\Scripts\jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/<nb>.ipynb`
+- **Notebooks run on Kaggle**, not on this PC. Each notebook has a folder in `kaggle/kernels/` with its
+  `kernel-metadata.json`: CPU when no GPU is needed (00), T4 GPU (`--accelerator NvidiaTeslaT4`) otherwise.
+  Push in order (later notebooks read earlier notebooks' outputs via `kernel_sources`), wait for each to finish,
+  watch for long queues, and pull result files into `kaggle/outputs/`. GPU notebooks start with
+  `assert torch.cuda.is_available()` so they fail fast instead of silently running on CPU.
+- Kernels stay **private** until the project is finished (see RESEARCH_PLAN step 7).
+- The same notebooks also run locally (VS Code, kernel `.venv`): a shared first cell detects Kaggle vs local.
+  Manifests store paths relative to each dataset root.
 - Use `python -m uv` (the bare `uv` command is broken on this machine).
 - Every reported number uses the leak-free `split_grouped` split unless a cell explicitly compares against `split_random`.
 - Result tables go to `results/*.csv`; checkpoints to `runs/` (not committed).

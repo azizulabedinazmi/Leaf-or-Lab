@@ -17,8 +17,9 @@ leaf mask. Full plan and go/no-go rules: [RESEARCH_PLAN.md](RESEARCH_PLAN.md).
 | [04_severity](notebooks/04_severity.ipynb) | **Study 4** — label-free lesion-area severity | outline |
 | [05_vlm_zeroshot](notebooks/05_vlm_zeroshot.ipynb) | **Study 5** — CLIP/SigLIP zero-shot vs fine-tuned | outline |
 
-All experiments live in notebooks that are executed in place, so the outputs you see on GitHub are the real run.
-Result tables are also saved to `results/`.
+All experiments live in notebooks. They run on Kaggle (00 on CPU, 01–02 on a T4 GPU); Kaggle settings are in
+[`kaggle/kernels/`](kaggle/kernels) and pulled result files land in `kaggle/outputs/`. The same notebooks also run
+locally.
 
 ## Setup
 

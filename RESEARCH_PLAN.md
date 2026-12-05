@@ -36,7 +36,10 @@ companion papers, depending on how strong the results are.
    PlantDoc zero-shot without losing > 1 point on PlantVillage test.
 4. **Studies 3, 5** (cheap — reuse trained models).
 5. **Study 4** (needs ~300 hand labels — schedule last).
-6. **Paper** in the author's preprint LaTeX format; repo release with scripts that regenerate every table.
+6. **Paper** in the author's preprint LaTeX format; repo release with notebooks that regenerate every table.
+7. **Kaggle release (after everything is finished):** every notebook as a public Kaggle notebook with a capitalized
+   title, plus a public Kaggle dataset of the derived data. A `kaggle/` folder in the repo holds the Kaggle metadata and
+   maps each GitHub notebook to its Kaggle notebook; the README links to Kaggle and Kaggle links back to GitHub.
 
 ## Before committing weeks: novelty check
 
