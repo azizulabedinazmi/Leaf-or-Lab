@@ -1,0 +1,15 @@
+{
+  "id": "azizulabedinazmi/leaf-or-lab-03-field-gap",
+  "title": "Leaf Or Lab 03 Field Gap",
+  "code_file": "03_field_gap.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["abdallahalidev/plantvillage-dataset"],
+  "competition_sources": [],
+  "kernel_sources": ["azizulabedinazmi/leaf-or-lab-00-data", "azizulabedinazmi/leaf-or-lab-01-leakage-splits", "azizulabedinazmi/leaf-or-lab-02-shortcut-go-no-go"],
+  "model_sources": []
+}
