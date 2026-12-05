@@ -12,10 +12,15 @@ leaf mask. Full plan and go/no-go rules: [RESEARCH_PLAN.md](RESEARCH_PLAN.md).
 |---|---|---|
 | [00_data](notebooks/00_data.ipynb) | Download PlantVillage + PlantDoc, align color/grayscale/segmented, map PlantDoc classes | runnable |
 | [01_leakage_splits](notebooks/01_leakage_splits.ipynb) | **Study 2** — near-duplicate groups, leaky vs leak-free splits | runnable |
-| [02_shortcut_gonogo](notebooks/02_shortcut_gonogo.ipynb) | **Study 1** — counterfactual background test, go/no-go | runnable |
-| [03_openset](notebooks/03_openset.ipynb) | **Study 3** — unseen-disease detection | outline |
-| [04_severity](notebooks/04_severity.ipynb) | **Study 4** — label-free lesion-area severity | outline |
-| [05_vlm_zeroshot](notebooks/05_vlm_zeroshot.ipynb) | **Study 5** — CLIP/SigLIP zero-shot vs fine-tuned | outline |
+| [02_shortcut_gonogo](notebooks/02_shortcut_gonogo.ipynb) | **Study 1** — counterfactual background test, go/no-go | done: WEAK (background swap −3.3 pts) |
+| [03_field_gap](notebooks/03_field_gap.ipynb) | **Main study** — what breaks models in the field: diagnosis, training fixes, DINOv2 | running |
+| [04_openset](notebooks/04_openset.ipynb) | Unseen-disease detection | outline |
+| [05_severity](notebooks/05_severity.ipynb) | Label-free lesion-area severity | outline |
+| [06_vlm_zeroshot](notebooks/06_vlm_zeroshot.ipynb) | CLIP/SigLIP zero-shot vs fine-tuned | outline |
+
+**First results (1 seed):** a ResNet-50 reaches 99.5% on the leak-free lab test but only 27.0% on PlantDoc field
+photos. Swapping the lab background costs just 3.3 points, so the background is not the main cause; see
+[RESEARCH_PLAN.md](RESEARCH_PLAN.md) for the full table and the pivot.
 
 All experiments live in notebooks. They run on Kaggle (00 on CPU, 01–02 on a T4 GPU); Kaggle settings are in
 [`kaggle/kernels/`](kaggle/kernels) and pulled result files land in `kaggle/outputs/`. The same notebooks also run
