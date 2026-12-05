@@ -1,0 +1,15 @@
+{
+  "id": "azizulabedinazmi/leaf-or-lab-01-leakage-splits",
+  "title": "Leaf Or Lab 01 Leakage Splits",
+  "code_file": "01_leakage_splits.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["abdallahalidev/plantvillage-dataset"],
+  "competition_sources": [],
+  "kernel_sources": ["azizulabedinazmi/leaf-or-lab-00-data"],
+  "model_sources": []
+}
