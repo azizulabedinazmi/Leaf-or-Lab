@@ -1,0 +1,363 @@
+[{"stream_name":"stderr","time":12.574925604,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.574971862,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.574977539,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.574981358,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.314350394,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.314381042,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.314389626,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.314392443,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.759290367,"data":"Kaggle | outputs -\u003e /kaggle/working\n"}
+,{"stream_name":"stderr","time":41.658796552,"data":"Cloning into '/tmp/_plantdoc_git'...\n"}
+,{"stream_name":"stderr","time":41.861794122,"data":"Cloning into '/tmp/_plantdoc_git'...\n"}
+,{"stream_name":"stderr","time":41.861845125,"data":"\n"}
+,{"stream_name":"stderr","time":41.861852746,"data":"Cloning into '/tmp/_plantdoc_git'...\n"}
+,{"stream_name":"stdout","time":108.240496598,"data":"Tesla T4 | 38536 train 7680 test 2578 field\n"}
+,{"stream_name":"stderr","time":108.92164787,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":108.921675759,"data":"\n"}
+,{"stream_name":"stderr","time":108.921683338,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":118.163712002,"data":"loaded baseline from notebook 02\n"}
+,{"stream_name":"stdout","time":1538.950654945,"data":"{'model': 'baseline', 'lab_test': 0.99453125, 'lab_grayscale': 0.5782552083333333, 'lab_white_balance_3': 0.8013333333333333, 'lab_small_leaf_3': 0.4746666666666667, 'field_mapped': 0.27036462373933284, 'field_mapped_grayworld': 0.23118696664080682}\n"}
+,{"stream_name":"stdout","time":1910.825784314,"data":"resnet50_strong_colour epoch 0: loss 1.959 (372s)\n"}
+,{"stream_name":"stdout","time":2098.195958559,"data":"resnet50_strong_colour epoch 1: loss 0.840 (187s)\n"}
+,{"stream_name":"stdout","time":2285.462608189,"data":"resnet50_strong_colour epoch 2: loss 0.779 (187s)\n"}
+,{"stream_name":"stdout","time":2471.520123774,"data":"resnet50_strong_colour epoch 3: loss 0.753 (186s)\n"}
+,{"stream_name":"stdout","time":2659.970803159,"data":"resnet50_strong_colour epoch 4: loss 0.745 (188s)\n"}
+,{"stream_name":"stdout","time":2940.250987432,"data":"{'model': 'strong_colour', 'lab_test': 0.9884114583333333, 'lab_grayscale': 0.9552083333333333, 'lab_white_balance_3': 0.9726666666666667, 'lab_small_leaf_3': 0.32133333333333336, 'field_mapped': 0.28937160589604344, 'field_mapped_grayworld': 0.2719162141194725}\n"}
+,{"stream_name":"stdout","time":3891.740079636,"data":"resnet50_bg_randomization epoch 0: loss 1.871 (951s)\n"}
+,{"stream_name":"stdout","time":4538.887969625,"data":"resnet50_bg_randomization epoch 1: loss 0.779 (647s)\n"}
+,{"stream_name":"stdout","time":5121.313183821,"data":"resnet50_bg_randomization epoch 2: loss 0.734 (582s)\n"}
+,{"stream_name":"stdout","time":5667.410030896,"data":"resnet50_bg_randomization epoch 3: loss 0.718 (546s)\n"}
+,{"stream_name":"stdout","time":6215.934299371,"data":"resnet50_bg_randomization epoch 4: loss 0.710 (548s)\n"}
+,{"stream_name":"stdout","time":6498.25073524,"data":"{'model': 'bg_randomization', 'lab_test': 0.9908854166666666, 'lab_grayscale': 0.6123697916666667, 'lab_white_balance_3': 0.8173333333333334, 'lab_small_leaf_3': 0.488, 'field_mapped': 0.2959658650116369, 'field_mapped_grayworld': 0.2719162141194725}\n"}
+,{"stream_name":"stderr","time":6554.01208815,"data":"Exception ignored in: \n"}
+,{"stream_name":"stderr","time":6554.017874559,"data":"Exception ignored in: \u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6554.025068499,"data":"\u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6554.025091977,"data":"\n"}
+,{"stream_name":"stderr","time":6554.025098253,"data":"\n"}
+,{"stream_name":"stderr","time":6554.030427453,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6554.030445746,"data":"\n"}
+,{"stream_name":"stderr","time":6554.030451639,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6554.037990587,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6554.038012045,"data":"\n"}
+,{"stream_name":"stderr","time":6554.038019151,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6554.046925078,"data":"    \n"}
+,{"stream_name":"stderr","time":6554.051317689,"data":"    self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6554.059384387,"data":"self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6554.059399334,"data":"\n"}
+,{"stream_name":"stderr","time":6554.059404525,"data":"\n"}
+,{"stream_name":"stderr","time":6554.066857814,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6554.066873918,"data":"\n"}
+,{"stream_name":"stderr","time":6554.068011062,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6554.072019942,"data":"    \n"}
+,{"stream_name":"stderr","time":6554.080731021,"data":"    if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6554.086537542,"data":"if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6554.086554816,"data":"\n"}
+,{"stream_name":"stderr","time":6554.086560627,"data":"\n"}
+,{"stream_name":"stderr","time":6554.095012771,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6554.095029282,"data":"\n"}
+,{"stream_name":"stderr","time":6554.095034992,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6554.103013544,"data":"    \n"}
+,{"stream_name":"stderr","time":6554.110444055,"data":"    assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6554.115929489,"data":"assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6554.115946337,"data":"\n"}
+,{"stream_name":"stderr","time":6554.115951674,"data":"\n"}
+,{"stream_name":"stderr","time":6554.124778171,"data":"AssertionError\n"}
+,{"stream_name":"stderr","time":6554.128219936,"data":"AssertionError: \n"}
+,{"stream_name":"stderr","time":6554.131311216,"data":": can only test a child process\n"}
+,{"stream_name":"stderr","time":6554.137918983,"data":"can only test a child process\n"}
+,{"stream_name":"stderr","time":6554.137937101,"data":"\n"}
+,{"stream_name":"stderr","time":6554.137942678,"data":"\n"}
+,{"stream_name":"stderr","time":6554.153169375,"data":"Exception ignored in: \n"}
+,{"stream_name":"stderr","time":6554.157787838,"data":"Exception ignored in: \u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6554.163442341,"data":"\u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6554.163460067,"data":"\n"}
+,{"stream_name":"stderr","time":6554.163464653,"data":"\n"}
+,{"stream_name":"stderr","time":6554.168318433,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6554.168333391,"data":"\n"}
+,{"stream_name":"stderr","time":6554.168337665,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6554.174933298,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6554.174950183,"data":"\n"}
+,{"stream_name":"stderr","time":6554.174955195,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6554.182392757,"data":"    \n"}
+,{"stream_name":"stderr","time":6554.189860549,"data":"    self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6554.19316766,"data":"self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6554.193182911,"data":"\n"}
+,{"stream_name":"stderr","time":6554.193186944,"data":"\n"}
+,{"stream_name":"stderr","time":6554.203275769,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6554.203292046,"data":"\n"}
+,{"stream_name":"stderr","time":6554.203296201,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6554.204228521,"data":"    \n"}
+,{"stream_name":"stderr","time":6554.209907123,"data":"    if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6554.218398986,"data":"if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6554.218417052,"data":"\n"}
+,{"stream_name":"stderr","time":6554.218421961,"data":"\n"}
+,{"stream_name":"stderr","time":6554.225229195,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6554.225247625,"data":"\n"}
+,{"stream_name":"stderr","time":6554.225252772,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6554.226752055,"data":"    \n"}
+,{"stream_name":"stderr","time":6554.232846461,"data":"    assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6554.234781831,"data":"assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6554.234798694,"data":"\n"}
+,{"stream_name":"stderr","time":6554.237052001,"data":"\n"}
+,{"stream_name":"stderr","time":6554.242620666,"data":"AssertionError\n"}
+,{"stream_name":"stderr","time":6554.249031484,"data":"AssertionError: \n"}
+,{"stream_name":"stderr","time":6554.250283862,"data":": can only test a child process\n"}
+,{"stream_name":"stderr","time":6554.256559986,"data":"can only test a child process\n"}
+,{"stream_name":"stderr","time":6554.256578346,"data":"\n"}
+,{"stream_name":"stderr","time":6554.256626835,"data":"\n"}
+,{"stream_name":"stderr","time":6557.938058274,"data":"Exception ignored in: \n"}
+,{"stream_name":"stderr","time":6557.946671428,"data":"Exception ignored in: \u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6557.949345941,"data":"\u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6557.949362621,"data":"\n"}
+,{"stream_name":"stderr","time":6557.949514688,"data":"\n"}
+,{"stream_name":"stderr","time":6557.950866789,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6557.95088416,"data":"\n"}
+,{"stream_name":"stderr","time":6557.951088979,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6557.954300047,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6557.954319013,"data":"\n"}
+,{"stream_name":"stderr","time":6557.954589372,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6557.957317754,"data":"    \n"}
+,{"stream_name":"stderr","time":6557.962930878,"data":"    self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6557.963442742,"data":"self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6557.963456885,"data":"\n"}
+,{"stream_name":"stderr","time":6557.964177709,"data":"\n"}
+,{"stream_name":"stderr","time":6557.967243541,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6557.967260218,"data":"\n"}
+,{"stream_name":"stderr","time":6557.967859475,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6557.969244207,"data":"    \n"}
+,{"stream_name":"stderr","time":6557.973237082,"data":"    if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6557.977249485,"data":"if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6557.977266193,"data":"\n"}
+,{"stream_name":"stderr","time":6557.97876914,"data":"\n"}
+,{"stream_name":"stderr","time":6557.981492716,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6557.981508635,"data":"\n"}
+,{"stream_name":"stderr","time":6557.981676255,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6557.982953415,"data":"    \n"}
+,{"stream_name":"stderr","time":6557.986385006,"data":"    assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6557.990805479,"data":"assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6557.99082204,"data":"\n"}
+,{"stream_name":"stderr","time":6557.99168107,"data":"\n"}
+,{"stream_name":"stderr","time":6557.993253982,"data":"AssertionError\n"}
+,{"stream_name":"stderr","time":6557.996128552,"data":"AssertionError: \n"}
+,{"stream_name":"stderr","time":6557.99804589,"data":": can only test a child process\n"}
+,{"stream_name":"stderr","time":6557.999603859,"data":"can only test a child process\n"}
+,{"stream_name":"stderr","time":6557.999619492,"data":"\n"}
+,{"stream_name":"stderr","time":6557.999769076,"data":"\n"}
+,{"stream_name":"stderr","time":6558.004908409,"data":"Exception ignored in: \n"}
+,{"stream_name":"stderr","time":6558.009099602,"data":"Exception ignored in: \u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6558.011859157,"data":"\u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6558.011875542,"data":"\n"}
+,{"stream_name":"stderr","time":6558.012392567,"data":"\n"}
+,{"stream_name":"stderr","time":6558.01569716,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6558.015746535,"data":"\n"}
+,{"stream_name":"stderr","time":6558.016142933,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6558.019332303,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6558.019348158,"data":"\n"}
+,{"stream_name":"stderr","time":6558.019762702,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6558.022674657,"data":"    \n"}
+,{"stream_name":"stderr","time":6558.024655815,"data":"    self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6558.02818849,"data":"self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6558.028205499,"data":"\n"}
+,{"stream_name":"stderr","time":6558.028393754,"data":"\n"}
+,{"stream_name":"stderr","time":6558.031262105,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6558.031278866,"data":"\n"}
+,{"stream_name":"stderr","time":6558.03156364,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6558.034080533,"data":"    \n"}
+,{"stream_name":"stderr","time":6558.037886353,"data":"    if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6558.0434784,"data":"if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6558.043522373,"data":"\n"}
+,{"stream_name":"stderr","time":6558.04695948,"data":"\n"}
+,{"stream_name":"stderr","time":6558.04826885,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6558.048285889,"data":"\n"}
+,{"stream_name":"stderr","time":6558.049205472,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6558.050431546,"data":"    \n"}
+,{"stream_name":"stderr","time":6558.051853676,"data":"    assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6558.053753695,"data":"assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6558.053769269,"data":"\n"}
+,{"stream_name":"stderr","time":6558.054109842,"data":"\n"}
+,{"stream_name":"stderr","time":6558.055809005,"data":"AssertionError\n"}
+,{"stream_name":"stderr","time":6558.057602209,"data":"AssertionError: \n"}
+,{"stream_name":"stderr","time":6558.05912543,"data":": can only test a child process\n"}
+,{"stream_name":"stderr","time":6558.060768325,"data":"can only test a child process\n"}
+,{"stream_name":"stderr","time":6558.060780385,"data":"\n"}
+,{"stream_name":"stderr","time":6558.06109892,"data":"\n"}
+,{"stream_name":"stderr","time":6558.615980597,"data":"Exception ignored in: \n"}
+,{"stream_name":"stderr","time":6558.618760033,"data":"Exception ignored in: \u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6558.621607294,"data":"\u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6558.621667211,"data":"\n"}
+,{"stream_name":"stderr","time":6558.621672615,"data":"\n"}
+,{"stream_name":"stderr","time":6558.62633713,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6558.626356145,"data":"\n"}
+,{"stream_name":"stderr","time":6558.626361572,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6558.629504186,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6558.629520069,"data":"\n"}
+,{"stream_name":"stderr","time":6558.629524358,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6558.630786498,"data":"    \n"}
+,{"stream_name":"stderr","time":6558.633872371,"data":"    self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6558.636112355,"data":"self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6558.636126674,"data":"\n"}
+,{"stream_name":"stderr","time":6558.63722729,"data":"\n"}
+,{"stream_name":"stderr","time":6558.641173984,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6558.641190467,"data":"\n"}
+,{"stream_name":"stderr","time":6558.641457175,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6558.643078612,"data":"    \n"}
+,{"stream_name":"stderr","time":6558.646725756,"data":"    if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6558.651859034,"data":"if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6558.651873964,"data":"\n"}
+,{"stream_name":"stderr","time":6558.653284792,"data":"\n"}
+,{"stream_name":"stderr","time":6558.654441088,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6558.654457229,"data":"\n"}
+,{"stream_name":"stderr","time":6558.654686625,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6558.655992866,"data":"    \n"}
+,{"stream_name":"stderr","time":6558.657926169,"data":"    assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6558.660991324,"data":"assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6558.661008097,"data":"\n"}
+,{"stream_name":"stderr","time":6558.661987711,"data":"\n"}
+,{"stream_name":"stderr","time":6558.664105779,"data":"AssertionError\n"}
+,{"stream_name":"stderr","time":6558.666910037,"data":"AssertionError: \n"}
+,{"stream_name":"stderr","time":6558.669392117,"data":": can only test a child process\n"}
+,{"stream_name":"stderr","time":6558.670863615,"data":"can only test a child process\n"}
+,{"stream_name":"stderr","time":6558.670882047,"data":"\n"}
+,{"stream_name":"stderr","time":6558.671524585,"data":"\n"}
+,{"stream_name":"stderr","time":6558.679671828,"data":"Exception ignored in: \n"}
+,{"stream_name":"stderr","time":6558.681571008,"data":"Exception ignored in: \u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6558.683258494,"data":"\u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6558.683275748,"data":"\n"}
+,{"stream_name":"stderr","time":6558.683280456,"data":"\n"}
+,{"stream_name":"stderr","time":6558.685245174,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6558.685307856,"data":"\n"}
+,{"stream_name":"stderr","time":6558.685683011,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6558.687401868,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6558.687421914,"data":"\n"}
+,{"stream_name":"stderr","time":6558.687861588,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6558.689461516,"data":"    \n"}
+,{"stream_name":"stderr","time":6558.692561934,"data":"    self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6558.696173043,"data":"self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6558.696191624,"data":"\n"}
+,{"stream_name":"stderr","time":6558.696290897,"data":"\n"}
+,{"stream_name":"stderr","time":6558.699955642,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6558.699973691,"data":"\n"}
+,{"stream_name":"stderr","time":6558.700085463,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6558.701313994,"data":"    \n"}
+,{"stream_name":"stderr","time":6558.706871035,"data":"    if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6558.708288522,"data":"if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6558.708306346,"data":"\n"}
+,{"stream_name":"stderr","time":6558.708311415,"data":"\n"}
+,{"stream_name":"stderr","time":6558.710019665,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6558.710034887,"data":"\n"}
+,{"stream_name":"stderr","time":6558.710050214,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6558.711550758,"data":"    \n"}
+,{"stream_name":"stderr","time":6558.713887157,"data":"    assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6558.715708535,"data":"assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6558.715723432,"data":"\n"}
+,{"stream_name":"stderr","time":6558.71893095,"data":"\n"}
+,{"stream_name":"stderr","time":6558.718945702,"data":"AssertionError\n"}
+,{"stream_name":"stderr","time":6558.722778991,"data":"AssertionError: \n"}
+,{"stream_name":"stderr","time":6558.728380122,"data":": can only test a child process\n"}
+,{"stream_name":"stderr","time":6558.731837767,"data":"can only test a child process\n"}
+,{"stream_name":"stderr","time":6558.731853683,"data":"\n"}
+,{"stream_name":"stderr","time":6558.732187534,"data":"\n"}
+,{"stream_name":"stderr","time":6559.679544268,"data":"Exception ignored in: \n"}
+,{"stream_name":"stderr","time":6559.681829865,"data":"Exception ignored in: \u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6559.685269053,"data":"\u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6559.685286436,"data":"\n"}
+,{"stream_name":"stderr","time":6559.685942744,"data":"\n"}
+,{"stream_name":"stderr","time":6559.687175352,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6559.687190499,"data":"\n"}
+,{"stream_name":"stderr","time":6559.68993075,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6559.691169618,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6559.69118571,"data":"\n"}
+,{"stream_name":"stderr","time":6559.69131475,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6559.692817161,"data":"    \n"}
+,{"stream_name":"stderr","time":6559.696081692,"data":"    self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6559.700445338,"data":"self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6559.70046089,"data":"\n"}
+,{"stream_name":"stderr","time":6559.700628885,"data":"\n"}
+,{"stream_name":"stderr","time":6559.70190906,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6559.701925674,"data":"\n"}
+,{"stream_name":"stderr","time":6559.702112463,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6559.703251176,"data":"    \n"}
+,{"stream_name":"stderr","time":6559.704693636,"data":"    if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6559.707946498,"data":"if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6559.707972095,"data":"\n"}
+,{"stream_name":"stderr","time":6559.708123532,"data":"\n"}
+,{"stream_name":"stderr","time":6559.709422004,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6559.709436866,"data":"\n"}
+,{"stream_name":"stderr","time":6559.711937909,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6559.713128742,"data":"    \n"}
+,{"stream_name":"stderr","time":6559.714450996,"data":"    assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6559.718109158,"data":"assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6559.71812445,"data":"\n"}
+,{"stream_name":"stderr","time":6559.718271044,"data":"\n"}
+,{"stream_name":"stderr","time":6559.720888407,"data":"AssertionError\n"}
+,{"stream_name":"stderr","time":6559.722186764,"data":"AssertionError: \n"}
+,{"stream_name":"stderr","time":6559.7252209,"data":": can only test a child process\n"}
+,{"stream_name":"stderr","time":6559.729238765,"data":"can only test a child process\n"}
+,{"stream_name":"stderr","time":6559.729254572,"data":"\n"}
+,{"stream_name":"stderr","time":6559.729419559,"data":"\n"}
+,{"stream_name":"stderr","time":6559.730629291,"data":"Exception ignored in: \n"}
+,{"stream_name":"stderr","time":6559.734199828,"data":"Exception ignored in: \u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6559.73697309,"data":"\u003cfunction _MultiProcessingDataLoaderIter.__del__ at 0x7fbe7f644180\u003e\n"}
+,{"stream_name":"stderr","time":6559.736989544,"data":"\n"}
+,{"stream_name":"stderr","time":6559.73699469,"data":"\n"}
+,{"stream_name":"stderr","time":6559.736999461,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6559.737003957,"data":"\n"}
+,{"stream_name":"stderr","time":6559.737007981,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6559.739514021,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6559.739539534,"data":"\n"}
+,{"stream_name":"stderr","time":6559.739689907,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1709, in __del__\n"}
+,{"stream_name":"stderr","time":6559.740883565,"data":"    \n"}
+,{"stream_name":"stderr","time":6559.743395731,"data":"    self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6559.746571513,"data":"self._shutdown_workers()\n"}
+,{"stream_name":"stderr","time":6559.746588001,"data":"\n"}
+,{"stream_name":"stderr","time":6559.746593167,"data":"\n"}
+,{"stream_name":"stderr","time":6559.749475327,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6559.749491157,"data":"\n"}
+,{"stream_name":"stderr","time":6559.749495447,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1692, in _shutdown_workers\n"}
+,{"stream_name":"stderr","time":6559.756567006,"data":"    \n"}
+,{"stream_name":"stderr","time":6559.758596755,"data":"    if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6559.760493757,"data":"if w.is_alive():\n"}
+,{"stream_name":"stderr","time":6559.76050929,"data":"\n"}
+,{"stream_name":"stderr","time":6559.760513572,"data":"\n"}
+,{"stream_name":"stderr","time":6559.762754089,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6559.762806456,"data":"\n"}
+,{"stream_name":"stderr","time":6559.762994245,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 160, in is_alive\n"}
+,{"stream_name":"stderr","time":6559.765247073,"data":"    \n"}
+,{"stream_name":"stderr","time":6559.768306017,"data":"    assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6559.771110762,"data":"assert self._parent_pid == os.getpid(), 'can only test a child process'\n"}
+,{"stream_name":"stderr","time":6559.771127467,"data":"\n"}
+,{"stream_name":"stderr","time":6559.771312584,"data":"\n"}
+,{"stream_name":"stderr","time":6559.774239457,"data":"AssertionError\n"}
+,{"stream_name":"stderr","time":6559.777989702,"data":"AssertionError: \n"}
+,{"stream_name":"stderr","time":6559.779662675,"data":": can only test a child process\n"}
+,{"stream_name":"stderr","time":6559.789470313,"data":"can only test a child process\n"}
+,{"stream_name":"stderr","time":6559.789499255,"data":"\n"}
+,{"stream_name":"stderr","time":6559.789503859,"data":"\n"}
+,{"stream_name":"stdout","time":7383.962935043,"data":"resnet50_scale_clutter epoch 0: loss 1.872 (885s)\n"}
+,{"stream_name":"stdout","time":8264.19350889,"data":"resnet50_scale_clutter epoch 1: loss 0.794 (880s)\n"}
+,{"stream_name":"stdout","time":9130.67184058,"data":"resnet50_scale_clutter epoch 2: loss 0.747 (866s)\n"}
+,{"stream_name":"stdout","time":10011.66054952,"data":"resnet50_scale_clutter epoch 3: loss 0.727 (881s)\n"}
+,{"stream_name":"stdout","time":10888.85740439,"data":"resnet50_scale_clutter epoch 4: loss 0.722 (877s)\n"}
+,{"stream_name":"stdout","time":11164.536480063,"data":"{'model': 'scale_clutter', 'lab_test': 0.993359375, 'lab_grayscale': 0.6216145833333333, 'lab_white_balance_3': 0.6803333333333333, 'lab_small_leaf_3': 0.9366666666666666, 'field_mapped': 0.29906904577191623, 'field_mapped_grayworld': 0.25446082234290146}\n"}
+,{"stream_name":"stdout","time":11718.884945547,"data":"resnet50_all_three epoch 0: loss 2.065 (554s)\n"}
+,{"stream_name":"stdout","time":12274.484972328,"data":"resnet50_all_three epoch 1: loss 0.937 (556s)\n"}
+,{"stream_name":"stdout","time":12821.96695757,"data":"resnet50_all_three epoch 2: loss 0.859 (547s)\n"}
+,{"stream_name":"stdout","time":13373.870996777,"data":"resnet50_all_three epoch 3: loss 0.825 (552s)\n"}
+,{"stream_name":"stdout","time":13926.695057592,"data":"resnet50_all_three epoch 4: loss 0.811 (553s)\n"}
+,{"stream_name":"stdout","time":14200.617718496,"data":"{'model': 'all_three', 'lab_test': 0.98671875, 'lab_grayscale': 0.9505208333333334, 'lab_white_balance_3': 0.971, 'lab_small_leaf_3': 0.8733333333333333, 'field_mapped': 0.31846392552366176, 'field_mapped_grayworld': 0.3145849495733126}\n"}
+,{"stream_name":"stdout","time":14295.851861489,"data":"Biggest single-factor drops (severity 3): blur 67.8 pts, low_res 67.2 pts, clutter 60.7 pts\n"}
+,{"stream_name":"stdout","time":14295.851895615,"data":"Best field accuracy: dinov2_vits14_linear_probe 43.3% (+16.3 pts vs baseline 27.0%)\n"}
+,{"stream_name":"stdout","time":14295.851901461,"data":"Fix gate (\u003e= +5 pts field, \u003c= -1 pt lab): [('strong_colour', 'fail'), ('bg_randomization', 'fail'), ('scale_clutter', 'fail'), ('all_three', 'fail')]\n"}
+,{"stream_name":"stderr","time":14301.447860935,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":14301.447897584,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":14301.668769313,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":14301.668808492,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":14302.580730763,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":14302.731505049,"data":"[NbConvertApp] Writing 997498 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":14305.290137688,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":14306.038090767,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":14306.038120122,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":14306.038411379,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":14306.038887654,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":14306.039186044,"data":"[NbConvertApp] Writing 698010 bytes to __results__.html\n"}
+]

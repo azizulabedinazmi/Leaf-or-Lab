@@ -1,0 +1,6 @@
+model,lab_test,lab_grayscale,lab_white_balance_3,lab_small_leaf_3,field_mapped,field_mapped_grayworld,field_gain_pts
+baseline,0.9945,0.5783,0.8013,0.4747,0.2704,0.2312,0.0
+strong_colour,0.9884,0.9552,0.9727,0.3213,0.2894,0.2719,1.9007
+bg_randomization,0.9909,0.6124,0.8173,0.488,0.296,0.2719,2.5601
+scale_clutter,0.9934,0.6216,0.6803,0.9367,0.2991,0.2545,2.8704
+all_three,0.9867,0.9505,0.971,0.8733,0.3185,0.3146,4.8099

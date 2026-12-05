@@ -39,6 +39,56 @@ which gives an exact leaf mask for free, so that explanation can be tested direc
 | 3 | Open-set disease detection | Unseen disease → "unknown"? | 04 (outline) |
 | 4 | Label-free severity | Lesion area % from masks + colour | 05 (outline) |
 
+## Notebook 03 results (2026-12-06, Kaggle T4, ~4 h, 1 seed)
+
+**Diagnosis (3,000 grouped-test images, lab accuracy 99.2%; drop in points at severity 1 / 2 / 3):**
+
+| Factor | Drop (pts) |
+|---|---|
+| blur | 6.3 / 43.7 / 67.8 |
+| low resolution | 3.2 / 28.7 / 67.2 |
+| clutter (other leaves pasted around) | 23.9 / 45.8 / 60.7 |
+| small leaf in frame | 6.2 / 24.2 / 51.7 |
+| occlusion | 1.5 / 7.4 / 25.9 |
+| JPEG | 0.3 / 2.6 / 24.9 |
+| noise | 0.7 / 5.9 / 22.1 |
+| white balance | 2.0 / 9.7 / 19.1 |
+| contrast | 0.1 / 0.7 / 7.1 |
+| exposure | 0.3 / 0.7 / 1.6 |
+
+Diagnosis gate met. Loss of fine detail (blur, low resolution) and leaf scale or clutter break the model. Colour
+shifts hurt less than grayscale suggested, and exposure barely matters. **Caveats from the example figure:**
+- Severity levels are not matched across factors.
+- `clutter` pastes leaves from other classes and can cover most of the target leaf, so part of that drop is
+  conflicting labels, not clutter.
+- `small_leaf` leaves visible inpainting artefacts.
+
+Both need fixing before any paper claim.
+
+**Fixes (PlantDoc mapped, baseline 27.0%; lab test baseline 99.45%):**
+
+| Fix | Lab | PlantDoc | Gain | Gate |
+|---|---|---|---|---|
+| strong colour aug | 98.8 | 28.9 | +1.9 | fail |
+| background randomization | 99.1 | 29.6 | +2.6 | fail |
+| scale + clutter aug | 99.3 | 29.9 | +2.9 | fail |
+| all three | 98.7 | 31.9 | +4.8 | fail (just under +5) |
+| test-time centre crop (field only) | – | 32.7 | +5.7 | needs seeds |
+| test-time gray-world white balance | – | 23.1 | −3.9 | fail |
+| **frozen DINOv2 ViT-S/14 + logistic regression** | 98.5 | **43.3** | **+16.3** | **pass (1 seed)** |
+
+- The augmentations each fix their own synthetic factor: strong colour raises grayscale accuracy from 57.8% to
+  95.5%, and scale/clutter raises small-leaf accuracy from 47.5% to 93.7%. They barely move PlantDoc, so the field gap
+  is not one of these synthetic factors on its own.
+- A frozen foundation model transfers far better than a fine-tuned CNN.
+- Per-class field accuracy ranges from 0% (cherry healthy, tomato bacterial spot) to 69%. Note: the `top_wrong`
+  column in `03_field_per_class.csv` shows the top prediction, which is sometimes the correct class.
+
+**Next:**
+1. DINOv2 and centre crop over 3 seeds, plus a larger DINOv2 and fine-tuned DINOv2.
+2. Fix the clutter and small-leaf generators.
+3. Notebook 06 (CLIP/SigLIP).
+
 ## Gates for the pivot
 
 - **Diagnosis is a result** if one or two factors explain most of the drop (e.g. a colour/white-balance shift alone
