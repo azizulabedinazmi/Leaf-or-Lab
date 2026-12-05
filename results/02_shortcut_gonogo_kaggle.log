@@ -1,0 +1,46 @@
+[{"stream_name":"stderr","time":8.545327558,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.545377565,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.545382331,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.54538519,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.195824982,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.195858949,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.195864313,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.195873309,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.394819475,"data":"Kaggle | outputs -\u003e /kaggle/working\n"}
+,{"stream_name":"stderr","time":27.783803007,"data":"Cloning into '/tmp/_plantdoc_git'...\n"}
+,{"stream_name":"stderr","time":27.986731534,"data":"Cloning into '/tmp/_plantdoc_git'...\n"}
+,{"stream_name":"stderr","time":27.986759856,"data":"\n"}
+,{"stream_name":"stderr","time":27.986764386,"data":"Cloning into '/tmp/_plantdoc_git'...\n"}
+,{"stream_name":"stdout","time":97.36905942,"data":"Tesla T4\n"}
+,{"stream_name":"stdout","time":97.369095257,"data":"54305 PlantVillage | 2578 PlantDoc field images | 38 classes\n"}
+,{"stream_name":"stderr","time":100.559960408,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":100.559989932,"data":"\n"}
+,{"stream_name":"stderr","time":100.559998728,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":681.661682023,"data":"resnet50_color_grouped epoch 0: loss 1.834  val acc 0.9753  (579s)\n"}
+,{"stream_name":"stdout","time":856.246548586,"data":"resnet50_color_grouped epoch 1: loss 0.758  val acc 0.9883  (175s)\n"}
+,{"stream_name":"stdout","time":1029.098154361,"data":"resnet50_color_grouped epoch 2: loss 0.722  val acc 0.9920  (173s)\n"}
+,{"stream_name":"stdout","time":1202.456665638,"data":"resnet50_color_grouped epoch 3: loss 0.706  val acc 0.9930  (173s)\n"}
+,{"stream_name":"stdout","time":1375.37321774,"data":"resnet50_color_grouped epoch 4: loss 0.702  val acc 0.9933  (173s)\n"}
+,{"stream_name":"stdout","time":2697.937641606,"data":"resnet50_color_random epoch 0: loss 1.836  val acc 0.9717  (200s)\n"}
+,{"stream_name":"stdout","time":2876.770788845,"data":"resnet50_color_random epoch 1: loss 0.760  val acc 0.9870  (179s)\n"}
+,{"stream_name":"stdout","time":3059.443757606,"data":"resnet50_color_random epoch 2: loss 0.721  val acc 0.9957  (183s)\n"}
+,{"stream_name":"stdout","time":3239.770923946,"data":"resnet50_color_random epoch 3: loss 0.707  val acc 0.9937  (180s)\n"}
+,{"stream_name":"stdout","time":3419.41151682,"data":"resnet50_color_random epoch 4: loss 0.703  val acc 0.9950  (179s)\n"}
+,{"stream_name":"stdout","time":3463.95238873,"data":"ResNet-50 test acc — random split: 99.24%  grouped split: 99.45%  inflation: -0.22 pts\n"}
+,{"stream_name":"stdout","time":3464.145873232,"data":"normal 99.5 | swap 96.2 | gap 3.3 pts\n"}
+,{"stream_name":"stdout","time":3464.145908333,"data":"bg_only 7.3%  (chance 2.6%)  -\u003e 2.8x chance\n"}
+,{"stream_name":"stdout","time":3464.145924905,"data":"field (mapped) 27.0%\n"}
+,{"stream_name":"stdout","time":3464.145943984,"data":"VERDICT: WEAK\n"}
+,{"stream_name":"stdout","time":3464.275710779,"data":"saved /kaggle/working/results/02_shortcut_baseline.csv\n"}
+,{"stream_name":"stderr","time":3470.036900291,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3470.036932171,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3470.208889486,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3470.2089307,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3471.112354711,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3471.228509245,"data":"[NbConvertApp] Writing 1134308 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3473.887263192,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3474.55260541,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":3474.55263124,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3474.553130643,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3474.553369864,"data":"[NbConvertApp] Writing 477707 bytes to __results__.html\n"}
+]
