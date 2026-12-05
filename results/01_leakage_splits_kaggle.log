@@ -1,0 +1,35 @@
+[{"stream_name":"stderr","time":12.384360644,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.384444096,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.384451015,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.384455059,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.111086736,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.111117386,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.111133846,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.111143897,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.555402678,"data":"Kaggle | outputs -\u003e /kaggle/working\n"}
+,{"stream_name":"stdout","time":70.018020902,"data":"54305 images | Tesla T4\n"}
+,{"stream_name":"stderr","time":70.796599943,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":70.796624232,"data":"\n"}
+,{"stream_name":"stderr","time":70.796630019,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":512.042579554,"data":"(54305, 384)\n"}
+,{"stream_name":"stdout","time":566.679102999,"data":"sim ≥ 0.85: 96.3% of images have such a neighbour\n"}
+,{"stream_name":"stdout","time":566.679137076,"data":"sim ≥ 0.9: 86.2% of images have such a neighbour\n"}
+,{"stream_name":"stdout","time":566.679144142,"data":"sim ≥ 0.93: 56.6% of images have such a neighbour\n"}
+,{"stream_name":"stdout","time":566.679149717,"data":"sim ≥ 0.95: 25.0% of images have such a neighbour\n"}
+,{"stream_name":"stdout","time":566.679155355,"data":"sim ≥ 0.97: 3.8% of images have such a neighbour\n"}
+,{"stream_name":"stdout","time":566.679160095,"data":"sim ≥ 0.99: 0.1% of images have such a neighbour\n"}
+,{"stream_name":"stdout","time":590.065932918,"data":"split_random   sizes={'train': 38013, 'val': 8146, 'test': 8146}  test images with a near-duplicate in train: 22.1%\n"}
+,{"stream_name":"stdout","time":590.065973837,"data":"split_grouped  sizes={'train': 38536, 'val': 8089, 'test': 7680}  test images with a near-duplicate in train: 0.0%\n"}
+,{"stream_name":"stdout","time":612.584559442,"data":"saved /kaggle/working/splits.csv | threshold 0.95\n"}
+,{"stream_name":"stderr","time":618.12288829,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":618.122920375,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":618.350752387,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":618.350782006,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":619.279591192,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":619.388565714,"data":"[NbConvertApp] Writing 1943515 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":621.972186805,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":622.601647547,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":622.601680972,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":622.601896969,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":622.60259888,"data":"[NbConvertApp] Writing 369917 bytes to __results__.html\n"}
+]

@@ -1,0 +1,10 @@
+model,condition,acc,n
+baseline · grouped split,normal,0.994544244843646,7515
+baseline · grouped split,grayscale,0.5713905522288756,7515
+baseline · grouped split,leaf_only,0.8795741849634066,7515
+baseline · grouped split,bg_only,0.0729208250166334,7515
+baseline · grouped split,swap,0.9618097139055223,7515
+baseline · grouped split,noise_bg,0.927478376580173,7515
+baseline · grouped split,field (38-way),0.22110162916989914,2578
+baseline · grouped split,field (mapped classes only),0.27036462373933284,2578
+baseline · random split,normal,0.9923889025288485,8146
