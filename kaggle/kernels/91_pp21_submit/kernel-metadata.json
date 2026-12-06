@@ -1,0 +1,19 @@
+{
+  "id": "azizulabedinazmi/leaf-or-lab-91-pp21-submit",
+  "title": "Leaf Or Lab 91 PP21 Submit",
+  "code_file": "91_pp21_submit.ipynb",
+  "enable_internet": false,
+  "kernel_sources": [
+    "azizulabedinazmi/leaf-or-lab-90-pp21-train"
+  ],
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "dataset_sources": [],
+  "competition_sources": [
+    "plant-pathology-2021-fgvc8"
+  ],
+  "model_sources": []
+}

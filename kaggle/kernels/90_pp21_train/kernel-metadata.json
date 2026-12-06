@@ -1,0 +1,17 @@
+{
+  "id": "azizulabedinazmi/leaf-or-lab-90-pp21-train",
+  "title": "Leaf Or Lab 90 PP21 Train",
+  "code_file": "90_pp21_train.ipynb",
+  "enable_internet": true,
+  "kernel_sources": [],
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "dataset_sources": [],
+  "competition_sources": [
+    "plant-pathology-2021-fgvc8"
+  ],
+  "model_sources": []
+}
