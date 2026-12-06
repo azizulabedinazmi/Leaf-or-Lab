@@ -14,6 +14,7 @@ leaf mask. Full plan and go/no-go rules: [RESEARCH_PLAN.md](RESEARCH_PLAN.md).
 | [01_leakage_splits](notebooks/01_leakage_splits.ipynb) | **Study 2** — near-duplicate groups, leaky vs leak-free splits | runnable |
 | [02_shortcut_gonogo](notebooks/02_shortcut_gonogo.ipynb) | **Study 1** — counterfactual background test, go/no-go | done: WEAK (background swap −3.3 pts) |
 | [03_field_gap](notebooks/03_field_gap.ipynb) | **Main study** — what breaks models in the field: diagnosis, training fixes, DINOv2 | done (1 seed): blur/scale hurt most; augmentations +≤4.8 pts; DINOv2 probe 43.3% on PlantDoc |
+| [07_confirm](notebooks/07_confirm.ipynb) | 3-seed confirmation: augmentations, centre crop, DINOv2 S/B/L probes, fine-tuned DINOv2, fixed diagnosis | done: DINOv2-L probe 51.5 ± 0.2% on PlantDoc (+23.5 pts); fine-tuned DINOv2 27.4% |
 | [04_openset](notebooks/04_openset.ipynb) | Unseen-disease detection | outline |
 | [05_severity](notebooks/05_severity.ipynb) | Label-free lesion-area severity | outline |
 | [06_vlm_zeroshot](notebooks/06_vlm_zeroshot.ipynb) | CLIP/SigLIP zero-shot vs fine-tuned | outline |
@@ -22,8 +23,12 @@ leaf mask. Full plan and go/no-go rules: [RESEARCH_PLAN.md](RESEARCH_PLAN.md).
 photos. Swapping the lab background costs just 3.3 points, so the background is not the main cause; see
 [RESEARCH_PLAN.md](RESEARCH_PLAN.md) for the full table and the pivot. Notebook 03 found that blur, low resolution and
 leaf scale hurt the lab model far more than colour or lighting. Training augmentations add at most 4.8 points on
-PlantDoc, while a frozen DINOv2 ViT-S/14 with a linear classifier reaches 43.3% (+16.3 points). These are 1-seed
-results and are not yet confirmed.
+PlantDoc, while a frozen DINOv2 ViT-S/14 with a linear classifier reaches 43.3% (+16.3 points). Notebook 07 confirmed
+this over 3 seeds and corrected it:
+- Frozen DINOv2 probes reach 45.2% (S), 47.6% (B) and 51.5% (L) on PlantDoc, against 28.0% for the ResNet-50
+  baseline.
+- Fine-tuning DINOv2-S end to end brings it back to 27.4%.
+- The large clutter effect in notebook 03 was an artefact of the test and is withdrawn.
 
 All experiments live in notebooks. They run on Kaggle (00 on CPU, 01–02 on a T4 GPU); Kaggle settings are in
 [`kaggle/kernels/`](kaggle/kernels) and pulled result files land in `kaggle/outputs/`. The same notebooks also run
