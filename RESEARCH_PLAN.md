@@ -84,10 +84,65 @@ Both need fixing before any paper claim.
 - Per-class field accuracy ranges from 0% (cherry healthy, tomato bacterial spot) to 69%. Note: the `top_wrong`
   column in `03_field_per_class.csv` shows the top prediction, which is sometimes the correct class.
 
+## Notebook 07 results: confirmation (2026-12-06, Kaggle T4, 3 seeds)
+
+PlantDoc accuracy is mapped and shown as mean ± std over 3 seeds. For the frozen probes, a "seed" is a random 90%
+subset of the training split. The 95% interval is a bootstrap over PlantDoc images for seed 0.
+
+| Model | Lab test | PlantDoc | 95% CI (seed 0) | + centre crop | Gain vs baseline (min seed) | Gate |
+|---|---|---|---|---|---|---|
+| ResNet-50 baseline | 99.36 ± 0.10 | 28.0 ± 0.9 | 25.5–28.7 | 33.1 | – | – |
+| ResNet-50 + all three augs | 98.69 ± 0.02 | 32.5 ± 0.6 | 30.1–33.7 | 36.6 | +4.5 (+3.8) | fail |
+| DINOv2-S fine-tuned | 99.76 ± 0.03 | 27.4 ± 0.9 | 25.0–28.4 | 31.9 | −0.6 (−1.4) | fail |
+| DINOv2-S frozen probe | 98.50 ± 0.03 | 45.2 ± 0.2 | 43.6–47.3 | 44.2 | +17.1 (+17.0) | PASS |
+| DINOv2-B frozen probe | 98.74 ± 0.08 | 47.6 ± 0.1 | 45.9–49.5 | 48.1 | +19.6 (+19.5) | PASS |
+| **DINOv2-L frozen probe** | 98.70 ± 0.06 | **51.5 ± 0.2** | 49.7–53.6 | 52.0 | **+23.5 (+23.2)** | **PASS** |
+
+**What holds up:**
+1. **Frozen foundation features are the fix.**
+   - PlantDoc accuracy rises with model size: S 45.2, B 47.6, L 51.5%.
+   - Every seed passes the gate, and the lab test costs only 0.6–0.9 points.
+2. **Fine-tuning erases the benefit.**
+   - Fine-tuned DINOv2-S gets the best lab score (99.8%), but on PlantDoc it falls back to the ResNet level (27.4%).
+   - Training end to end on PlantVillage throws away what transfers.
+   - This may be the paper's central result.
+3. **Augmentations are real but small.** All three together add +4.5 ± 0.6 points, which fails the gate on every
+   seed.
+4. **Centre crop helps only the CNNs:** +5.1 for the baseline, +4.1 for all three augmentations, and about 0 for the
+   frozen probes.
+   - So part of the CNNs' field loss is leaf scale in the frame.
+   - It fails the gate on its own: the per-seed gains for the baseline are +5.7, +5.1 and +4.6.
+
+**Diagnosis with the fixed generators (2,000 images, drop in points: baseline / all three / DINOv2-S probe /
+DINOv2-S fine-tuned):**
+
+| Condition | Baseline | All three | DINOv2-S probe | DINOv2-S fine-tuned |
+|---|---|---|---|---|
+| blur 2 | 44.0 | 57.6 | **2.4** | 14.5 |
+| low resolution 2 | 29.1 | 35.5 | **3.9** | 12.1 |
+| small leaf (v2) 3 | 46.0 | **13.2** | 42.4 | 41.5 |
+| clutter (v2) 3 | 2.7 | 3.2 | 6.8 | 4.4 |
+| white balance 3 | 18.9 | **1.7** | 5.1 | 35.2 |
+| occlusion 3 | 26.1 | 7.0 | 6.6 | **1.9** |
+| JPEG 3 | 25.5 | 20.6 | 15.4 | 17.4 |
+| noise 3 | 22.7 | 13.2 | 6.0 | 4.7 |
+
+- **Clutter was an artefact of notebook 03.** With distractor leaves behind the target, the drop is ≤ 7 points for
+  every model. The 61-point drop in notebook 03 came from covering the target with leaves of other classes, so it is
+  withdrawn.
+- **Small leaf is real:** 46 points for the baseline, even on a clean background. Only scale augmentation fixes it.
+  DINOv2 does not.
+- **DINOv2's frozen features are almost immune to blur and low resolution,** while the CNNs rely on fine texture.
+  Fine-tuning brings back part of that weakness, and it adds strong colour dependence (white balance −35).
+- **Per class (DINOv2-L):** the probe is strong on healthy leaves and late blight. It is near 0% on tomato bacterial
+  spot and mosaic virus, and it collapses on corn common rust (47% → 3%). These are the failure cases to discuss.
+
 **Next:**
-1. DINOv2 and centre crop over 3 seeds, plus a larger DINOv2 and fine-tuned DINOv2.
-2. Fix the clutter and small-leaf generators.
-3. Notebook 06 (CLIP/SigLIP).
+1. Notebook 06: CLIP/SigLIP zero-shot.
+2. A DINOv2 probe trained with scale augmentation, or applied to multi-scale crops: does it fix the small-leaf
+   weakness?
+3. Partial fine-tuning (only the last blocks, or LoRA) to find where transfer is lost.
+4. Novelty check (`deep-research`).
 
 ## Gates for the pivot
 
@@ -99,8 +154,8 @@ Both need fixing before any paper claim.
 
 ## Order of work
 
-1. Notebook 03: diagnosis + 4 training fixes + DINOv2 linear probe (1 seed) → pick the promising directions.
-2. Repeat the best 1–2 fixes over 3 seeds and a second architecture.
+1. Notebook 03: diagnosis + 4 training fixes + DINOv2 linear probe (1 seed) → pick the promising directions. (done)
+2. Repeat the best 1–2 fixes over 3 seeds and a second architecture. (done: notebook 07)
 3. Notebook 06: CLIP/SigLIP zero-shot vs fine-tuned on PlantVillage and PlantDoc.
 4. Leakage threshold sanity check (visual pairs) for the Study 2 negative result.
 5. Novelty check (`deep-research`) → `docs/related_work.md`.

@@ -1,0 +1,29 @@
+model,class_name,n,acc,top_wrong,baseline_acc
+dinov2l_probe,Tomato___Spider_mites Two-spotted_spider_mite,2,0.0,Tomato___Septoria_leaf_spot,0.0
+dinov2l_probe,Tomato___Tomato_mosaic_virus,54,0.0,Tomato___Late_blight,0.093
+dinov2l_probe,Tomato___Bacterial_spot,110,0.0,Tomato___Late_blight,0.0
+dinov2l_probe,Corn_(maize)___Common_rust_,116,0.034,Corn_(maize)___Northern_Leaf_Blight,0.474
+dinov2l_probe,Cherry_(including_sour)___healthy,57,0.035,Tomato___Late_blight,0.0
+dinov2l_probe,Tomato___Leaf_Mold,91,0.077,Tomato___Late_blight,0.033
+dinov2l_probe,Potato___Early_blight,117,0.077,Potato___Late_blight,0.137
+dinov2l_probe,Apple___Cedar_apple_rust,89,0.101,Apple___Apple_scab,0.09
+dinov2l_probe,Tomato___Early_blight,88,0.17,Tomato___Late_blight,0.352
+dinov2l_probe,Grape___Black_rot,64,0.266,Grape___healthy,0.656
+dinov2l_probe,Tomato___Tomato_Yellow_Leaf_Curl_Virus,76,0.276,Tomato___Late_blight,0.145
+dinov2l_probe,Tomato___healthy,63,0.286,Tomato___Late_blight,0.032
+dinov2l_probe,Peach___healthy,112,0.411,Tomato___Late_blight,0.062
+dinov2l_probe,"Pepper,_bell___Bacterial_spot",71,0.423,"Pepper,_bell___healthy",0.296
+dinov2l_probe,Apple___healthy,91,0.527,Apple___Apple_scab,0.154
+dinov2l_probe,Tomato___Septoria_leaf_spot,151,0.583,Tomato___Late_blight,0.437
+dinov2l_probe,Corn_(maize)___Northern_Leaf_Blight,192,0.651,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,0.281
+dinov2l_probe,Apple___Apple_scab,93,0.71,Apple___healthy,0.226
+dinov2l_probe,Potato___Late_blight,105,0.724,Tomato___Late_blight,0.143
+dinov2l_probe,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,68,0.735,Corn_(maize)___Northern_Leaf_Blight,0.691
+dinov2l_probe,Blueberry___healthy,117,0.855,Cherry_(including_sour)___healthy,0.145
+dinov2l_probe,Grape___healthy,69,0.855,Tomato___Late_blight,0.478
+dinov2l_probe,Tomato___Late_blight,111,0.901,Tomato___Early_blight,0.595
+dinov2l_probe,Squash___Powdery_mildew,130,0.908,Grape___healthy,0.592
+dinov2l_probe,"Pepper,_bell___healthy",61,0.918,Tomato___Late_blight,0.066
+dinov2l_probe,Strawberry___healthy,96,0.927,Raspberry___healthy,0.125
+dinov2l_probe,Soybean___healthy,65,0.938,Blueberry___healthy,0.015
+dinov2l_probe,Raspberry___healthy,119,0.983,Grape___healthy,0.588
