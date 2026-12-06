@@ -15,6 +15,7 @@ leaf mask. Full plan and go/no-go rules: [RESEARCH_PLAN.md](RESEARCH_PLAN.md).
 | [02_shortcut_gonogo](notebooks/02_shortcut_gonogo.ipynb) | **Study 1** — counterfactual background test, go/no-go | done: WEAK (background swap −3.3 pts) |
 | [03_field_gap](notebooks/03_field_gap.ipynb) | **Main study** — what breaks models in the field: diagnosis, training fixes, DINOv2 | done (1 seed): blur/scale hurt most; augmentations +≤4.8 pts; DINOv2 probe 43.3% on PlantDoc |
 | [07_confirm](notebooks/07_confirm.ipynb) | 3-seed confirmation: augmentations, centre crop, DINOv2 S/B/L probes, fine-tuned DINOv2, fixed diagnosis | done: DINOv2-L probe 51.5 ± 0.2% on PlantDoc (+23.5 pts); fine-tuned DINOv2 27.4% |
+| [08_contamination](notebooks/08_contamination.ipynb) | Contamination check: second field set (Plant Pathology 2021) + re-crop memorisation probe | done: probe result holds on both field sets; zero-shot and DINOv2 advantages are PlantDoc-specific |
 | [04_openset](notebooks/04_openset.ipynb) | Unseen-disease detection | outline |
 | [05_severity](notebooks/05_severity.ipynb) | Label-free lesion-area severity | outline |
 | [06_vlm_zeroshot](notebooks/06_vlm_zeroshot.ipynb) | CLIP / SigLIP2 / BioCLIP zero-shot and probes vs DINOv2 | done: SigLIP2 SO400M zero-shot 69.5% on PlantDoc with no PlantVillage training (contamination check pending) |
@@ -33,7 +34,15 @@ this over 3 seeds and corrected it:
 Notebook 06 went further:
 - Zero-shot vision-language models, with no PlantVillage training, reach up to 69.5% on PlantDoc (SigLIP2 SO400M).
 - Training a linear classifier on PlantVillage lowers that to 57.5%.
-- PlantDoc comes from the web, so pretraining contamination still has to be ruled out.
+- PlantDoc comes from the web, so pretraining contamination still had to be ruled out.
+
+Notebook 08 tested this on a second field set, Plant Pathology 2021 (apple-orchard photos with no captions):
+- **Holds:** the SigLIP2 SO400M linear probe beats the ResNet-50 on both field sets: +29.5 points on PlantDoc and
+  +23.1 on Plant Pathology, at a lab cost of 1.3 points.
+- **Withdrawn:** the zero-shot advantage and the DINOv2 advantage are specific to PlantDoc. On Plant Pathology,
+  SigLIP2 zero-shot scores 54.2% against 67.8% for its probe, and the DINOv2-L probe falls below the ResNet-50 (33.7%
+  vs 44.7%).
+- **Memorisation probe:** it finds no exact memorisation, but it cannot rule out near-duplicate contamination.
 
 All experiments live in notebooks. They run on Kaggle (00 on CPU, 01–02 on a T4 GPU); Kaggle settings are in
 [`kaggle/kernels/`](kaggle/kernels) and pulled result files land in `kaggle/outputs/`. The same notebooks also run
