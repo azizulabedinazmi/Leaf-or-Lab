@@ -1,0 +1,29 @@
+model,class_name,n,acc,top_wrong,zeroshot_acc_siglip2_so400m
+siglip2_so400m probe+zeroshot,Tomato___Spider_mites Two-spotted_spider_mite,2,0.0,Tomato___Septoria_leaf_spot,0.0
+siglip2_so400m probe+zeroshot,Tomato___Bacterial_spot,110,0.0,Tomato___Septoria_leaf_spot,0.064
+siglip2_so400m probe+zeroshot,Tomato___Early_blight,88,0.17,Tomato___Septoria_leaf_spot,0.205
+siglip2_so400m probe+zeroshot,Tomato___Leaf_Mold,91,0.176,Tomato___Late_blight,0.242
+siglip2_so400m probe+zeroshot,Tomato___Tomato_mosaic_virus,54,0.185,Tomato___Tomato_Yellow_Leaf_Curl_Virus,0.537
+siglip2_so400m probe+zeroshot,Potato___Early_blight,117,0.214,Potato___Late_blight,0.077
+siglip2_so400m probe+zeroshot,Corn_(maize)___Northern_Leaf_Blight,192,0.542,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,0.661
+siglip2_so400m probe+zeroshot,Tomato___healthy,63,0.556,Tomato___Tomato_Yellow_Leaf_Curl_Virus,0.714
+siglip2_so400m probe+zeroshot,Corn_(maize)___Common_rust_,116,0.621,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,0.81
+siglip2_so400m probe+zeroshot,Apple___Cedar_apple_rust,89,0.685,Apple___Apple_scab,0.685
+siglip2_so400m probe+zeroshot,Potato___Late_blight,105,0.733,Tomato___Late_blight,0.771
+siglip2_so400m probe+zeroshot,"Pepper,_bell___healthy",61,0.754,"Pepper,_bell___Bacterial_spot",0.836
+siglip2_so400m probe+zeroshot,Tomato___Septoria_leaf_spot,151,0.768,Tomato___Tomato_Yellow_Leaf_Curl_Virus,0.53
+siglip2_so400m probe+zeroshot,"Pepper,_bell___Bacterial_spot",71,0.803,"Pepper,_bell___healthy",0.859
+siglip2_so400m probe+zeroshot,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,68,0.809,Corn_(maize)___Northern_Leaf_Blight,0.676
+siglip2_so400m probe+zeroshot,Cherry_(including_sour)___healthy,57,0.842,Blueberry___healthy,0.895
+siglip2_so400m probe+zeroshot,Grape___Black_rot,64,0.891,Tomato___Septoria_leaf_spot,0.906
+siglip2_so400m probe+zeroshot,Soybean___healthy,65,0.908,Tomato___Tomato_Yellow_Leaf_Curl_Virus,0.954
+siglip2_so400m probe+zeroshot,Apple___healthy,91,0.912,Cherry_(including_sour)___healthy,0.912
+siglip2_so400m probe+zeroshot,Tomato___Late_blight,111,0.919,Tomato___Septoria_leaf_spot,0.36
+siglip2_so400m probe+zeroshot,Apple___Apple_scab,93,0.925,Apple___Cedar_apple_rust,0.892
+siglip2_so400m probe+zeroshot,Squash___Powdery_mildew,130,0.938,Tomato___Late_blight,0.946
+siglip2_so400m probe+zeroshot,Tomato___Tomato_Yellow_Leaf_Curl_Virus,76,0.947,Tomato___Leaf_Mold,0.776
+siglip2_so400m probe+zeroshot,Blueberry___healthy,117,0.949,Cherry_(including_sour)___healthy,0.974
+siglip2_so400m probe+zeroshot,Strawberry___healthy,96,0.958,Raspberry___healthy,0.979
+siglip2_so400m probe+zeroshot,Raspberry___healthy,119,0.966,Grape___healthy,0.966
+siglip2_so400m probe+zeroshot,Peach___healthy,112,0.973,Apple___healthy,0.982
+siglip2_so400m probe+zeroshot,Grape___healthy,69,0.986,Raspberry___healthy,0.986

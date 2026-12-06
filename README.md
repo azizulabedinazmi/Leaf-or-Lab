@@ -17,7 +17,7 @@ leaf mask. Full plan and go/no-go rules: [RESEARCH_PLAN.md](RESEARCH_PLAN.md).
 | [07_confirm](notebooks/07_confirm.ipynb) | 3-seed confirmation: augmentations, centre crop, DINOv2 S/B/L probes, fine-tuned DINOv2, fixed diagnosis | done: DINOv2-L probe 51.5 ± 0.2% on PlantDoc (+23.5 pts); fine-tuned DINOv2 27.4% |
 | [04_openset](notebooks/04_openset.ipynb) | Unseen-disease detection | outline |
 | [05_severity](notebooks/05_severity.ipynb) | Label-free lesion-area severity | outline |
-| [06_vlm_zeroshot](notebooks/06_vlm_zeroshot.ipynb) | CLIP/SigLIP zero-shot vs fine-tuned | outline |
+| [06_vlm_zeroshot](notebooks/06_vlm_zeroshot.ipynb) | CLIP / SigLIP2 / BioCLIP zero-shot and probes vs DINOv2 | done: SigLIP2 SO400M zero-shot 69.5% on PlantDoc with no PlantVillage training (contamination check pending) |
 
 **First results (1 seed):** a ResNet-50 reaches 99.5% on the leak-free lab test but only 27.0% on PlantDoc field
 photos. Swapping the lab background costs just 3.3 points, so the background is not the main cause; see
@@ -29,6 +29,11 @@ this over 3 seeds and corrected it:
   baseline.
 - Fine-tuning DINOv2-S end to end brings it back to 27.4%.
 - The large clutter effect in notebook 03 was an artefact of the test and is withdrawn.
+
+Notebook 06 went further:
+- Zero-shot vision-language models, with no PlantVillage training, reach up to 69.5% on PlantDoc (SigLIP2 SO400M).
+- Training a linear classifier on PlantVillage lowers that to 57.5%.
+- PlantDoc comes from the web, so pretraining contamination still has to be ruled out.
 
 All experiments live in notebooks. They run on Kaggle (00 on CPU, 01–02 on a T4 GPU); Kaggle settings are in
 [`kaggle/kernels/`](kaggle/kernels) and pulled result files land in `kaggle/outputs/`. The same notebooks also run

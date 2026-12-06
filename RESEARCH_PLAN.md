@@ -137,8 +137,51 @@ DINOv2-S fine-tuned):**
 - **Per class (DINOv2-L):** the probe is strong on healthy leaves and late blight. It is near 0% on tomato bacterial
   spot and mosaic virus, and it collapses on corn common rust (47% → 3%). These are the failure cases to discuss.
 
+## Notebook 06 results: vision-language models (2026-12-06, Kaggle T4)
+
+PlantDoc accuracy is mapped. Zero-shot is shown with the prompt **ensemble** (class names + symptom descriptions),
+which was fixed in advance. The probe and probe + zero-shot columns are means over 3 seeds; the std is ≤ 0.4 points
+everywhere.
+
+| Model | Zero-shot lab | Zero-shot PlantDoc | Probe lab | Probe PlantDoc | Probe + zero-shot lab | Probe + zero-shot PlantDoc |
+|---|---|---|---|---|---|---|
+| CLIP B/16 (OpenAI) | 19.8 | 39.4 | 97.1 | 32.1 | 97.0 | 42.7 |
+| CLIP L/14 (OpenAI) | 23.0 | 50.2 | 97.9 | 35.0 | 96.6 | 52.5 |
+| CLIP L/14 (DFN-2B) | 28.1 | 65.1 | 98.3 | 48.4 | 98.2 | 51.3 |
+| SigLIP2 B/16 | 34.0 | 66.9 | 97.7 | 50.2 | 96.9 | 65.5 |
+| **SigLIP2 SO400M** | 51.4 | **69.5** | 98.1 | 57.5 | 96.6 | **70.0** |
+| BioCLIP | 21.6 | 40.7 | 98.9 | 42.9 | 95.0 | 50.8 |
+| BioCLIP-2 | 25.1 | 49.5 | 98.0 | 58.4 | 96.6 | 66.7 |
+| *ref: ResNet-50 (07)* | – | – | 99.4 | 28.0 | – | – |
+| *ref: DINOv2-L probe (07)* | – | – | 98.7 | 51.5 | – | – |
+
+**Findings:**
+1. **Zero-shot VLMs beat every PlantVillage-trained model on the field.**
+   - SigLIP2 SO400M reaches 69.5% on PlantDoc with no PlantVillage training at all (+41.5 points over the ResNet-50).
+   - It gets only 51.4% on the lab test.
+   - So the lab images are the unusual domain, not the field photos.
+2. **Training on PlantVillage hurts field transfer, even for a linear head.**
+   - For all five general web-trained VLMs (CLIP and SigLIP2), the probe scores *lower* on PlantDoc than zero-shot. For example,
+     SigLIP2 SO400M drops from 69.5 to 57.5.
+   - The two biology models are the exception: BioCLIP and BioCLIP-2 gain from the probe.
+   - This is the same pattern as fine-tuned vs frozen DINOv2 in notebook 07, so it supports the paper's central claim.
+3. **Probe + zero-shot gives the best field accuracy (70.0%) and high lab accuracy (96.6%).**
+   - It still fails the lab condition of the gate, which allows a loss of at most 1 point (baseline 99.4%).
+   - Under the full gate, the best passing model is still DINOv2-L (51.5%, lab −0.7).
+   - SigLIP2 SO400M probe alone: 57.5% on PlantDoc, lab −1.3, which just misses.
+4. **Symptom prompts help CLIP-L/DFN, but not BioCLIP.** For BioCLIP, the names-only prompts work better.
+5. **Weak classes remain the tomato diseases:** bacterial spot 0%, early blight 17%, leaf mold 18%.
+
+**Important caveat (contamination):**
+- PlantDoc images were collected from the web.
+- WebLI and DFN-2B are web-scale training sets.
+- So the VLMs may have seen PlantDoc images or near copies during pretraining.
+- Before the paper claims zero-shot superiority, run a contamination check: near-duplicate search of PlantDoc
+  against public subsets of LAION/DataComp where possible. Otherwise, add a second field test set collected after the
+  models' training cut-off, or one that is not on the web.
+
 **Next:**
-1. Notebook 06: CLIP/SigLIP zero-shot.
+1. Contamination check and/or a second field dataset.
 2. A DINOv2 probe trained with scale augmentation, or applied to multi-scale crops: does it fix the small-leaf
    weakness?
 3. Partial fine-tuning (only the last blocks, or LoRA) to find where transfer is lost.
