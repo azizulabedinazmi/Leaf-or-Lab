@@ -235,9 +235,59 @@ The rank agreement across the 13 model/method rows is Spearman ρ = 0.58 (p = 0.
 - Limitation: Plant Pathology covers 4 apple classes only. A third field set covering other crops would strengthen
   the claim.
 
+## Notebook 09 results: four field sets (2026-12-07, Kaggle T4)
+
+Two field sets are added to PlantDoc and the Plant Pathology apple photos:
+- **Tomato, Pakistan:** Mendeley 2026, CC BY 4.0. Only the 830 original photos are used; its "7,200 images" are
+  augmented copies of these. The 300 photos with a short side ≥ 1000 px are also reported separately.
+- **Potato, Tanzania:** Zenodo 2023, CC BY 4.0. 500 readable photos per class.
+
+All numbers are mapped accuracy (%). Trained models and probes are means over 3 seeds.
+
+| Model / method | PlantDoc | Apple | Tomato (830) | Tomato phone (300) | Potato | Lab |
+|---|---|---|---|---|---|---|
+| ResNet-50 baseline | 28.0 | 44.6 | 37.3 | 39.5 | 80.1 | 99.4 |
+| ResNet-50 + all three augs | 32.5 | 45.7 | 29.1 | 29.7 | 84.5 | 98.7 |
+| DINOv2-S fine-tuned | 27.4 | 43.9 | 30.4 | 23.7 | 78.2 | 99.8 |
+| DINOv2-L probe | 51.5 | 33.8 | 33.3 | 23.9 | 81.4 | 98.6 |
+| CLIP L/14 DFN probe | 48.4 | 57.3 | 35.2 | 30.9 | 93.7 | 98.3 |
+| SigLIP2 SO400M probe | 57.5 | 67.7 | 40.0 | 28.3 | 93.3 | 98.1 |
+| **BioCLIP-2 probe** | **58.4** | **58.0** | **45.0** | **49.7** | **91.0** | 98.0 |
+| SigLIP2 SO400M zero-shot | 69.5 | 54.5 | 45.5 | 45.7 | 65.8 | 53.2 |
+| BioCLIP-2 probe + zero-shot | 66.7 | 67.3 | 43.3 | 49.1 | 84.1 | 96.6 |
+
+Chance is 3.6% for PlantDoc, 25% for apple, 16.7% for tomato and 33.3% for potato.
+
+**Data-quality findings, which belong in the paper:**
+- **The 2026 tomato set contains PlantDoc images.**
+  - 238 of its 830 "original" photos have a DINOv2-L cosine ≥ 0.95 to a PlantDoc image (maximum 0.9997), and 341
+    are ≥ 0.90.
+  - So roughly a third of this "post-cutoff field set" was taken from the web, and the claim that every tomato photo
+    is unseen does not hold.
+  - The tomato columns are therefore not independent of PlantDoc. They need re-scoring without those images.
+- **Potato:** 1,487 of the files drawn from the Zenodo zips could not be opened by PIL; 500 readable photos per class
+  were still obtained.
+  - The files are probably a format PIL cannot read (e.g. HEIC); this is not yet checked.
+  - The readable sample may be biased towards one camera or format.
+  - The potato photos are close-ups of single leaves, close to the PlantVillage framing, which explains why every model
+    scores high on them.
+- No apple or potato image is a near-duplicate of a PlantVillage training image (all max cos < 0.92 to PlantVillage).
+
+**What holds across all four field sets:**
+1. **Only the BioCLIP-2 probe beats the ResNet-50 on every field set, including the 300 phone-resolution tomato
+   photos.** The gains are +30.4 (PlantDoc), +13.4 (apple), +7.8 (tomato), +10.2 (tomato phone) and +10.8 (potato),
+   at a lab cost of 1.4 points.
+2. **SigLIP2 SO400M probe is not robust after all.**
+   - It is best on apple, but it scores *below* the ResNet-50 on phone tomato (28.3 vs 39.5).
+   - The "SigLIP2 holds on both field sets" conclusion from notebook 08 is narrowed accordingly.
+3. **Training-time augmentation and fine-tuning hurt on tomato:** −8 and −7 points.
+4. **The gate is still not passed.** Every probe loses 1.1–1.7 lab points, so none meets the strict lab condition
+   (≤ 1 point).
+
 **Next:**
-1. A third field set (non-apple crops), if one is available, to test the probe result again.
-2. A DINOv2 probe trained with scale augmentation, or applied to multi-scale crops: does it fix the small-leaf
+1. Re-score tomato without the PlantDoc near-duplicates. This needs per-image predictions saved in notebook 09.
+2. Check what the unreadable potato files are, e.g. by installing `pillow-heif`.
+3. A DINOv2 probe trained with scale augmentation, or applied to multi-scale crops: does it fix the small-leaf
    weakness?
 3. Partial fine-tuning (only the last blocks, or LoRA) to find where transfer is lost.
 4. Novelty check (`deep-research`).

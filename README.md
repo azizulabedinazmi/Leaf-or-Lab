@@ -16,6 +16,8 @@ leaf mask. Full plan and go/no-go rules: [RESEARCH_PLAN.md](RESEARCH_PLAN.md).
 | [03_field_gap](notebooks/03_field_gap.ipynb) | **Main study** — what breaks models in the field: diagnosis, training fixes, DINOv2 | done (1 seed): blur/scale hurt most; augmentations +≤4.8 pts; DINOv2 probe 43.3% on PlantDoc |
 | [07_confirm](notebooks/07_confirm.ipynb) | 3-seed confirmation: augmentations, centre crop, DINOv2 S/B/L probes, fine-tuned DINOv2, fixed diagnosis | done: DINOv2-L probe 51.5 ± 0.2% on PlantDoc (+23.5 pts); fine-tuned DINOv2 27.4% |
 | [08_contamination](notebooks/08_contamination.ipynb) | Contamination check: second field set (Plant Pathology 2021) + re-crop memorisation probe | done: probe result holds on both field sets; zero-shot and DINOv2 advantages are PlantDoc-specific |
+| [09_four_field_sets](notebooks/09_four_field_sets.ipynb) | Adds Pakistan tomato (2026) and Tanzania potato field sets, near-duplicate check | done: only the BioCLIP-2 probe beats the ResNet-50 on all four field sets; ~30% of the tomato set are PlantDoc copies |
+| [90_pp21_train](notebooks/90_pp21_train.ipynb), [91_pp21_submit](notebooks/91_pp21_submit.ipynb) | Side project, not in the paper: Plant Pathology 2021 Kaggle late submission | done: 0.807 public / 0.818 private mean F1 |
 | [04_openset](notebooks/04_openset.ipynb) | Unseen-disease detection | outline |
 | [05_severity](notebooks/05_severity.ipynb) | Label-free lesion-area severity | outline |
 | [06_vlm_zeroshot](notebooks/06_vlm_zeroshot.ipynb) | CLIP / SigLIP2 / BioCLIP zero-shot and probes vs DINOv2 | done: SigLIP2 SO400M zero-shot 69.5% on PlantDoc with no PlantVillage training (contamination check pending) |
@@ -43,6 +45,13 @@ Notebook 08 tested this on a second field set, Plant Pathology 2021 (apple-orcha
   SigLIP2 zero-shot scores 54.2% against 67.8% for its probe, and the DINOv2-L probe falls below the ResNet-50 (33.7%
   vs 44.7%).
 - **Memorisation probe:** it finds no exact memorisation, but it cannot rule out near-duplicate contamination.
+
+Notebook 09 added tomato (Pakistan, 2026) and potato (Tanzania) field sets:
+- **Only the BioCLIP-2 linear probe beats the ResNet-50 on all four field sets:** +30.4 points on PlantDoc, +13.4 on
+  apple, +7.8 on tomato and +10.8 on potato, at a lab cost of 1.4 points.
+- **The SigLIP2 probe falls below the ResNet-50** on the phone-resolution tomato photos.
+- **About 30% of the tomato set are near-copies of PlantDoc images**, so those tomato numbers still need re-scoring
+  without them.
 
 All experiments live in notebooks. They run on Kaggle (00 on CPU, 01–02 on a T4 GPU); Kaggle settings are in
 [`kaggle/kernels/`](kaggle/kernels) and pulled result files land in `kaggle/outputs/`. The same notebooks also run

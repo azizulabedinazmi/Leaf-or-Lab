@@ -1,0 +1,7 @@
+dataset,reference,n,max_cos,n_ge_0_95,n_ge_0_90
+apple_pp21,plantdoc,2000,0.8924,0,0
+apple_pp21,pv_train,2000,0.8408,0,0
+tomato_pk_all,plantdoc,830,0.9997,238,341
+tomato_pk_all,pv_train,830,0.8909,0,0
+potato_tz,plantdoc,1500,0.9163,0,13
+potato_tz,pv_train,1500,0.8755,0,0
