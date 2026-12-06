@@ -180,8 +180,63 @@ everywhere.
   against public subsets of LAION/DataComp where possible. Otherwise, add a second field test set collected after the
   models' training cut-off, or one that is not on the web.
 
+## Notebook 08 results: contamination check with a second field set (2026-12-06, Kaggle T4)
+
+The second field set is Plant Pathology 2021: Cornell apple-orchard photos, 500 per class, with 4 classes mapped to
+PlantVillage apple classes, so chance is 25%. The images were released as bare JPEGs with no captions, so they are
+much less likely than PlantDoc to appear in web image-text training data. The trained-model and probe numbers are means
+over 3 seeds.
+
+| Model / method | PlantDoc (28 cl.) | Plant Pathology 21 (4 cl.) | Lab test |
+|---|---|---|---|
+| ResNet-50 baseline | 28.0 | 44.7 | 99.4 |
+| ResNet-50 + all three augs | 32.5 | 45.9 | 98.7 |
+| DINOv2-S fine-tuned | 27.4 | 44.0 | 99.8 |
+| DINOv2-L probe | 51.5 | **33.7** | 98.6 |
+| CLIP L/14 DFN zero-shot | 65.1 | 52.5 | 28.5 |
+| CLIP L/14 DFN probe | 48.4 | 57.3 | 98.3 |
+| BioCLIP-2 zero-shot | 49.5 | 40.5 | 24.5 |
+| BioCLIP-2 probe | 58.4 | 58.3 | 98.0 |
+| BioCLIP-2 probe + zero-shot | 66.7 | 67.4 | 96.6 |
+| SigLIP2 SO400M zero-shot | 69.5 | 54.2 | 53.2 |
+| **SigLIP2 SO400M probe** | **57.5** | **67.8** | 98.1 |
+| SigLIP2 SO400M probe + zero-shot | 70.0 | 62.3 | 96.2 |
+
+The rank agreement across the 13 model/method rows is Spearman ρ = 0.58 (p = 0.039).
+
+**What survives and what does not:**
+1. **Survives: frozen vision-language features plus a linear probe beat every PlantVillage-trained model on both field
+   sets.**
+   - SigLIP2 SO400M probe: +29.5 points on PlantDoc and +23.1 on Plant Pathology over the ResNet-50, at a lab cost of
+     1.3 points.
+   - BioCLIP-2 probe: +30.4 and +13.6.
+   - This is now the most robust result in the project.
+2. **Does not survive: zero-shot superiority.**
+   - On PlantDoc, SigLIP2 zero-shot beats its own probe (69.5 vs 57.5). On Plant Pathology the order reverses
+     (54.2 vs 67.8).
+   - The zero-shot gain over the ResNet-50 shrinks from +41.5 to +9.6 points.
+   - The claim in notebook 06 that "PlantVillage training hurts VLMs" is **withdrawn**: it holds only on PlantDoc.
+3. **Does not survive: DINOv2 as the fix.**
+   - DINOv2-L probe scores 33.7% on Plant Pathology, *below* the ResNet-50 (44.7%).
+   - Its PlantDoc gain (+23.5) does not transfer.
+   - The notebook 07 finding that "fine-tuning erases the DINOv2 benefit" is therefore specific to PlantDoc too.
+4. **No sign of exact memorisation.**
+   - Re-crop + mirror changes accuracy by < 4 points for every model on every set, and the drop on PlantDoc is not
+     larger than on the other sets.
+   - This rules out only *exact* image memorisation. It cannot separate near-duplicate contamination from PlantDoc
+     simply looking more like web photos.
+
+**Interpretation for the paper:**
+- PlantDoc-only conclusions are fragile: two of our headline effects reversed on a second field set.
+- The defensible claim is narrower: image-text-pretrained encoders with a linear probe trained on PlantVillage transfer
+  to two independent field sets far better than PlantVillage-trained CNNs.
+- The PlantDoc-specific zero-shot advantage is consistent with web contamination or domain similarity, and our tests
+  cannot tell them apart.
+- Limitation: Plant Pathology covers 4 apple classes only. A third field set covering other crops would strengthen
+  the claim.
+
 **Next:**
-1. Contamination check and/or a second field dataset.
+1. A third field set (non-apple crops), if one is available, to test the probe result again.
 2. A DINOv2 probe trained with scale augmentation, or applied to multi-scale crops: does it fix the small-leaf
    weakness?
 3. Partial fine-tuning (only the last blocks, or LoRA) to find where transfer is lost.

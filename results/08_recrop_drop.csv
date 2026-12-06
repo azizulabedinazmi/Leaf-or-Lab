@@ -1,0 +1,14 @@
+model,method,plantdoc,plantpath21,pv_test_2k,plantdoc_minus_others
+all_three,trained,-2.21,-1.25,0.33,-1.75
+baseline,trained,-2.57,-1.92,-0.08,-1.57
+bioclip2,probe,1.64,1.0,1.75,0.27
+bioclip2,probe+zeroshot,1.25,-1.28,3.58,0.1
+bioclip2,zeroshot,1.25,-2.5,1.55,1.72
+clip_l14_dfn2b,probe,0.98,3.17,4.28,-2.74
+clip_l14_dfn2b,probe+zeroshot,1.34,2.57,4.23,-2.06
+clip_l14_dfn2b,zeroshot,1.13,0.9,-2.65,2.01
+dinov2l_probe,probe,-1.07,-1.72,0.37,-0.4
+dinov2s_finetuned,trained,-2.43,-5.57,-0.02,0.36
+siglip2_so400m,probe,-0.86,2.68,3.55,-3.98
+siglip2_so400m,probe+zeroshot,-0.54,-0.52,3.83,-2.2
+siglip2_so400m,zeroshot,-0.08,-2.55,0.65,0.87
