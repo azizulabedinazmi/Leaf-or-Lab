@@ -23,6 +23,7 @@ dependencies = [
     "ipywidgets",
     "opencv-python-headless>=5.1.0.95",
     "transformers>=5.26.0",
+    "pillow-heif>=1.9.0",
 ]
 
 [tool.uv]
