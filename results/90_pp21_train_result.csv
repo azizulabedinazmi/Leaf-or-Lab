@@ -1,0 +1,2 @@
+arch,size,labels,thresholds,val_f1_th05,val_f1_tuned,n_train,n_val
+convnext_small.fb_in22k_ft_in1k,384,"['scab', 'rust', 'frog_eye_leaf_spot', 'complex', 'powdery_mildew', 'healthy']","[0.4, 0.35, 0.5, 0.4, 0.7, 0.55]",0.948909155937053,0.9516988555078684,16768,1864
