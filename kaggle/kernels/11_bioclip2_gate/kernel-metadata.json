@@ -1,0 +1,15 @@
+{
+  "id": "azizulabedinazmi/leaf-or-lab-11-bioclip2-gate",
+  "title": "Leaf Or Lab 11 Bioclip2 Gate",
+  "code_file": "11_bioclip2_gate.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["abdallahalidev/plantvillage-dataset"],
+  "competition_sources": ["plant-pathology-2021-fgvc8"],
+  "kernel_sources": ["azizulabedinazmi/leaf-or-lab-00-data", "azizulabedinazmi/leaf-or-lab-01-leakage-splits", "azizulabedinazmi/leaf-or-lab-07-confirm", "azizulabedinazmi/leaf-or-lab-09-four-field-sets"],
+  "model_sources": []
+}
