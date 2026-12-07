@@ -303,7 +303,11 @@ per-photo similarity to PlantDoc is in `results/09_tomato_near_copies.csv`.
    weakness?
 2. Partial fine-tuning (only the last blocks, or LoRA) to find where transfer is lost; a BioCLIP-2 probe with a small
    lab-accuracy fix (e.g. probe + kNN) to meet the ≤ 1 point gate.
-3. Novelty check (`deep-research`).
+3. Novelty check (`deep-research`): done, see [docs/related_work.md](docs/related_work.md). Concurrent work (Khalil et
+   al. 2026, under review) already reports BioCLIP 2 as the best lab-to-field encoder on PlantDoc and Plant Pathology,
+   so the paper's contributions shift to: PlantDoc-only conclusions reverse on other field sets; cross-dataset
+   contamination of a 2026 field set; the background is not the main cause.
+4. Visually check a sample of the 342 flagged tomato/PlantDoc pairs before claiming contamination.
 
 ## Gates for the pivot
 
