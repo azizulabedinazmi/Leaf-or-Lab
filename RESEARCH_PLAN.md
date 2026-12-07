@@ -345,6 +345,47 @@ assistant; to be confirmed by the author) as same photo / same scene / different
 The conclusions of notebook 09 do not change with the refined rule. (The old rule gives 488 clean photos here vs 489
 in notebook 09, because the saved cosine values are rounded to 4 decimals.)
 
+## Notebook 11 results: closing BioCLIP-2's lab gap (2026-12-07, Kaggle T4)
+
+Probe strength C (0.3–300), kNN (k = 10) and probe + kNN on frozen BioCLIP-2 features; every setting chosen on the
+PlantVillage validation split only. Mean of 3 seeds; gains in points against the ResNet-50 baseline evaluated in the
+same notebook (lab = full PlantVillage test split, 7,680 images).
+
+| Setting | Val | Lab | Lab gain | PlantDoc | Apple | Tomato clean | Potato |
+|---|---|---|---|---|---|---|---|
+| ResNet-50 baseline | 99.4 | 99.4 | 0 | 28.0 | 44.6 | 31.2 | 80.1 |
+| Probe C = 10 (as before) | 98.3 | 98.0 | −1.4 | 58.4 | 58.0 | 35.3 | 91.0 |
+| **Probe + kNN C = 300 (chosen on val)** | 99.1 | 98.6 | **−0.7** | 58.0 | 61.7 | 34.5 | 91.1 |
+| Probe C = 300 (best probe on val) | 98.9 | 98.6 | −0.7 | 53.8 | 55.4 | 31.7 | 92.9 |
+| kNN k = 10 | 97.4 | 96.2 | −3.2 | 57.1 | 61.6 | 35.5 | 76.9 |
+
+- **The gate passes** for probe + kNN at C = 300: on every seed the lab loss is 0.67–0.83 points and the PlantDoc gain
+  is +28.9 to +30.7.
+- **Trade-off:** raising C buys lab accuracy and costs field accuracy (PlantDoc 59.3 → 53.8 for the probe from C = 1 to
+  300). The kNN vote recovers most of that field loss without hurting the lab score.
+- **Tomato is fragile:** per seed the clean-tomato gain is +5.9, −3.3 and +7.4; the ResNet-50 itself varies ±4.7 on
+  this set. Apple and potato gains hold on every seed.
+- C = 300 is the edge of the grid; a larger C might be chosen on validation, likely with smaller field gains.
+
+## Notebook 12 results: second and third CNN architecture (2026-12-07, Kaggle T4)
+
+ConvNeXt-T and EfficientNet-B0 trained with the notebook 07 baseline recipe (5 epochs, AdamW, 3 seeds); BioCLIP-2
+probe as in notebook 09 (C = 10). Mean of 3 seeds:
+
+| Model | Lab | PlantDoc | Apple | Tomato clean | Tomato phone clean | Potato |
+|---|---|---|---|---|---|---|
+| ResNet-50 | 99.4 | 28.0 | 44.6 | 31.2 | 36.5 | 80.1 |
+| ConvNeXt-T | 99.8 | 28.4 | 42.8 | 24.7 | 22.7 | 87.9 |
+| EfficientNet-B0 | 99.7 | 23.0 | 37.3 | 27.4 | 31.9 | 71.9 |
+| BioCLIP-2 probe | 98.0 | 58.4 | 58.0 | 35.2 | 45.2 | 90.9 |
+
+- **The field gap is architecture-independent:** three CNNs within 0.4 lab points all score 23–28% on PlantDoc.
+- **BioCLIP-2 beats every CNN on every field set and seed** (27 seed-matched comparisons per set), except one: clean
+  tomato against ResNet-50 seed 1 (−1.3). Against ConvNeXt-T it is +10.0 to +10.7 on clean tomato.
+- With C = 10 its lab loss is 1.3–1.9 points against these CNNs; notebook 11's C = 300 setting would be needed to stay
+  within 1 point of ResNet-50, and it was not tested against ConvNeXt-T (99.8%).
+- The project rule "3 seeds and a second architecture" is now met for the CNN baseline.
+
 ## Gates for the pivot
 
 - **Diagnosis is a result** if one or two factors explain most of the drop (e.g. a colour/white-balance shift alone
