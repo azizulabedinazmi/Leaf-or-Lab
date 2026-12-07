@@ -380,7 +380,7 @@ probe as in notebook 09 (C = 10). Mean of 3 seeds:
 | BioCLIP-2 probe | 98.0 | 58.4 | 58.0 | 35.2 | 45.2 | 90.9 |
 
 - **The field gap is architecture-independent:** three CNNs within 0.4 lab points all score 23–28% on PlantDoc.
-- **BioCLIP-2 beats every CNN on every field set and seed** (27 seed-matched comparisons per set), except one: clean
+- **BioCLIP-2 beats every CNN on every field set and seed** (9 seed-matched comparisons per set: 3 CNNs × 3 seeds), except one: clean
   tomato against ResNet-50 seed 1 (−1.3). Against ConvNeXt-T it is +10.0 to +10.7 on clean tomato.
 - With C = 10 its lab loss is 1.3–1.9 points against these CNNs; notebook 11's C = 300 setting would be needed to stay
   within 1 point of ResNet-50, and it was not tested against ConvNeXt-T (99.8%).
