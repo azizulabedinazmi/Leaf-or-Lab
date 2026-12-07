@@ -1,0 +1,11 @@
+\section{Conclusion}\label{sec:conclusion}
+
+A lab-to-field result measured on PlantDoc alone is a statement about PlantDoc. Of the effects we would have reported from PlantDoc, the DINOv2 gain, the zero-shot advantage and the augmentation gain all reverse on at least one of three further field sets, and PlantDoc accuracy says nothing about potato accuracy. A new field set does not guarantee independence either: \res{CopiesPct}\% of a 2026 tomato set are PlantDoc images. The lab background, the usual explanation for the gap, accounts for a few points. What survives every test we ran is a linear probe on frozen BioCLIP-2 features, which concurrent work also found.
+
+For future work we suggest three practices: test on at least two field sets from different sources; screen new field sets for near-copies of existing ones with an image embedding before scoring; and report per-seed results when a field set has only a few hundred photos.
+
+\section*{AI-use disclosure}
+The author used an AI assistant (a large language model) as a coding and writing assistant: to draft notebook code, to run and monitor Kaggle jobs, to help judge the sampled tomato and PlantDoc image pairs, to search the literature, and to draft and edit the text. Every number in the paper is written by an executed notebook from the saved results. The author reviewed the code, the image-pair judgments and the text, and is responsible for the content. AI tools are not authors.
+
+\section*{Code and data availability}
+Code and result files: \href{https://github.com/azizulabedinazmi/Leaf-or-Lab}{github.com/azizulabedinazmi/Leaf-or-Lab}. Notebooks: \href{https://www.kaggle.com/azizulabedinazmi/code}{kaggle.com/azizulabedinazmi/code}. The datasets are not redistributed and keep their source licences: PlantVillage~\citep{hughes2015}, PlantDoc~\citep{singh2020plantdoc}, Plant Pathology 2021~\citep{pp2021}, the tomato set~\citep{malik2026tomato} (CC BY 4.0) and the potato set~\citep{laizer2023potato} (CC BY 4.0). The list of tomato photos flagged as PlantDoc copies is in \texttt{results/10\_tomato\_copies.csv}.

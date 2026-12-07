@@ -1,0 +1,13 @@
+\section{Experimental setup}\label{sec:setup}
+
+\paragraph{Seeds.} Every trained model is run with three seeds. For a frozen probe, a seed is a random 90\% subset of the training split, so the spread reflects the training data, not only the optimiser. Tables report the mean over seeds; per-seed results are in the repository.
+
+\paragraph{Rules fixed in advance.} The project fixed three decision rules before the corresponding experiments ran.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Background (go/no-go).} The background counts as the main shortcut if swap costs at least 10 points against normal lab accuracy, or if background-only accuracy is far above chance.
+  \item \textbf{Field-fix gate.} A fix passes if it gains at least 5 points over the ResNet-50 on PlantDoc on every seed and loses at most 1 point of lab test accuracy.
+  \item \textbf{Copies.} The first tomato copy rule (cosine $\geq 0.90$) was fixed before tomato scores were computed; the refined rule was set by visual inspection of sampled pairs, without looking at model accuracy.
+\end{itemize}
+When a setting must be chosen, such as $C$ for the BioCLIP-2 gate test, it is chosen on the PlantVillage validation split only. No field image is used for any choice.
+
+\paragraph{Compute.} All notebooks ran on Kaggle with one NVIDIA T4 GPU, or on CPU for the data and audit notebooks. Field images are resized once to a short side of 448 pixels and cached, so every model reads the same pixels.
