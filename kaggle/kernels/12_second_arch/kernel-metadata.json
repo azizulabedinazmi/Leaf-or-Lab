@@ -1,0 +1,15 @@
+{
+  "id": "azizulabedinazmi/leaf-or-lab-12-second-arch",
+  "title": "Leaf Or Lab 12 Second Arch",
+  "code_file": "12_second_arch.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["abdallahalidev/plantvillage-dataset"],
+  "competition_sources": ["plant-pathology-2021-fgvc8"],
+  "kernel_sources": ["azizulabedinazmi/leaf-or-lab-00-data", "azizulabedinazmi/leaf-or-lab-01-leakage-splits", "azizulabedinazmi/leaf-or-lab-07-confirm", "azizulabedinazmi/leaf-or-lab-09-four-field-sets"],
+  "model_sources": []
+}
