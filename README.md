@@ -17,6 +17,7 @@ leaf mask. Full plan and go/no-go rules: [RESEARCH_PLAN.md](RESEARCH_PLAN.md).
 | [07_confirm](notebooks/07_confirm.ipynb) | 3-seed confirmation: augmentations, centre crop, DINOv2 S/B/L probes, fine-tuned DINOv2, fixed diagnosis | done: DINOv2-L probe 51.5 ± 0.2% on PlantDoc (+23.5 pts); fine-tuned DINOv2 27.4% |
 | [08_contamination](notebooks/08_contamination.ipynb) | Contamination check: second field set (Plant Pathology 2021) + re-crop memorisation probe | done: probe result holds on both field sets; zero-shot and DINOv2 advantages are PlantDoc-specific |
 | [09_four_field_sets](notebooks/09_four_field_sets.ipynb) | Adds Pakistan tomato (2026) and Tanzania potato field sets, near-duplicate check | done: only the BioCLIP-2 probe beats the ResNet-50 on all four field sets, also with the 342 tomato photos that copy PlantDoc removed |
+| [10_near_copy_check](notebooks/10_near_copy_check.ipynb) | Visual check of the tomato photos flagged as PlantDoc copies | done: ≥ 0.95 all copies, 0.90–0.92 none; ~35% of the tomato set are PlantDoc copies; BioCLIP-2 result holds |
 | [90_pp21_train](notebooks/90_pp21_train.ipynb), [91_pp21_submit](notebooks/91_pp21_submit.ipynb) | Side project, not in the paper: Plant Pathology 2021 Kaggle late submission | done: 0.807 public / 0.818 private mean F1 |
 | [04_openset](notebooks/04_openset.ipynb) | Unseen-disease detection | outline |
 | [05_severity](notebooks/05_severity.ipynb) | Label-free lesion-area severity | outline |
@@ -47,12 +48,16 @@ Notebook 08 tested this on a second field set, Plant Pathology 2021 (apple-orcha
 - **Memorisation probe:** it finds no exact memorisation, but it cannot rule out near-duplicate contamination.
 
 Notebook 09 added tomato (Pakistan, 2026) and potato (Tanzania) field sets:
-- **342 of the 830 tomato photos are near-copies of PlantDoc images** (DINOv2-L cosine ≥ 0.90), although the set was
-  published in 2026. The tomato numbers below use the 489 clean photos.
+- **About a third of the 830 tomato photos are copies of PlantDoc images**, although the set was published in 2026.
+  Notebook 09 flagged 342 (DINOv2-L cosine ≥ 0.90). Notebook 10 checked a sample by eye: every pair at ≥ 0.95 is the
+  same photo, but none at 0.90–0.92 is, so the refined count is 288 copies. The tomato numbers below use the 489
+  photos left after the stricter 0.90 cut.
 - **Only the BioCLIP-2 linear probe beats the ResNet-50 on all four field sets:** +30.4 points on PlantDoc, +13.4 on
   apple, +6.0 on clean tomato (+10.5 on its phone-resolution photos) and +10.8 on potato, at a lab cost of 1.4 points.
   The tomato gain varies by seed (+0.8 to +9.8) because the baseline itself varies.
 - **The SigLIP2 probe falls below the ResNet-50** on clean tomato (25.6% vs 31.3%).
+- With the refined copy rule (542 clean photos, seed 0) the BioCLIP-2 probe still leads the ResNet-50 by +5.7 points
+  (+7.6 on phone-resolution photos).
 - No probe passes the strict gate (at most 1 lab point lost).
 
 All experiments live in notebooks. They run on Kaggle (00 on CPU, 01–02 on a T4 GPU); Kaggle settings are in

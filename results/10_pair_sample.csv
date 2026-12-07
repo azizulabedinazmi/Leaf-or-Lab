@@ -1,0 +1,49 @@
+pair_id,band,band_size,path,zip_name,class_name,nearest_plantdoc,max_cos_plantdoc,nearest_same_class
+P00,ge_0.95,238,tom_0811.jpg,Tomato Dataset/Dataset (raw)/Tomato_Septoria_leaf_spot/TomatoDisease_IMG_2744_2016Jul01_original.JPG_1472858324.jpg,Tomato___Septoria_leaf_spot,TomatoDisease_IMG_2744_2016Jul01_original.JPG_1472858324.jpg,0.9992,True
+P01,ge_0.95,238,tom_0450.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/23601051_1572608349449262_2029169498_o.jpg,Tomato___Leaf_Mold,23601051_1572608349449262_2029169498_o.jpg,0.999,True
+P02,ge_0.95,238,tom_0682.jpg,Tomato Dataset/Dataset (raw)/Tomato_Septoria_leaf_spot/EB_(22).jpg,Tomato___Septoria_leaf_spot,dscn3175.jpg,0.9987,False
+P03,ge_0.95,238,tom_0438.jpg,Tomato Dataset/Dataset (raw)/Tomato_leaf_yellow_curl_virus/tylcv1-.jpg,Tomato___Tomato_Yellow_Leaf_Curl_Virus,tylcv1-.jpg,0.9981,True
+P04,ge_0.95,238,tom_0748.jpg,Tomato Dataset/Dataset (raw)/Tomato_Septoria_leaf_spot/septoria_tom_leaves1x1200.jpg,Tomato___Septoria_leaf_spot,septoria_tom_leaves1x1200.jpg,0.9946,True
+P05,ge_0.95,238,tom_0261.jpg,Tomato Dataset/Dataset (raw)/Tomato_leaf_late_blight/924977LateBlightLeaf.jpg,Tomato___Late_blight,LateBlightLeaf.jpg,0.9867,True
+P06,ge_0.95,238,tom_0380.jpg,Tomato Dataset/Dataset (raw)/Tomato_leaf_yellow_curl_virus/8227475116_0d40e8f21c_b.jpg,Tomato___Tomato_Yellow_Leaf_Curl_Virus,8227475116_0d40e8f21c_b.jpg,0.979,True
+P07,ge_0.95,238,tom_0684.jpg,Tomato Dataset/Dataset (raw)/Tomato_Septoria_leaf_spot/EB_(969).jpg,Tomato___Septoria_leaf_spot,IMG_2436w.jpg,0.9737,False
+P08,ge_0.95,238,tom_0634.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/TomatoLeafMold1-50QUALITY-16lgkq6.jpg,Tomato___Leaf_Mold,TomatoLeafMold1-50QUALITY-16lgkq6.jpg,0.9713,True
+P09,ge_0.95,238,tom_0453.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/6032331.JPG.jpg,Tomato___Leaf_Mold,6032331.JPG.jpg,0.9694,True
+P10,ge_0.95,238,tom_0796.jpg,Tomato Dataset/Dataset (raw)/Tomato_Septoria_leaf_spot/SS_ (994).jpg,Tomato___Septoria_leaf_spot,tomato-septoria-leaf-spot-600.jpg,0.9604,True
+P11,ge_0.95,238,tom_0421.jpg,Tomato Dataset/Dataset (raw)/Tomato_leaf_yellow_curl_virus/latest_cb=20100719124603.jpg,Tomato___Tomato_Yellow_Leaf_Curl_Virus,latest_cb=20100719124603.jpg,0.9548,True
+P12,0.92-0.95,48,tom_0051.jpg,Tomato Dataset/Dataset (raw)/Tomato_Early_blight_leaf/halleck_tomato_earlyblight__inline-half.jpg,Tomato___Early_blight,halleck_tomato_earlyblight__inline-half.jpg,0.947,True
+P13,0.92-0.95,48,tom_0113.jpg,Tomato Dataset/Dataset (raw)/Tomato_Early_blight_leaf/tomatoblight.jpg,Tomato___Early_blight,EBTomato.jpg,0.9463,True
+P14,0.92-0.95,48,tom_0667.jpg,Tomato Dataset/Dataset (raw)/Tomato_Septoria_leaf_spot/bnX8Q.jpg,Tomato___Septoria_leaf_spot,bnX8Q.jpg,0.9448,True
+P15,0.92-0.95,48,tom_0766.jpg,Tomato Dataset/Dataset (raw)/Tomato_Septoria_leaf_spot/SS_ (31).jpg,Tomato___Septoria_leaf_spot,5454635393351680.jpeg.jpg,0.9411,True
+P16,0.92-0.95,48,tom_0650.jpg,Tomato Dataset/Dataset (raw)/Tomato_Septoria_leaf_spot/5775225744523264.jpeg.jpg,Tomato___Septoria_leaf_spot,5775225744523264.jpeg.jpg,0.94,True
+P17,0.92-0.95,48,tom_0675.jpg,Tomato Dataset/Dataset (raw)/Tomato_Septoria_leaf_spot/early-blight-closeup-sm.jpg,Tomato___Septoria_leaf_spot,early-blight-closeup-NCSU.jpg,0.9398,False
+P18,0.92-0.95,48,tom_0297.jpg,Tomato Dataset/Dataset (raw)/Tomato_leaf_late_blight/late_jpg.rf.f64883c6ac50eb4f477851ddc23305e8.jpg,Tomato___Late_blight,late.jpg,0.9353,False
+P19,0.92-0.95,48,tom_0647.jpg,Tomato Dataset/Dataset (raw)/Tomato_Septoria_leaf_spot/49-Septoria-leaf-spot.jpg,Tomato___Septoria_leaf_spot,49-Septoria-leaf-spot.jpg,0.9328,True
+P20,0.92-0.95,48,tom_0744.jpg,Tomato Dataset/Dataset (raw)/Tomato_Septoria_leaf_spot/Sept9-300x225.jpg,Tomato___Septoria_leaf_spot,Sept9-300x225.jpg,0.9319,True
+P21,0.92-0.95,48,tom_0290.jpg,Tomato Dataset/Dataset (raw)/Tomato_leaf_late_blight/late_blight_tomato_leaf.jpg,Tomato___Late_blight,late_blight_tomato_leaf.jpg,0.9309,True
+P22,0.92-0.95,48,tom_0711.jpg,Tomato Dataset/Dataset (raw)/Tomato_Septoria_leaf_spot/IMG_0634.jpeg,Tomato___Septoria_leaf_spot,late-blight-leaves.jpg,0.9219,False
+P23,0.92-0.95,48,tom_0611.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG-20240812-WA0349.jpg,Tomato___Leaf_Mold,top-leaf-mold-Fulva-fulvea-WN.jpg,0.92,True
+P24,0.90-0.92,56,tom_0106.jpg,Tomato Dataset/Dataset (raw)/Tomato_Early_blight_leaf/IMG-20240812-WA0445.jpg,Tomato___Early_blight,tomato_septoria_05_zoom.jpg,0.9148,False
+P25,0.90-0.92,56,tom_0016.jpg,Tomato Dataset/Dataset (raw)/Tomato_Early_blight_leaf/1723454507240.jpg,Tomato___Early_blight,tomato-blight-phytophthora-infestans-early-stages-on-tomato-plant-b5n952.jpg,0.9141,True
+P26,0.90-0.92,56,tom_0604.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG-20240728-WA0103.jpg,Tomato___Leaf_Mold,earlyblight21_.jpg,0.9137,False
+P27,0.90-0.92,56,tom_0595.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG-20240728-WA0085.jpg,Tomato___Leaf_Mold,image233.jpg,0.9137,True
+P28,0.90-0.92,56,tom_0114.jpg,Tomato Dataset/Dataset (raw)/Tomato_Early_blight_leaf/tomato-blight-early-leaf.jpg,Tomato___Early_blight,Tomato_Septoria_Leaf_Spot.jpg,0.9133,False
+P29,0.90-0.92,56,tom_0532.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG-20240727-WA0117.jpg,Tomato___Leaf_Mold,leafmoldtomato1.jpg,0.9108,True
+P30,0.90-0.92,56,tom_0602.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG-20240728-WA0101.jpg,Tomato___Leaf_Mold,6078710516023296.jpeg.jpg,0.909,False
+P31,0.90-0.92,56,tom_0580.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG-20240728-WA0063.jpg,Tomato___Leaf_Mold,6078710516023296.jpeg.jpg,0.9077,False
+P32,0.90-0.92,56,tom_0014.jpg,Tomato Dataset/Dataset (raw)/Tomato_Early_blight_leaf/1723454506040.jpg,Tomato___Early_blight,leafspot-5aba8283642dca003687f6fa.jpg,0.9076,False
+P33,0.90-0.92,56,tom_0497.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG-20240724-WA0103.jpg,Tomato___Leaf_Mold,5866245865865216.jpeg.jpg,0.9067,False
+P34,0.90-0.92,56,tom_0514.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG-20240725-WA0037.jpg,Tomato___Leaf_Mold,3bacterial-canker1.jpg,0.9061,False
+P35,0.90-0.92,56,tom_0519.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG-20240727-WA0038.jpg,Tomato___Leaf_Mold,Canker-GHTom-CAG-leaf-collapse-copy-50-QUALITY-1ur7cyk.jpg,0.902,False
+P36,0.85-0.90 (control),217,tom_0190.jpg,Tomato Dataset/Dataset (raw)/Tomato_Healthy_leaf/IMG_20251102_153353.jpg,Tomato___healthy,Leaf%2Bspot%2B1000.jpg,0.8984,False
+P37,0.85-0.90 (control),217,tom_0577.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG-20240728-WA0059.jpg,Tomato___Leaf_Mold,tomato_leaf-mold_03_zoom.jpg,0.8969,True
+P38,0.85-0.90 (control),217,tom_0338.jpg,Tomato Dataset/Dataset (raw)/Tomato_leaf_late_blight/Lb67_change_90.jpg,Tomato___Late_blight,early-blight-pp-labeled_orig.jpg,0.8939,False
+P39,0.85-0.90 (control),217,tom_0548.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG-20240727-WA0172.jpg,Tomato___Leaf_Mold,leafmoldtomato1.jpg,0.893,True
+P40,0.85-0.90 (control),217,tom_0552.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG-20240727-WA0199.jpg,Tomato___Leaf_Mold,tomato_leaf-mold_03_zoom.jpg,0.8839,True
+P41,0.85-0.90 (control),217,tom_0596.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG-20240728-WA0086.jpg,Tomato___Leaf_Mold,caf212ccf4696675469a0beaa9e57213.jpg,0.8834,False
+P42,0.85-0.90 (control),217,tom_0727.jpg,Tomato Dataset/Dataset (raw)/Tomato_Septoria_leaf_spot/IMG-20240812-WA0213.jpg,Tomato___Septoria_leaf_spot,leaf-spot3-big.jpg,0.8817,False
+P43,0.85-0.90 (control),217,tom_0446.jpg,Tomato Dataset/Dataset (raw)/Tomato_leaf_yellow_curl_virus/virus1.jpg,Tomato___Tomato_Yellow_Leaf_Curl_Virus,virus1.jpg,0.877,True
+P44,0.85-0.90 (control),217,tom_0482.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG-20240724-WA0044.jpg,Tomato___Leaf_Mold,top-leaf-mold-Fulva-fulvea-WN.jpg,0.8746,True
+P45,0.85-0.90 (control),217,tom_0010.jpg,Tomato Dataset/Dataset (raw)/Tomato_Early_blight_leaf/1723454503368.jpg,Tomato___Early_blight,late_blight_tomato_leaf_.jpg,0.8705,False
+P46,0.85-0.90 (control),217,tom_0472.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG_20251102_160910.jpg,Tomato___Leaf_Mold,tomato_late-blight_05_zoom.jpg,0.8703,False
+P47,0.85-0.90 (control),217,tom_0518.jpg,Tomato Dataset/Dataset (raw)/Tomato_mold_leaf/IMG-20240727-WA0037.jpg,Tomato___Leaf_Mold,dscn6690.jpg,0.8521,True

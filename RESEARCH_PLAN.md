@@ -268,7 +268,8 @@ per-photo similarity to PlantDoc is in `results/09_tomato_near_copies.csv`.
 - **The 2026 tomato set contains PlantDoc images.**
   - 238 of its 830 "original" photos have a DINOv2-L cosine ≥ 0.95 to a PlantDoc image (maximum 0.9997), and 342
     are ≥ 0.90.
-  - So about 40% of this "post-cutoff field set" overlaps a 2019 web-scraped set, and the claim that every tomato
+  - Notebook 10 checked a sample by eye and refined this to 288 copies (35%); see below. So about a third of this
+    "post-cutoff field set" overlaps a 2019 web-scraped set, and the claim that every tomato
     photo is new does not hold.
   - For 74% of the near-copies, the closest PlantDoc image has the same class.
   - Septoria leaf spot is the most affected class (113 of 195 photos); healthy the least (21 of 137).
@@ -307,7 +308,42 @@ per-photo similarity to PlantDoc is in `results/09_tomato_near_copies.csv`.
    al. 2026, under review) already reports BioCLIP 2 as the best lab-to-field encoder on PlantDoc and Plant Pathology,
    so the paper's contributions shift to: PlantDoc-only conclusions reverse on other field sets; cross-dataset
    contamination of a 2026 field set; the background is not the main cause.
-4. Visually check a sample of the 342 flagged tomato/PlantDoc pairs before claiming contamination.
+4. ~~Visually check a sample of the flagged tomato/PlantDoc pairs~~ (done, notebook 10).
+
+## Notebook 10 results: are the flagged tomato photos really PlantDoc copies? (2026-12-07, local CPU)
+
+12 random pairs per cosine band (seed 0), tomato photo next to its nearest PlantDoc image, judged by eye (by the AI
+assistant; to be confirmed by the author) as same photo / same scene / different:
+
+| Cosine band | Photos in band | Same photo | Different | Same pixel size as the PlantDoc image |
+|---|---|---|---|---|
+| ≥ 0.95 | 238 | 12 / 12 | 0 | 84.0% |
+| 0.92–0.95 | 48 | 10 / 12 | 2 | 36–62% |
+| 0.90–0.92 | 56 | 0 / 12 | 12 | 16.1% |
+| 0.85–0.90 (control) | 217 | 0 / 12 | 12 | 10.1% |
+
+- **Contamination confirmed.** Every sampled pair at ≥ 0.95 is the same photo, mostly at the identical pixel size,
+  some cropped (one crop removes a Bugwood watermark). Among them are 2448 × 3264 and 2592 × 1944 photos, so even
+  "phone-resolution" tomato photos can be PlantDoc copies.
+- **The 0.90 threshold over-flagged.** No pair at 0.90–0.92 is a copy; many of those tomato photos carry a 2024 camera
+  date stamp, i.e. they are the authors' own field photos. Both mismatches at 0.92–0.95 were at 0.920–0.922.
+- **Refined rule:** a copy is cosine ≥ 0.93, or cosine ≥ 0.90 with the exact same pixel size. This flags **288 of 830
+  (35%)** photos, against 342 for the old rule. Sample-based estimate: 238 + 48 × 10/12 ≈ 278.
+- In one sampled copy the tomato label (Septoria) disagrees with the PlantDoc file name (early blight).
+
+**Re-scored tomato accuracy (seed 0 only, from notebook 09's saved predictions)**, refined rule, 542 clean photos
+(210 at phone resolution):
+
+| Model / method | Clean | Gain vs ResNet-50 | Phone clean | Gain |
+|---|---|---|---|---|
+| ResNet-50 baseline | 29.0 | 0 | 37.1 | 0 |
+| BioCLIP-2 probe | 34.7 | +5.7 | 44.8 | +7.6 |
+| SigLIP2 SO400M probe | 23.6 | −5.4 | 15.2 | −21.9 |
+| DINOv2-L probe | 24.2 | −4.8 | 14.3 | −22.9 |
+| SigLIP2 SO400M zero-shot | 42.6 | +13.7 | 46.7 | +9.5 |
+
+The conclusions of notebook 09 do not change with the refined rule. (The old rule gives 488 clean photos here vs 489
+in notebook 09, because the saved cosine values are rounded to 4 decimals.)
 
 ## Gates for the pivot
 
