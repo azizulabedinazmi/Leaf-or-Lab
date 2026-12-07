@@ -1,0 +1,5 @@
+model,method,apple_pp21,lab_test,plantdoc,potato_tz,tomato_pk_clean,tomato_pk_phone_clean,plantdoc_vs_resnet50_pts,apple_pp21_vs_resnet50_pts,tomato_pk_clean_vs_resnet50_pts,potato_tz_vs_resnet50_pts,tomato_pk_phone_clean_vs_resnet50_pts,lab_test_vs_resnet50_pts,field_mean
+bioclip2,probe,0.5802,0.9795,0.5843,0.9091,0.3518,0.4524,30.41,13.4,4.0,10.78,8.73,-1.41,0.6063
+resnet50,trained,0.4462,0.9936,0.2802,0.8013,0.3118,0.3651,0.0,0.0,0.0,0.0,0.0,0.0,0.4599
+convnext_t,trained,0.4282,0.9978,0.2836,0.8791,0.2472,0.227,0.3367,-1.8,-6.4567,7.7767,-13.8067,0.42,0.4595
+efficientnet_b0,trained,0.3733,0.9966,0.2303,0.7189,0.2737,0.3191,-4.9933,-7.2833,-3.8133,-8.2433,-4.6,0.3,0.399

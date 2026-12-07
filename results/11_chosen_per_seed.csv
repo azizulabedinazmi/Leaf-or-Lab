@@ -1,0 +1,10 @@
+method,setting,seed,plantdoc_gain_pts,apple_pp21_gain_pts,tomato_pk_clean_gain_pts,potato_tz_gain_pts,tomato_pk_phone_clean_gain_pts,lab_test_gain_pts
+knn,k10,0,29.63,17.75,6.45,-1.2,5.24,-3.38
+knn,k10,1,28.51,17.55,-1.66,-5.53,0.0,-3.25
+knn,k10,2,29.13,15.75,8.12,-2.94,13.33,-3.02
+probe,C300,0,25.95,12.4,2.76,14.47,1.91,-0.8
+probe,C300,1,24.9,10.9,-6.09,7.67,0.96,-0.77
+probe,C300,2,26.61,8.9,4.8,16.06,11.9,-0.58
+probe+knn,C300,0,30.68,18.25,5.9,12.0,6.67,-0.83
+probe+knn,C300,1,28.94,17.2,-3.32,7.0,2.86,-0.67
+probe+knn,C300,2,30.3,15.9,7.38,13.8,14.28,-0.67

@@ -1,0 +1,5 @@
+method,setting,apple_pp21,lab_test,plantdoc,potato_tz,tomato_pk_clean,tomato_pk_phone_clean,val,plantdoc_gain_pts,apple_pp21_gain_pts,tomato_pk_clean_gain_pts,potato_tz_gain_pts,tomato_pk_phone_clean_gain_pts,lab_test_gain_pts,n_field_sets_beating_baseline,lab_gate_ok
+resnet50,baseline,0.4462,0.9936,0.2799,0.8013,0.3118,0.3651,0.9937,0.0,0.0,0.0,0.0,0.0,0.0,0,True
+knn,k10,0.6163,0.9615,0.5708,0.7691,0.3548,0.427,0.9743,29.09,17.0167,4.3033,-3.2233,6.19,-3.2167,3,False
+probe,C300,0.5535,0.9865,0.5381,0.9287,0.3167,0.4143,0.9892,25.82,10.7333,0.49,12.7333,4.9233,-0.7167,4,True
+probe+knn,C300,0.6173,0.9864,0.5797,0.9107,0.345,0.4444,0.9906,29.9733,17.1167,3.32,10.9333,7.9367,-0.7233,4,True
