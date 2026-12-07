@@ -1,0 +1,49 @@
+pair_id,judgment,note
+P00,same_photo,
+P01,same_photo,
+P02,same_photo,
+P03,same_photo,
+P04,same_photo,
+P05,same_photo,
+P06,same_photo,
+P07,same_photo,
+P08,same_photo,
+P09,same_photo,
+P10,same_photo,
+P11,same_photo,PlantDoc copy has a Bugwood watermark; tomato copy is cropped to remove it
+P12,same_photo,
+P13,same_photo,
+P14,same_photo,
+P15,same_photo,tomato copy is a crop of the PlantDoc image
+P16,same_photo,
+P17,same_photo,tomato label Septoria; PlantDoc file name says early blight
+P18,same_photo,tomato copy is a square crop/stretch of the PlantDoc image
+P19,same_photo,
+P20,same_photo,
+P21,same_photo,
+P22,different,
+P23,different,
+P24,different,
+P25,different,
+P26,different,tomato photo carries a 2024 camera date stamp
+P27,different,tomato photo carries a 2024 camera date stamp
+P28,different,
+P29,different,tomato photo carries a 2024 camera date stamp
+P30,different,tomato photo carries a 2024 camera date stamp
+P31,different,tomato photo carries a 2024 camera date stamp
+P32,different,
+P33,different,tomato photo carries a 2024 camera date stamp
+P34,different,tomato photo carries a 2024 camera date stamp
+P35,different,tomato photo carries a 2024 camera date stamp
+P36,different,
+P37,different,tomato photo carries a 2024 camera date stamp
+P38,different,
+P39,different,tomato photo carries a 2024 camera date stamp
+P40,different,tomato photo carries a 2024 camera date stamp
+P41,different,tomato photo carries a 2024 camera date stamp
+P42,different,
+P43,different,
+P44,different,tomato photo carries a 2024 camera date stamp
+P45,different,
+P46,different,
+P47,different,tomato photo carries a 2024 camera date stamp

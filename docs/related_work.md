@@ -15,14 +15,14 @@ paper.
 | 2 | Near-duplicate leakage in random PlantVillage splits does not inflate accuracy | PlantVillage leaf-ID split on Hugging Face; measurement-validity preprint 2026 (< 1 point change) | **Low.** Same conclusion already reported. Use as a confirmation, not a contribution. |
 | 3 | Blur, resolution and leaf scale hurt far more than colour or lighting | Small corruption tests (potato HOG+SVM; TinyCNN; mango CNN robustness) | **Moderate.** No systematic factor decomposition for the lab-to-field gap was found, but the search for it was short. |
 | 4 | Frozen foundation-model probes trained on PlantVillage beat CNNs in the field; BioCLIP-2 is best | **Khalil et al. 2026 (under review)**: 13 encoders, BioCLIP 2 best lab-to-field on PlantDoc (57.6%) and Plant Pathology (65.9%). "From laboratory to field" 2026: DINOv2 linear probe 51.1% on PlantDoc. | **Low for the headline.** Concurrent work reports the same main result. What remains new: two further crops (tomato, potato), and that the DINOv2, SigLIP2 and zero-shot advantages do **not** carry over from PlantDoc to the other field sets. |
-| 5 | A 2026 "field" tomato set has ~41% near-copies of PlantDoc images (342 of 830) | 2 of 33 PlantDoc papers audit near-duplicates (Research Square 2026); PlantDoc/TLD overlap; PlantVillage grape fully inside New Plant Diseases | **High, but narrow.** No report of this specific contamination was found. Needs a visual check of the flagged pairs before it is claimed. |
+| 5 | A 2026 "field" tomato set contains PlantDoc copies: 288 of 830 photos (35%), confirmed by eye on a sample | 2 of 33 PlantDoc papers audit near-duplicates (Research Square 2026); PlantDoc/TLD overlap; PlantVillage grape fully inside New Plant Diseases | **High, but narrow.** No report of this specific contamination was found. Visual check done (notebook 10). |
 
 **Bottom line:** the paper cannot claim "foundation models close the lab-to-field gap" or "BioCLIP-2 transfers best"
 as new; Khalil et al. (2026) and the 2026 frozen-feature paper got there first. The defensible contributions are:
 1. **PlantDoc alone misleads.** Conclusions drawn on PlantDoc (DINOv2 probe, SigLIP2, zero-shot) reverse on apple,
    tomato or potato. Only one model (BioCLIP-2) holds on all four.
-2. **Benchmark contamination.** A new, supposedly post-cutoff field set overlaps PlantDoc by ~41%; per-image audits
-   change the conclusions.
+2. **Benchmark contamination.** A new, supposedly post-cutoff field set overlaps PlantDoc by ~35% (confirmed by
+   eye); per-image audits change the tomato numbers.
 3. **The background is not the main cause** (exact-mask counterfactual), against the 2026 frozen-feature paper's
    explanation.
 4. Supporting: the factor diagnosis (blur/scale) and the leak-free split check.
@@ -118,8 +118,8 @@ Source: Frontiers in Plant Science (known via secondary summaries) | Year: 2016 
 
 ## Before the paper
 1. Read Khalil et al. when it is public, and the 2026 frozen-feature paper's full text; compare numbers and protocols.
-2. Visually check a sample of the 342 flagged tomato/PlantDoc pairs (cosine 0.90–0.95 especially) before claiming
-   contamination.
+2. ~~Visually check the flagged tomato/PlantDoc pairs~~ — done in notebook 10: confirmed for cosine ≥ 0.93; about
+   288 of 830 photos (35%) are PlantDoc copies.
 3. Check Mohanty et al. (2016) directly for the field-accuracy figure.
 4. Run `academic-paper` citation-check before release.
 

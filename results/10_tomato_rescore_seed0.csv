@@ -1,0 +1,14 @@
+model,method,clean_copy_new,clean_copy_old,phone_clean_copy_new,phone_clean_copy_old,clean_copy_new_gain_pts,clean_copy_old_gain_pts,phone_clean_copy_new_gain_pts,phone_clean_copy_old_gain_pts
+siglip2_so400m,zeroshot,0.4262,0.4426,0.4667,0.4794,13.6531,14.959,9.5238,10.8247
+clip_l14_dfn2b,zeroshot,0.4114,0.4242,0.4476,0.4381,12.1771,13.1148,7.619,6.701
+bioclip2,probe,0.3469,0.3668,0.4476,0.4691,5.7196,7.377,7.619,9.7938
+bioclip2,probe+zeroshot,0.3284,0.3484,0.4476,0.4691,3.8745,5.5328,7.619,9.7938
+siglip2_so400m,probe+zeroshot,0.3229,0.3484,0.2476,0.2629,3.321,5.5328,-12.381,-10.8247
+baseline,trained,0.2897,0.293,0.3714,0.3711,0.0,0.0,0.0,0.0
+dinov2l_probe,probe,0.2417,0.2561,0.1429,0.1443,-4.797,-3.6885,-22.8571,-22.6804
+siglip2_so400m,probe,0.2362,0.252,0.1524,0.1598,-5.3506,-4.0984,-21.9048,-21.134
+clip_l14_dfn2b,probe+zeroshot,0.2306,0.2439,0.181,0.1804,-5.9041,-4.918,-19.0476,-19.0722
+clip_l14_dfn2b,probe,0.2288,0.2418,0.1714,0.1701,-6.0886,-5.123,-20.0,-20.1031
+dinov2s_finetuned,trained,0.2288,0.2357,0.1524,0.1598,-6.0886,-5.7377,-21.9048,-21.134
+all_three,trained,0.19,0.1865,0.2333,0.2268,-9.9631,-10.6557,-13.8095,-14.433
+bioclip2,zeroshot,0.1863,0.1906,0.2524,0.2371,-10.3321,-10.2459,-11.9048,-13.4021

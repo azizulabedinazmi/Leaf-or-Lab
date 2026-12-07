@@ -1,0 +1,15 @@
+{
+  "id": "azizulabedinazmi/leaf-or-lab-10-near-copy-check",
+  "title": "Leaf Or Lab 10 Near Copy Check",
+  "code_file": "10_near_copy_check.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["azizulabedinazmi/leaf-or-lab-00-data", "azizulabedinazmi/leaf-or-lab-09-four-field-sets"],
+  "model_sources": []
+}
