@@ -1,0 +1,19 @@
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & PlantDoc & Apple & \multicolumn{2}{c}{Tomato (clean)} & Potato & Lab \\ \cmidrule(lr){4-5}
+Model & & & all & phone & & \\
+\midrule
+ResNet-50 (trained) & 28.0 & 44.6 & 31.3 & 36.9 & 80.1 & 99.4 \\
+\pprowtint ResNet-50 + 3 augs & 32.5 & 45.7 & 22.1$^{\downarrow}$ & 24.7$^{\downarrow}$ & 84.5 & 98.7 \\
+DINOv2-S fine-tuned & 27.4$^{\downarrow}$ & 43.9$^{\downarrow}$ & 22.9$^{\downarrow}$ & 16.8$^{\downarrow}$ & 78.2$^{\downarrow}$ & 99.8 \\
+\midrule
+\pprowtint DINOv2-L probe & 51.5 & 33.8$^{\downarrow}$ & 24.9$^{\downarrow}$ & 13.9$^{\downarrow}$ & 81.4 & 98.6 \\
+CLIP L/14 DFN probe & 48.4 & 57.3 & 24.9$^{\downarrow}$ & 18.4$^{\downarrow}$ & 93.7 & 98.3 \\
+\pprowtint SigLIP2 SO400M probe & 57.5 & 67.7 & 25.6$^{\downarrow}$ & 16.8$^{\downarrow}$ & 93.2 & 98.0 \\
+BioCLIP-2 probe & 58.4 & 58.0 & 37.3 & 47.4 & 91.0 & 98.0 \\
+\midrule
+\pprowtint CLIP L/14 DFN zero-shot & 65.1 & 53.2 & 42.3 & 43.8 & 65.7$^{\downarrow}$ & 28.4 \\
+SigLIP2 SO400M zero-shot & 69.5 & 54.4 & 44.2 & 47.9 & 65.8$^{\downarrow}$ & 53.1 \\
+\pprowtint BioCLIP-2 zero-shot & 49.5 & 40.2$^{\downarrow}$ & 19.0$^{\downarrow}$ & 23.7$^{\downarrow}$ & 53.9$^{\downarrow}$ & 24.4 \\
+\bottomrule
+\end{tabular}

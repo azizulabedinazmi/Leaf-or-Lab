@@ -1,0 +1,82 @@
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage{arxiv}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amsfonts}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage{doi}
+\usepackage{xcolor}
+\usepackage{cleveref}
+\usepackage{preprint}
+
+% Every result comes from the project's code: an export script writes
+% generated/numbers.tex (one \newcommand per number, letters-only names).
+% Never type a result by hand. \res{Name} prints a red [Name] if a macro is missing.
+\IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
+\newcommand{\res}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\textbf{\textcolor{red}{[#1]}}\fi}
+
+% Notes to the author: kept in the source, hidden in the PDF. \showdraftnotestrue shows them.
+\newif\ifshowdraftnotes
+\showdraftnotesfalse
+\newcommand{\draftnote}[1]{\ifshowdraftnotes\textcolor{ppsun}{[Draft note: #1]}\else\ignorespaces\fi}
+
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{makecell}
+
+\title{One Field Set Is Not Enough: Lab-to-Field Conclusions for PlantVillage Models Change with the Test Set}
+
+\author{\href{https://orcid.org/0009-0003-5269-6900}{\includegraphics[scale=0.06]{orcid.pdf}\hspace{1mm}Azizul Abedin Azmi} \\
+	{\small Independent Researcher, Dhaka, Bangladesh}
+}
+
+\date{December 2026}
+
+\renewcommand{\headeright}{Preprint}
+\renewcommand{\undertitle}{Preprint}
+\renewcommand{\shorttitle}{One Field Set Is Not Enough}
+\renewcommand{\ppsubtitle}{Four field test sets, a near-copy audit and an exact-mask background test for plant disease recognition}
+\renewcommand{\ppcategory}{cs.CV}
+\renewcommand{\pplinks}{%
+  \pplink{\faGithub}{https://github.com/azizulabedinazmi/Leaf-or-Lab}{Leaf-or-Lab}%
+  \qquad\pplink{\faKaggle}{https://www.kaggle.com/azizulabedinazmi/code}{Kaggle notebooks}}
+\renewcommand{\ppkeywords}{plant disease recognition; PlantVillage; PlantDoc; domain shift; dataset contamination; foundation models; evaluation}
+
+\hypersetup{
+  pdftitle={One Field Set Is Not Enough: Lab-to-Field Conclusions for PlantVillage Models Change with the Test Set},
+  pdfauthor={Azizul Abedin Azmi},
+  pdfkeywords={plant disease recognition, PlantVillage, PlantDoc, domain shift, dataset contamination, foundation models},
+}
+
+\begin{document}
+\ppfront{
+\maketitle
+\begin{abstract}
+Models trained on PlantVillage reach 99\% on its lab photos and fail on field photos. Most work measures that gap on a single field set, PlantDoc. We test ImageNet CNNs, fine-tuned and frozen DINOv2, CLIP, SigLIP2 and BioCLIP-2 trained only on PlantVillage, with a leak-free split, on four field sets: PlantDoc, Plant Pathology 2021 apple photos, a 2026 tomato set from Pakistan and a potato set from Tanzania. Three conclusions that hold on PlantDoc do not hold on the other sets. Against a ResNet-50, a frozen DINOv2-L probe changes accuracy by \res{GDinoLProbePD} points on PlantDoc and \res{GDinoLProbeApple} on apple; SigLIP2 zero-shot by \res{GSigZsPD} on PlantDoc and \res{GSigZsPotato} on potato; training-time augmentation by \res{GAllThreePD} on PlantDoc and \res{GAllThreeTomClean} on tomato. Across 13 models, PlantDoc accuracy does not predict potato accuracy (Spearman $\rho=\res{RhoPDPotato}$). The 2026 tomato set is not independent of PlantDoc: \res{NCopies} of its \res{NTomato} photos (\res{CopiesPct}\%) are copies of PlantDoc images, a rule we checked by eye on sampled pairs. The common explanation that models read the lab background does not account for the gap: swapping each leaf onto another class's background, using PlantVillage's own leaf masks, costs \res{SwapDropPts} points. One model holds on all four sets: a linear probe on frozen BioCLIP-2 features beats ResNet-50, ConvNeXt-T and EfficientNet-B0 in all but \res{NCnnLosses} of \res{NCnnComparisons} seed-matched comparisons, which agrees with concurrent work on two field sets. We recommend that lab-to-field claims be tested on more than one field set and that new field sets be screened for copies of old ones.
+\end{abstract}
+}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_data}
+\input{sections/04_method}
+\input{sections/05_setup}
+\input{sections/06_results}
+\input{sections/07_analysis}
+\input{sections/08_limitations}
+\input{sections/09_conclusion}
+
+{\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+
+\end{document}

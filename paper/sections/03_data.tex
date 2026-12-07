@@ -1,0 +1,33 @@
+\section{Data}\label{sec:data}
+
+\paragraph{PlantVillage and a leak-free split.} We use the \texttt{color} version of PlantVillage for training and its \texttt{segmented} copy as an exact leaf mask. PlantVillage often contains several photos of one physical leaf. We embed every image with DINOv2 ViT-S/14, link same-class pairs with cosine similarity $\geq 0.95$, and merge linked images into groups. The grouped split (train 38,536, validation 8,089, test 7,680 images) keeps every group on one side. In a random split of the same sizes, \res{NearDupRandomPct}\% of test images have a near-duplicate in train; in the grouped split, \res{NearDupGroupedPct}\%. All lab numbers below use the grouped split. A ResNet-50 scores \res{RandomSplitAcc}\% on the random split and \res{GroupedSplitAcc}\% on the grouped one, so leakage does not inflate CNN accuracy here.
+
+\paragraph{Field sets.} \Cref{tab:datasets} lists the four field sets. Each is restricted to classes that also exist in PlantVillage, and predictions are restricted to the classes present in the test set (\emph{mapped accuracy}).
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{PlantDoc}~\citep{singh2020plantdoc}: web-collected photos of 13 crops; \res{NPlantDoc} images in \res{ClsPlantDoc} classes.
+  \item \textbf{Apple}: Plant Pathology 2021~\citep{thapa2020,pp2021}, orchard photos from Cornell; 500 photos for each of \res{ClsApple} classes, \res{NApple} in total. The photos were released without captions, so they are less likely than PlantDoc to appear in web image-text data.
+  \item \textbf{Tomato}~\citep{malik2026tomato}: phone photos from Pakistan, released in 2026 (CC BY 4.0). We use only the \res{NTomatoAll} original photos in \res{ClsTomatoAll} classes; the set's larger count consists of augmented copies of them. \Cref{sec:results-copies} removes copies of PlantDoc images, leaving a \emph{clean} subset. The four-set comparison (\cref{tab:fourfields}) removes every photo with DINOv2-L cosine $\geq 0.90$ to a PlantDoc image (\res{NTomatoClean} left), the rule fixed before any model was scored; the later experiments use the refined rule of \cref{sec:results-copies} (\res{NTomatoCleanNew} left). The \emph{phone} subset keeps photos whose short side is at least 1000 pixels.
+  \item \textbf{Potato}~\citep{laizer2023potato}: photos from Tanzania (CC BY 4.0); 500 per class, \res{NPotato} in \res{ClsPotato} classes. Of the zip members named \texttt{.jpg}, \res{PotatoSkipped} could not be opened; \res{PotatoAppleDouble} of them start with the AppleDouble header and are macOS metadata files, not photos.
+\end{itemize}
+No apple or potato photo is a near-duplicate of a PlantVillage training image (maximum DINOv2-L cosine \res{MaxCosPV}).
+
+\begin{table}[t]
+  \centering
+  \caption{Field test sets. Chance is one over the number of classes.}
+  \label{tab:datasets}
+  \small
+  \begin{tabular}{@{}lrrl@{}}
+    \toprule
+    Set & Photos & Classes & Source \\
+    \midrule
+    PlantDoc & \res{NPlantDoc} & \res{ClsPlantDoc} & web, 2019 \\
+    \pprowtint Apple & \res{NApple} & \res{ClsApple} & orchard, USA \\
+    Tomato (all) & \res{NTomatoAll} & \res{ClsTomatoAll} & phone, Pakistan, 2026 \\
+    \pprowtint Tomato (clean, cos rule) & \res{NTomatoClean} & \res{ClsTomatoClean} & cosine $\geq 0.90$ removed \\
+    Tomato (clean, refined) & \res{NTomatoCleanNew} & \res{ClsTomatoClean} & refined rule, \cref{sec:results-copies} \\
+    \pprowtint Tomato phone (clean) & \res{NTomatoPhoneClean} & \res{ClsTomatoClean} & short side $\geq$ 1000\,px \\
+    Potato & \res{NPotato} & \res{ClsPotato} & field, Tanzania \\
+    \pprowtint Lab test (subset) & 2{,}000 & 38 & PlantVillage, grouped \\
+    \bottomrule
+  \end{tabular}
+\end{table}
