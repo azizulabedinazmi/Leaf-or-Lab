@@ -235,62 +235,75 @@ The rank agreement across the 13 model/method rows is Spearman ρ = 0.58 (p = 0.
 - Limitation: Plant Pathology covers 4 apple classes only. A third field set covering other crops would strengthen
   the claim.
 
-## Notebook 09 results: four field sets (2026-12-07, Kaggle T4)
+## Notebook 09 results: four field sets (2026-12-07, Kaggle T4, re-run with near-copies removed)
 
 Two field sets are added to PlantDoc and the Plant Pathology apple photos:
 - **Tomato, Pakistan:** Mendeley 2026, CC BY 4.0. Only the 830 original photos are used; its "7,200 images" are
   augmented copies of these. The 300 photos with a short side ≥ 1000 px are also reported separately.
-- **Potato, Tanzania:** Zenodo 2023, CC BY 4.0. 500 readable photos per class.
+  - **Clean subsets:** before any model is scored, each tomato photo is compared with every PlantDoc photo (DINOv2-L
+    cosine). The 342 photos with cosine ≥ 0.90 are removed, leaving **489 clean photos**, 194 of them at phone
+    resolution. The clean set is the one used for the headline tomato numbers.
+- **Potato, Tanzania:** Zenodo 2023, CC BY 4.0. 500 photos per class.
 
 All numbers are mapped accuracy (%). Trained models and probes are means over 3 seeds.
 
-| Model / method | PlantDoc | Apple | Tomato (830) | Tomato phone (300) | Potato | Lab |
-|---|---|---|---|---|---|---|
-| ResNet-50 baseline | 28.0 | 44.6 | 37.3 | 39.5 | 80.1 | 99.4 |
-| ResNet-50 + all three augs | 32.5 | 45.7 | 29.1 | 29.7 | 84.5 | 98.7 |
-| DINOv2-S fine-tuned | 27.4 | 43.9 | 30.4 | 23.7 | 78.2 | 99.8 |
-| DINOv2-L probe | 51.5 | 33.8 | 33.3 | 23.9 | 81.4 | 98.6 |
-| CLIP L/14 DFN probe | 48.4 | 57.3 | 35.2 | 30.9 | 93.7 | 98.3 |
-| SigLIP2 SO400M probe | 57.5 | 67.7 | 40.0 | 28.3 | 93.3 | 98.1 |
-| **BioCLIP-2 probe** | **58.4** | **58.0** | **45.0** | **49.7** | **91.0** | 98.0 |
-| SigLIP2 SO400M zero-shot | 69.5 | 54.5 | 45.5 | 45.7 | 65.8 | 53.2 |
-| BioCLIP-2 probe + zero-shot | 66.7 | 67.3 | 43.3 | 49.1 | 84.1 | 96.6 |
+| Model / method | PlantDoc | Apple | Tomato all (830) | **Tomato clean (489)** | Tomato phone (300) | **Phone clean (194)** | Potato | Lab |
+|---|---|---|---|---|---|---|---|---|
+| ResNet-50 baseline | 28.0 | 44.6 | 37.3 | 31.3 | 39.4 | 36.9 | 80.1 | 99.4 |
+| ResNet-50 + all three augs | 32.5 | 45.7 | 29.1 | 22.1 | 29.7 | 24.7 | 84.5 | 98.7 |
+| DINOv2-S fine-tuned | 27.4 | 43.9 | 30.4 | 22.9 | 23.7 | 16.8 | 78.2 | 99.8 |
+| DINOv2-L probe | 51.5 | 33.8 | 33.3 | 24.9 | 23.9 | 13.9 | 81.4 | 98.6 |
+| CLIP L/14 DFN probe | 48.4 | 57.3 | 35.2 | 24.9 | 30.9 | 18.4 | 93.7 | 98.3 |
+| SigLIP2 SO400M probe | 57.5 | 67.7 | 40.0 | 25.6 | 28.3 | 16.8 | 93.2 | 98.0 |
+| **BioCLIP-2 probe** | **58.4** | **58.0** | **45.0** | **37.3** | **49.7** | **47.4** | **91.0** | 98.0 |
+| SigLIP2 SO400M zero-shot | 69.5 | 54.4 | 45.5 | 44.2 | 45.7 | 47.9 | 65.8 | 53.2 |
+| CLIP L/14 DFN zero-shot | 65.1 | 53.2 | 39.9 | 42.3 | 40.0 | 43.8 | 65.7 | 28.4 |
+| BioCLIP-2 probe + zero-shot | 66.7 | 67.3 | 43.3 | 35.5 | 49.1 | 47.6 | 84.0 | 96.6 |
 
-Chance is 3.6% for PlantDoc, 25% for apple, 16.7% for tomato and 33.3% for potato.
+Chance is 3.6% for PlantDoc, 25% for apple, 16.7% for tomato and 33.3% for potato. The re-run reproduced the first
+run's numbers to within 0.1 point. Per-image seed-0 predictions are in `results/09_predictions_seed0.npz`; the
+per-photo similarity to PlantDoc is in `results/09_tomato_near_copies.csv`.
 
 **Data-quality findings, which belong in the paper:**
 - **The 2026 tomato set contains PlantDoc images.**
-  - 238 of its 830 "original" photos have a DINOv2-L cosine ≥ 0.95 to a PlantDoc image (maximum 0.9997), and 341
+  - 238 of its 830 "original" photos have a DINOv2-L cosine ≥ 0.95 to a PlantDoc image (maximum 0.9997), and 342
     are ≥ 0.90.
-  - So roughly a third of this "post-cutoff field set" was taken from the web, and the claim that every tomato photo
-    is unseen does not hold.
-  - The tomato columns are therefore not independent of PlantDoc. They need re-scoring without those images.
-- **Potato:** 1,487 of the files drawn from the Zenodo zips could not be opened by PIL; 500 readable photos per class
-  were still obtained.
-  - The files are probably a format PIL cannot read (e.g. HEIC); this is not yet checked.
-  - The readable sample may be biased towards one camera or format.
+  - So about 40% of this "post-cutoff field set" overlaps a 2019 web-scraped set, and the claim that every tomato
+    photo is new does not hold.
+  - For 74% of the near-copies, the closest PlantDoc image has the same class.
+  - Septoria leaf spot is the most affected class (113 of 195 photos); healthy the least (21 of 137).
+- **Potato:** the 1,487 files that PIL could not open are not photos. 1,486 start with the AppleDouble header
+  (`00 05 16 07`): they are macOS `._` metadata files inside the zips, with a `.jpg` name. One is a damaged JPEG. So
+  the sample is not biased by camera or format.
   - The potato photos are close-ups of single leaves, close to the PlantVillage framing, which explains why every model
     scores high on them.
 - No apple or potato image is a near-duplicate of a PlantVillage training image (all max cos < 0.92 to PlantVillage).
 
-**What holds across all four field sets:**
-1. **Only the BioCLIP-2 probe beats the ResNet-50 on every field set, including the 300 phone-resolution tomato
-   photos.** The gains are +30.4 (PlantDoc), +13.4 (apple), +7.8 (tomato), +10.2 (tomato phone) and +10.8 (potato),
-   at a lab cost of 1.4 points.
-2. **SigLIP2 SO400M probe is not robust after all.**
-   - It is best on apple, but it scores *below* the ResNet-50 on phone tomato (28.3 vs 39.5).
-   - The "SigLIP2 holds on both field sets" conclusion from notebook 08 is narrowed accordingly.
-3. **Training-time augmentation and fine-tuning hurt on tomato:** −8 and −7 points.
-4. **The gate is still not passed.** Every probe loses 1.1–1.7 lab points, so none meets the strict lab condition
-   (≤ 1 point).
+**What holds across all four field sets (tomato = clean set):**
+1. **Only the BioCLIP-2 probe beats the ResNet-50 on every field set, and it still does without the PlantDoc
+   near-copies.** The gains are +30.4 (PlantDoc), +13.4 (apple), +6.0 (clean tomato), +10.5 (clean phone tomato) and
+   +10.8 (potato), at a lab cost of 1.4 points.
+   - Removing the near-copies lowers the tomato gain from +7.8 to +6.0. It does not remove it.
+   - The tomato gain is not uniform across seeds: +7.4, +0.8 and +9.8 on seeds 0–2 (36.6/37.2/38.0 vs
+     29.2/36.4/28.2). The BioCLIP-2 probe is stable (±0.7); the baseline is not (±4.5). On clean phone tomato it
+     is ahead on every seed (46.9–47.9 vs 30.4–43.3).
+2. **SigLIP2 SO400M probe is not robust.** It is best on apple but well below the ResNet-50 on clean tomato (25.6 vs
+   31.3) and clean phone tomato (16.8 vs 36.9). The "SigLIP2 holds on both field sets" conclusion from notebook 08 is
+   narrowed accordingly.
+3. **Zero-shot does well on clean tomato:** SigLIP2 44.2% and CLIP DFN 42.3%, against 31.3% for the baseline. This is
+   the opposite of apple (notebook 08) and potato, where zero-shot is far below the probes, so it is not a general
+   advantage.
+4. **Training-time augmentation and fine-tuning hurt on tomato:** −9.2 and −8.4 points on the clean set.
+5. **The gate is still not passed.** Every foundation-model probe except DINOv2-L loses 1.1–1.4 lab points (2.8–3.2 for
+   probe + zero-shot), so none meets the strict lab condition (≤ 1 point). The DINOv2-L probe meets the lab condition (−0.8) but falls below the baseline on
+   apple and tomato.
 
 **Next:**
-1. Re-score tomato without the PlantDoc near-duplicates. This needs per-image predictions saved in notebook 09.
-2. Check what the unreadable potato files are, e.g. by installing `pillow-heif`.
-3. A DINOv2 probe trained with scale augmentation, or applied to multi-scale crops: does it fix the small-leaf
+1. A DINOv2 probe trained with scale augmentation, or applied to multi-scale crops: does it fix the small-leaf
    weakness?
-3. Partial fine-tuning (only the last blocks, or LoRA) to find where transfer is lost.
-4. Novelty check (`deep-research`).
+2. Partial fine-tuning (only the last blocks, or LoRA) to find where transfer is lost; a BioCLIP-2 probe with a small
+   lab-accuracy fix (e.g. probe + kNN) to meet the ≤ 1 point gate.
+3. Novelty check (`deep-research`).
 
 ## Gates for the pivot
 
