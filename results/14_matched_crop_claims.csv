@@ -1,0 +1,10 @@
+effect,crop,plantdoc_all,plantdoc_within_crop,plantdoc_same_crop,field_set
+DINOv2-L probe,Apple,23.52,-0.53,-7.33,-10.83
+DINOv2-L probe,Tomato,23.52,-0.53,1.34,-11.32
+DINOv2-L probe,Potato,23.52,-0.53,1.95,1.27
+SigLIP2 SO400M zero-shot,Apple,41.48,15.43,26.86,9.78
+SigLIP2 SO400M zero-shot,Tomato,41.48,15.43,10.05,11.04
+SigLIP2 SO400M zero-shot,Potato,41.48,15.43,-2.55,-14.33
+ResNet-50 + 3 augs,Apple,4.47,0.69,3.3,1.05
+ResNet-50 + 3 augs,Tomato,4.47,0.69,-0.89,-8.75
+ResNet-50 + 3 augs,Potato,4.47,0.69,6.01,4.4

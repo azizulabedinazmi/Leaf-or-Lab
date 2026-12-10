@@ -1,0 +1,13 @@
+rows,n_rows,dataset,rho,p,rho_lo,rho_hi
+13 rows of notebook 09,13,apple_pp21,0.56,0.046,0.125,0.823
+13 rows of notebook 09,13,tomato_clean,0.489,0.09,-0.059,0.794
+13 rows of notebook 09,13,potato_tz,0.011,0.972,-0.503,0.583
+without zero-shot rows,10,apple_pp21,0.697,0.025,0.176,1.0
+without zero-shot rows,10,tomato_clean,0.261,0.467,-0.585,0.698
+without zero-shot rows,10,potato_tz,0.37,0.293,-0.45,0.888
+PlantVillage-trained only (no zero-shot in the row),7,apple_pp21,0.607,0.148,-0.321,1.0
+PlantVillage-trained only (no zero-shot in the row),7,tomato_clean,-0.107,0.819,-1.0,0.765
+PlantVillage-trained only (no zero-shot in the row),7,potato_tz,0.679,0.094,-0.348,1.0
+all 20 rows,20,apple_pp21,0.537,0.015,0.165,0.784
+all 20 rows,20,tomato_clean,0.432,0.057,-0.091,0.735
+all 20 rows,20,potato_tz,0.066,0.782,-0.379,0.559

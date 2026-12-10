@@ -1,0 +1,361 @@
+row,model,method,seed,dataset,acc,balanced,chance_norm
+ResNet-50,baseline,trained,0,plantdoc,0.2704,0.2464,0.2433
+ResNet-50,baseline,trained,0,apple_pp21,0.4365,0.4365,0.2487
+ResNet-50,baseline,trained,0,tomato_clean,0.2896,0.346,0.1475
+ResNet-50,baseline,trained,0,tomato_clean_phone,0.3714,0.336,0.2457
+ResNet-50,baseline,trained,0,potato_tz,0.7853,0.7853,0.678
+ResNet-50,baseline,trained,0,pv_test_2k,0.995,0.9927,0.9949
+ResNet-50,baseline,trained,1,plantdoc,0.2882,0.2585,0.2618
+ResNet-50,baseline,trained,1,apple_pp21,0.4435,0.4435,0.258
+ResNet-50,baseline,trained,1,tomato_clean,0.375,0.3927,0.25
+ResNet-50,baseline,trained,1,tomato_clean_phone,0.419,0.3577,0.3029
+ResNet-50,baseline,trained,1,potato_tz,0.848,0.848,0.772
+ResNet-50,baseline,trained,1,pv_test_2k,0.995,0.9968,0.9949
+ResNet-50,baseline,trained,2,plantdoc,0.2812,0.2593,0.2546
+ResNet-50,baseline,trained,2,apple_pp21,0.4585,0.4585,0.278
+ResNet-50,baseline,trained,2,tomato_clean,0.2667,0.3129,0.12
+ResNet-50,baseline,trained,2,tomato_clean_phone,0.3048,0.2723,0.1657
+ResNet-50,baseline,trained,2,potato_tz,0.7707,0.7707,0.656
+ResNet-50,baseline,trained,2,pv_test_2k,0.9915,0.9898,0.9913
+ResNet-50 + 3 augs,all_three,trained,0,plantdoc,0.3185,0.2871,0.2932
+ResNet-50 + 3 augs,all_three,trained,0,apple_pp21,0.4545,0.4545,0.2727
+ResNet-50 + 3 augs,all_three,trained,0,tomato_clean,0.1938,0.264,0.0325
+ResNet-50 + 3 augs,all_three,trained,0,tomato_clean_phone,0.2333,0.2488,0.08
+ResNet-50 + 3 augs,all_three,trained,0,potato_tz,0.8293,0.8293,0.744
+ResNet-50 + 3 augs,all_three,trained,0,pv_test_2k,0.9875,0.983,0.9872
+ResNet-50 + 3 augs,all_three,trained,1,plantdoc,0.3313,0.3027,0.3065
+ResNet-50 + 3 augs,all_three,trained,1,apple_pp21,0.464,0.464,0.2853
+ResNet-50 + 3 augs,all_three,trained,1,tomato_clean,0.2542,0.3328,0.105
+ResNet-50 + 3 augs,all_three,trained,1,tomato_clean_phone,0.2762,0.2593,0.1314
+ResNet-50 + 3 augs,all_three,trained,1,potato_tz,0.8427,0.8427,0.764
+ResNet-50 + 3 augs,all_three,trained,1,pv_test_2k,0.987,0.9831,0.9866
+ResNet-50 + 3 augs,all_three,trained,2,plantdoc,0.3243,0.299,0.2993
+ResNet-50 + 3 augs,all_three,trained,2,apple_pp21,0.4515,0.4515,0.2687
+ResNet-50 + 3 augs,all_three,trained,2,tomato_clean,0.2208,0.2601,0.065
+ResNet-50 + 3 augs,all_three,trained,2,tomato_clean_phone,0.2381,0.2698,0.0857
+ResNet-50 + 3 augs,all_three,trained,2,potato_tz,0.864,0.864,0.796
+ResNet-50 + 3 augs,all_three,trained,2,pv_test_2k,0.987,0.9835,0.9866
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,0,plantdoc,0.2665,0.2505,0.2393
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,0,apple_pp21,0.396,0.396,0.1947
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,0,tomato_clean,0.2167,0.2652,0.06
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,0,tomato_clean_phone,0.1524,0.2018,-0.0171
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,0,potato_tz,0.7753,0.7753,0.663
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,0,pv_test_2k,0.9985,0.999,0.9985
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,1,plantdoc,0.2839,0.2701,0.2574
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,1,apple_pp21,0.4845,0.4845,0.3127
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,1,tomato_clean,0.2042,0.2537,0.045
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,1,tomato_clean_phone,0.1381,0.1413,-0.0343
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,1,potato_tz,0.7487,0.7487,0.623
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,1,pv_test_2k,0.998,0.9986,0.9979
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,2,plantdoc,0.2723,0.2491,0.2454
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,2,apple_pp21,0.4355,0.4355,0.2473
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,2,tomato_clean,0.2438,0.3083,0.0925
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,2,tomato_clean_phone,0.2238,0.2487,0.0686
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,2,potato_tz,0.822,0.822,0.733
+DINOv2-S fine-tuned,dinov2s_finetuned,trained,2,pv_test_2k,0.998,0.9985,0.9979
+ConvNeXt-T,convnext_t,trained,0,plantdoc,0.289,0.2634,0.2626
+ConvNeXt-T,convnext_t,trained,0,apple_pp21,0.374,0.374,0.1653
+ConvNeXt-T,convnext_t,trained,0,tomato_clean,0.2354,0.2856,0.0825
+ConvNeXt-T,convnext_t,trained,0,tomato_clean_phone,0.2048,0.1905,0.0457
+ConvNeXt-T,convnext_t,trained,0,potato_tz,0.85,0.85,0.775
+ConvNeXt-T,convnext_t,trained,0,pv_test_2k,0.9975,0.9983,0.9974
+ConvNeXt-T,convnext_t,trained,1,plantdoc,0.2816,0.2601,0.255
+ConvNeXt-T,convnext_t,trained,1,apple_pp21,0.4555,0.4555,0.274
+ConvNeXt-T,convnext_t,trained,1,tomato_clean,0.2354,0.3045,0.0825
+ConvNeXt-T,convnext_t,trained,1,tomato_clean_phone,0.2857,0.3238,0.1429
+ConvNeXt-T,convnext_t,trained,1,potato_tz,0.9053,0.9053,0.858
+ConvNeXt-T,convnext_t,trained,1,pv_test_2k,0.9995,0.9998,0.9995
+ConvNeXt-T,convnext_t,trained,2,plantdoc,0.2801,0.2532,0.2534
+ConvNeXt-T,convnext_t,trained,2,apple_pp21,0.455,0.455,0.2733
+ConvNeXt-T,convnext_t,trained,2,tomato_clean,0.2479,0.295,0.0975
+ConvNeXt-T,convnext_t,trained,2,tomato_clean_phone,0.1905,0.2229,0.0286
+ConvNeXt-T,convnext_t,trained,2,potato_tz,0.882,0.882,0.823
+ConvNeXt-T,convnext_t,trained,2,pv_test_2k,0.999,0.999,0.999
+EfficientNet-B0,efficientnet_b0,trained,0,plantdoc,0.2203,0.2069,0.1914
+EfficientNet-B0,efficientnet_b0,trained,0,apple_pp21,0.391,0.391,0.188
+EfficientNet-B0,efficientnet_b0,trained,0,tomato_clean,0.2375,0.3103,0.085
+EfficientNet-B0,efficientnet_b0,trained,0,tomato_clean_phone,0.3524,0.2981,0.2229
+EfficientNet-B0,efficientnet_b0,trained,0,potato_tz,0.7767,0.7767,0.665
+EfficientNet-B0,efficientnet_b0,trained,0,pv_test_2k,0.998,0.9973,0.9979
+EfficientNet-B0,efficientnet_b0,trained,1,plantdoc,0.2401,0.2275,0.212
+EfficientNet-B0,efficientnet_b0,trained,1,apple_pp21,0.3785,0.3785,0.1713
+EfficientNet-B0,efficientnet_b0,trained,1,tomato_clean,0.3354,0.387,0.2025
+EfficientNet-B0,efficientnet_b0,trained,1,tomato_clean_phone,0.2762,0.3112,0.1314
+EfficientNet-B0,efficientnet_b0,trained,1,potato_tz,0.72,0.72,0.58
+EfficientNet-B0,efficientnet_b0,trained,1,pv_test_2k,0.997,0.997,0.9969
+EfficientNet-B0,efficientnet_b0,trained,2,plantdoc,0.2312,0.2209,0.2027
+EfficientNet-B0,efficientnet_b0,trained,2,apple_pp21,0.3495,0.3495,0.1327
+EfficientNet-B0,efficientnet_b0,trained,2,tomato_clean,0.2583,0.335,0.11
+EfficientNet-B0,efficientnet_b0,trained,2,tomato_clean_phone,0.3286,0.2854,0.1943
+EfficientNet-B0,efficientnet_b0,trained,2,potato_tz,0.66,0.66,0.49
+EfficientNet-B0,efficientnet_b0,trained,2,pv_test_2k,0.997,0.9969,0.9969
+DINOv2-L probe,dinov2l_probe,probe_C10,0,plantdoc,0.5167,0.4777,0.4988
+DINOv2-L probe,dinov2l_probe,probe_C10,0,apple_pp21,0.337,0.337,0.116
+DINOv2-L probe,dinov2l_probe,probe_C10,0,tomato_clean,0.2042,0.2835,0.045
+DINOv2-L probe,dinov2l_probe,probe_C10,0,tomato_clean_phone,0.1429,0.2644,-0.0286
+DINOv2-L probe,dinov2l_probe,probe_C10,0,potato_tz,0.814,0.814,0.721
+DINOv2-L probe,dinov2l_probe,probe_C10,0,pv_test_2k,0.9855,0.982,0.9851
+DINOv2-L probe,dinov2l_probe,probe_C10,1,plantdoc,0.5124,0.4747,0.4944
+DINOv2-L probe,dinov2l_probe,probe_C10,1,apple_pp21,0.3395,0.3395,0.1193
+DINOv2-L probe,dinov2l_probe,probe_C10,1,tomato_clean,0.1896,0.2695,0.0275
+DINOv2-L probe,dinov2l_probe,probe_C10,1,tomato_clean_phone,0.1286,0.2465,-0.0457
+DINOv2-L probe,dinov2l_probe,probe_C10,1,potato_tz,0.8,0.8,0.7
+DINOv2-L probe,dinov2l_probe,probe_C10,1,pv_test_2k,0.987,0.9843,0.9866
+DINOv2-L probe,dinov2l_probe,probe_C10,2,plantdoc,0.5163,0.4785,0.4984
+DINOv2-L probe,dinov2l_probe,probe_C10,2,apple_pp21,0.337,0.337,0.116
+DINOv2-L probe,dinov2l_probe,probe_C10,2,tomato_clean,0.1979,0.2802,0.0375
+DINOv2-L probe,dinov2l_probe,probe_C10,2,tomato_clean_phone,0.1429,0.2644,-0.0286
+DINOv2-L probe,dinov2l_probe,probe_C10,2,potato_tz,0.828,0.828,0.742
+DINOv2-L probe,dinov2l_probe,probe_C10,2,pv_test_2k,0.986,0.9826,0.9856
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,0,plantdoc,0.4837,0.4643,0.4646
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,0,apple_pp21,0.573,0.573,0.4307
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,0,tomato_clean,0.1854,0.2731,0.0225
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,0,tomato_clean_phone,0.1714,0.2449,0.0057
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,0,potato_tz,0.9367,0.9367,0.905
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,0,pv_test_2k,0.983,0.9777,0.9825
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,1,plantdoc,0.4841,0.4649,0.465
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,1,apple_pp21,0.5745,0.5745,0.4327
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,1,tomato_clean,0.1875,0.2676,0.025
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,1,tomato_clean_phone,0.1762,0.244,0.0114
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,1,potato_tz,0.9367,0.9367,0.905
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,1,pv_test_2k,0.9825,0.9767,0.982
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,2,plantdoc,0.4837,0.4667,0.4646
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,2,apple_pp21,0.5725,0.5725,0.43
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,2,tomato_clean,0.2,0.2783,0.04
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,2,tomato_clean_phone,0.2,0.2595,0.04
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,2,potato_tz,0.9367,0.9367,0.905
+CLIP L/14 DFN probe,clip_l14_dfn2b,probe_C10,2,pv_test_2k,0.983,0.9758,0.9825
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,0,plantdoc,0.5753,0.5422,0.5595
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,0,apple_pp21,0.6765,0.6765,0.5687
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,0,tomato_clean,0.1812,0.307,0.0175
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,0,tomato_clean_phone,0.1524,0.2757,-0.0171
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,0,potato_tz,0.936,0.936,0.904
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,0,pv_test_2k,0.98,0.9716,0.9795
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,1,plantdoc,0.5764,0.5442,0.5607
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,1,apple_pp21,0.682,0.682,0.576
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,1,tomato_clean,0.1875,0.3187,0.025
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,1,tomato_clean_phone,0.1667,0.2899,0.0
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,1,potato_tz,0.9247,0.9247,0.887
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,1,pv_test_2k,0.981,0.9735,0.9805
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,2,plantdoc,0.5721,0.5431,0.5563
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,2,apple_pp21,0.6715,0.6715,0.562
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,2,tomato_clean,0.1917,0.3184,0.03
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,2,tomato_clean_phone,0.1619,0.2845,-0.0057
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,2,potato_tz,0.9367,0.9367,0.905
+SigLIP2 SO400M probe,siglip2_so400m,probe_C10,2,pv_test_2k,0.9805,0.9731,0.98
+BioCLIP-2 probe,bioclip2,probe_C10,0,plantdoc,0.5811,0.5597,0.5656
+BioCLIP-2 probe,bioclip2,probe_C10,0,apple_pp21,0.582,0.582,0.4427
+BioCLIP-2 probe,bioclip2,probe_C10,0,tomato_clean,0.3292,0.3651,0.195
+BioCLIP-2 probe,bioclip2,probe_C10,0,tomato_clean_phone,0.4476,0.4475,0.3371
+BioCLIP-2 probe,bioclip2,probe_C10,0,potato_tz,0.9107,0.9107,0.866
+BioCLIP-2 probe,bioclip2,probe_C10,0,pv_test_2k,0.98,0.9779,0.9795
+BioCLIP-2 probe,bioclip2,probe_C10,1,plantdoc,0.5834,0.5602,0.568
+BioCLIP-2 probe,bioclip2,probe_C10,1,apple_pp21,0.581,0.581,0.4413
+BioCLIP-2 probe,bioclip2,probe_C10,1,tomato_clean,0.3354,0.3719,0.2025
+BioCLIP-2 probe,bioclip2,probe_C10,1,tomato_clean_phone,0.4524,0.45,0.3429
+BioCLIP-2 probe,bioclip2,probe_C10,1,potato_tz,0.908,0.908,0.862
+BioCLIP-2 probe,bioclip2,probe_C10,1,pv_test_2k,0.98,0.9777,0.9795
+BioCLIP-2 probe,bioclip2,probe_C10,2,plantdoc,0.5873,0.5634,0.572
+BioCLIP-2 probe,bioclip2,probe_C10,2,apple_pp21,0.577,0.577,0.436
+BioCLIP-2 probe,bioclip2,probe_C10,2,tomato_clean,0.3438,0.3808,0.2125
+BioCLIP-2 probe,bioclip2,probe_C10,2,tomato_clean_phone,0.4571,0.456,0.3486
+BioCLIP-2 probe,bioclip2,probe_C10,2,potato_tz,0.91,0.91,0.865
+BioCLIP-2 probe,bioclip2,probe_C10,2,pv_test_2k,0.98,0.9777,0.9795
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,0,plantdoc,0.488,0.4503,0.469
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,0,apple_pp21,0.3785,0.3785,0.1713
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,0,tomato_clean,0.1771,0.2574,0.0125
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,0,tomato_clean_phone,0.1619,0.239,-0.0057
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,0,potato_tz,0.876,0.876,0.814
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,0,pv_test_2k,0.993,0.9909,0.9928
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,1,plantdoc,0.4767,0.4362,0.4573
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,1,apple_pp21,0.389,0.389,0.1853
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,1,tomato_clean,0.175,0.2521,0.01
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,1,tomato_clean_phone,0.1571,0.233,-0.0114
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,1,potato_tz,0.84,0.84,0.76
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,1,pv_test_2k,0.9945,0.9935,0.9944
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,2,plantdoc,0.4957,0.4581,0.4771
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,2,apple_pp21,0.3845,0.3845,0.1793
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,2,tomato_clean,0.1771,0.2558,0.0125
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,2,tomato_clean_phone,0.1524,0.2301,-0.0171
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,2,potato_tz,0.8907,0.8907,0.836
+DINOv2-L probe (val C),dinov2l_probe,probe_valC,2,pv_test_2k,0.994,0.9929,0.9938
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,0,plantdoc,0.3887,0.3766,0.366
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,0,apple_pp21,0.5605,0.5605,0.414
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,0,tomato_clean,0.1542,0.2385,-0.015
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,0,tomato_clean_phone,0.1667,0.2248,0.0
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,0,potato_tz,0.8773,0.8773,0.816
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,0,pv_test_2k,0.99,0.9868,0.9897
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,1,plantdoc,0.4116,0.3944,0.3898
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,1,apple_pp21,0.575,0.575,0.4333
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,1,tomato_clean,0.2188,0.2856,0.0625
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,1,tomato_clean_phone,0.3,0.3022,0.16
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,1,potato_tz,0.9267,0.9267,0.89
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,1,pv_test_2k,0.993,0.991,0.9928
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,2,plantdoc,0.3999,0.3905,0.3777
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,2,apple_pp21,0.58,0.58,0.44
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,2,tomato_clean,0.2021,0.2881,0.0425
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,2,tomato_clean_phone,0.2429,0.2747,0.0914
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,2,potato_tz,0.9113,0.9113,0.867
+CLIP L/14 DFN probe (val C),clip_l14_dfn2b,probe_valC,2,pv_test_2k,0.9905,0.9875,0.9902
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,0,plantdoc,0.4977,0.4863,0.4791
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,0,apple_pp21,0.7015,0.7015,0.602
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,0,tomato_clean,0.2208,0.3304,0.065
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,0,tomato_clean_phone,0.181,0.3101,0.0171
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,0,potato_tz,0.918,0.918,0.877
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,0,pv_test_2k,0.992,0.9892,0.9918
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,1,plantdoc,0.4853,0.471,0.4662
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,1,apple_pp21,0.698,0.698,0.5973
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,1,tomato_clean,0.2208,0.323,0.065
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,1,tomato_clean_phone,0.1762,0.2922,0.0114
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,1,potato_tz,0.912,0.912,0.868
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,1,pv_test_2k,0.9895,0.9874,0.9892
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,2,plantdoc,0.4837,0.4718,0.4646
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,2,apple_pp21,0.698,0.698,0.5973
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,2,tomato_clean,0.2354,0.346,0.0825
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,2,tomato_clean_phone,0.2048,0.3236,0.0457
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,2,potato_tz,0.916,0.916,0.874
+SigLIP2 SO400M probe (val C),siglip2_so400m,probe_valC,2,pv_test_2k,0.99,0.9875,0.9897
+BioCLIP-2 probe (val C),bioclip2,probe_valC,0,plantdoc,0.5163,0.5071,0.4984
+BioCLIP-2 probe (val C),bioclip2,probe_valC,0,apple_pp21,0.549,0.549,0.3987
+BioCLIP-2 probe (val C),bioclip2,probe_valC,0,tomato_clean,0.2979,0.3405,0.1575
+BioCLIP-2 probe (val C),bioclip2,probe_valC,0,tomato_clean_phone,0.381,0.3977,0.2571
+BioCLIP-2 probe (val C),bioclip2,probe_valC,0,potato_tz,0.934,0.934,0.901
+BioCLIP-2 probe (val C),bioclip2,probe_valC,0,pv_test_2k,0.988,0.9836,0.9877
+BioCLIP-2 probe (val C),bioclip2,probe_valC,1,plantdoc,0.5136,0.5037,0.4956
+BioCLIP-2 probe (val C),bioclip2,probe_valC,1,apple_pp21,0.5475,0.5475,0.3967
+BioCLIP-2 probe (val C),bioclip2,probe_valC,1,tomato_clean,0.2812,0.3198,0.1375
+BioCLIP-2 probe (val C),bioclip2,probe_valC,1,tomato_clean_phone,0.4,0.3849,0.28
+BioCLIP-2 probe (val C),bioclip2,probe_valC,1,potato_tz,0.9267,0.9267,0.89
+BioCLIP-2 probe (val C),bioclip2,probe_valC,1,pv_test_2k,0.988,0.9847,0.9877
+BioCLIP-2 probe (val C),bioclip2,probe_valC,2,plantdoc,0.5357,0.5231,0.5185
+BioCLIP-2 probe (val C),bioclip2,probe_valC,2,apple_pp21,0.5365,0.5365,0.382
+BioCLIP-2 probe (val C),bioclip2,probe_valC,2,tomato_clean,0.3208,0.3552,0.185
+BioCLIP-2 probe (val C),bioclip2,probe_valC,2,tomato_clean_phone,0.419,0.4067,0.3029
+BioCLIP-2 probe (val C),bioclip2,probe_valC,2,potato_tz,0.932,0.932,0.898
+BioCLIP-2 probe (val C),bioclip2,probe_valC,2,pv_test_2k,0.9895,0.9859,0.9892
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,0,plantdoc,0.5698,0.554,0.5539
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,0,apple_pp21,0.6115,0.6115,0.482
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,0,tomato_clean,0.3312,0.392,0.1975
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,0,tomato_clean_phone,0.4238,0.4399,0.3086
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,0,potato_tz,0.914,0.914,0.871
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,0,pv_test_2k,0.9885,0.9851,0.9882
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,1,plantdoc,0.5698,0.5529,0.5539
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,1,apple_pp21,0.612,0.612,0.4827
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,1,tomato_clean,0.3146,0.3688,0.1775
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,1,tomato_clean_phone,0.4286,0.4187,0.3143
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,1,potato_tz,0.9213,0.9213,0.882
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,1,pv_test_2k,0.9925,0.9909,0.9923
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,2,plantdoc,0.5822,0.5644,0.5668
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,2,apple_pp21,0.6115,0.6115,0.482
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,2,tomato_clean,0.3333,0.383,0.2
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,2,tomato_clean_phone,0.4476,0.4371,0.3371
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,2,potato_tz,0.9127,0.9127,0.869
+BioCLIP-2 probe + kNN (val C),bioclip2,probe_valC+knn,2,pv_test_2k,0.988,0.9853,0.9877
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,0,plantdoc,0.6509,0.6388,0.638
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,0,apple_pp21,0.532,0.532,0.376
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,0,tomato_clean,0.4125,0.3665,0.295
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,0,tomato_clean_phone,0.4476,0.3323,0.3371
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,0,potato_tz,0.6567,0.6567,0.485
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,0,pv_test_2k,0.2845,0.413,0.2652
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,1,plantdoc,0.6509,0.6388,0.638
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,1,apple_pp21,0.532,0.532,0.376
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,1,tomato_clean,0.4125,0.3665,0.295
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,1,tomato_clean_phone,0.4476,0.3323,0.3371
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,1,potato_tz,0.6567,0.6567,0.485
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,1,pv_test_2k,0.2845,0.413,0.2652
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,2,plantdoc,0.6509,0.6388,0.638
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,2,apple_pp21,0.532,0.532,0.376
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,2,tomato_clean,0.4125,0.3665,0.295
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,2,tomato_clean_phone,0.4476,0.3323,0.3371
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,2,potato_tz,0.6567,0.6567,0.485
+CLIP L/14 DFN zero-shot,clip_l14_dfn2b,zeroshot_ensemble,2,pv_test_2k,0.2845,0.413,0.2652
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,0,plantdoc,0.6947,0.6856,0.6834
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,0,apple_pp21,0.544,0.544,0.392
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,0,tomato_clean,0.4208,0.4386,0.305
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,0,tomato_clean_phone,0.4667,0.3752,0.36
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,0,potato_tz,0.658,0.658,0.487
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,0,pv_test_2k,0.532,0.5695,0.5194
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,1,plantdoc,0.6947,0.6856,0.6834
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,1,apple_pp21,0.544,0.544,0.392
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,1,tomato_clean,0.4208,0.4386,0.305
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,1,tomato_clean_phone,0.4667,0.3752,0.36
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,1,potato_tz,0.658,0.658,0.487
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,1,pv_test_2k,0.532,0.5695,0.5194
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,2,plantdoc,0.6947,0.6856,0.6834
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,2,apple_pp21,0.544,0.544,0.392
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,2,tomato_clean,0.4208,0.4386,0.305
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,2,tomato_clean_phone,0.4667,0.3752,0.36
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,2,potato_tz,0.658,0.658,0.487
+SigLIP2 SO400M zero-shot,siglip2_so400m,zeroshot_ensemble,2,pv_test_2k,0.532,0.5695,0.5194
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,0,plantdoc,0.4946,0.475,0.4758
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,0,apple_pp21,0.402,0.402,0.2027
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,0,tomato_clean,0.1792,0.2118,0.015
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,0,tomato_clean_phone,0.2524,0.1971,0.1029
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,0,potato_tz,0.5393,0.5393,0.309
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,0,pv_test_2k,0.2445,0.3019,0.2241
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,1,plantdoc,0.4946,0.475,0.4758
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,1,apple_pp21,0.402,0.402,0.2027
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,1,tomato_clean,0.1792,0.2118,0.015
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,1,tomato_clean_phone,0.2524,0.1971,0.1029
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,1,potato_tz,0.5393,0.5393,0.309
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,1,pv_test_2k,0.2445,0.3019,0.2241
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,2,plantdoc,0.4946,0.475,0.4758
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,2,apple_pp21,0.402,0.402,0.2027
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,2,tomato_clean,0.1792,0.2118,0.015
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,2,tomato_clean_phone,0.2524,0.1971,0.1029
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,2,potato_tz,0.5393,0.5393,0.309
+BioCLIP-2 zero-shot,bioclip2,zeroshot_ensemble,2,pv_test_2k,0.2445,0.3019,0.2241
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,0,plantdoc,0.5101,0.493,0.4919
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,0,apple_pp21,0.579,0.579,0.4387
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,0,tomato_clean,0.1875,0.272,0.025
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,0,tomato_clean_phone,0.181,0.25,0.0171
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,0,potato_tz,0.924,0.924,0.886
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,0,pv_test_2k,0.9825,0.9775,0.982
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,1,plantdoc,0.514,0.4975,0.496
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,1,apple_pp21,0.5895,0.5895,0.4527
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,1,tomato_clean,0.1938,0.2769,0.0325
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,1,tomato_clean_phone,0.1952,0.2573,0.0343
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,1,potato_tz,0.93,0.93,0.895
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,1,pv_test_2k,0.982,0.9766,0.9815
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,2,plantdoc,0.5144,0.5001,0.4964
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,2,apple_pp21,0.585,0.585,0.4467
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,2,tomato_clean,0.2062,0.2825,0.0475
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,2,tomato_clean_phone,0.2143,0.2671,0.0571
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,2,potato_tz,0.9293,0.9293,0.894
+CLIP L/14 DFN probe + zero-shot,clip_l14_dfn2b,probe_C10+zeroshot,2,pv_test_2k,0.983,0.9758,0.9825
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,0,plantdoc,0.7025,0.6824,0.6915
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,0,apple_pp21,0.6235,0.6235,0.498
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,0,tomato_clean,0.2771,0.3785,0.1325
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,0,tomato_clean_phone,0.2476,0.3284,0.0971
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,0,potato_tz,0.8573,0.8573,0.786
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,0,pv_test_2k,0.962,0.9521,0.961
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,1,plantdoc,0.6994,0.6799,0.6882
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,1,apple_pp21,0.624,0.624,0.4987
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,1,tomato_clean,0.2875,0.3924,0.145
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,1,tomato_clean_phone,0.2524,0.3313,0.1029
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,1,potato_tz,0.8407,0.8407,0.761
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,1,pv_test_2k,0.962,0.9523,0.961
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,2,plantdoc,0.6974,0.6802,0.6862
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,2,apple_pp21,0.6195,0.6195,0.4927
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,2,tomato_clean,0.2854,0.3862,0.1425
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,2,tomato_clean_phone,0.2571,0.3304,0.1086
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,2,potato_tz,0.852,0.852,0.778
+SigLIP2 SO400M probe + zero-shot,siglip2_so400m,probe_C10+zeroshot,2,pv_test_2k,0.963,0.9539,0.962
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,0,plantdoc,0.6656,0.6403,0.6532
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,0,apple_pp21,0.6745,0.6745,0.566
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,0,tomato_clean,0.3146,0.3551,0.1775
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,0,tomato_clean_phone,0.4476,0.4454,0.3371
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,0,potato_tz,0.8407,0.8407,0.761
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,0,pv_test_2k,0.9665,0.9526,0.9656
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,1,plantdoc,0.6664,0.6407,0.6541
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,1,apple_pp21,0.6685,0.6685,0.558
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,1,tomato_clean,0.3188,0.3623,0.1825
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,1,tomato_clean_phone,0.4571,0.4498,0.3486
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,1,potato_tz,0.8447,0.8447,0.767
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,1,pv_test_2k,0.9655,0.9518,0.9646
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,2,plantdoc,0.668,0.6423,0.6557
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,2,apple_pp21,0.6755,0.6755,0.5673
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,2,tomato_clean,0.3292,0.3698,0.195
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,2,tomato_clean_phone,0.4571,0.4498,0.3486
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,2,potato_tz,0.836,0.836,0.754
+BioCLIP-2 probe + zero-shot,bioclip2,probe_C10+zeroshot,2,pv_test_2k,0.9655,0.9493,0.9646

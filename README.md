@@ -56,7 +56,8 @@ background costs only **3.3 points**, so the background is not the main shortcut
 > [!NOTE]
 > **Independent research, draft under revision.** A simulated peer review and an LLM council
 > ([`paper/reviews/round1`](paper/reviews/round1)) asked for crop-matched PlantDoc scores, bootstrap intervals and a
-> stricter copy screen. Notebooks 13 and 14 add these, and the numbers here may change once they have run. Not
+> stricter copy screen. Notebooks 13 and 14 have now run them (see [Discussion](#7-discussion)); the tables below are
+> still the notebook 09 versions and the paper is being revised to match. Not
 > affiliated with the dataset owners, and **not an agronomic tool**. See
 > [Independent research and disclaimer](#15-independent-research-and-disclaimer).
 
@@ -239,7 +240,8 @@ Every experiment is a Jupyter notebook that runs on Kaggle (free T4 GPU) and als
 | 10 | [10_near_copy_check](notebooks/10_near_copy_check.ipynb) | Visual check of tomato photos that copy PlantDoc images | [open](https://www.kaggle.com/code/azizulabedinazmi/leaf-or-lab-10-near-copy-check) |
 | 11 | [11_bioclip2_gate](notebooks/11_bioclip2_gate.ipynb) | BioCLIP-2 probe strength and kNN, chosen on validation only | [open](https://www.kaggle.com/code/azizulabedinazmi/leaf-or-lab-11-bioclip2-gate) |
 | 12 | [12_second_arch](notebooks/12_second_arch.ipynb) | ConvNeXt-T and EfficientNet-B0 baselines | [open](https://www.kaggle.com/code/azizulabedinazmi/leaf-or-lab-12-second-arch) |
-| 13 | 13_full_probs (running) | Full class probabilities for every model, seed and image; probe strength chosen on validation | [open](https://www.kaggle.com/code/azizulabedinazmi/leaf-or-lab-13-full-probs) |
+| 13 | [13_full_probs](notebooks/13_full_probs.ipynb) | Full class probabilities for every model, seed and image; probe strength chosen on validation; pHash copy check | [open](https://www.kaggle.com/code/azizulabedinazmi/leaf-or-lab-13-full-probs) |
+| 14 | [14_review_analyses](notebooks/14_review_analyses.ipynb) | Review analyses: stricter copy rule, paired bootstrap with Holm, within-crop PlantDoc, per-class recall, prompts | [open](https://www.kaggle.com/code/azizulabedinazmi/leaf-or-lab-14-review-analyses) |
 | 80 | [80_paper_exports](notebooks/80_paper_exports.ipynb) | Writes every number, table and figure of the paper from `results/` | local |
 | 90–91 | [90_pp21_train](notebooks/90_pp21_train.ipynb), [91_pp21_submit](notebooks/91_pp21_submit.ipynb) | Side project: Plant Pathology 2021 late submission (0.818 private F1) | [90](https://www.kaggle.com/code/azizulabedinazmi/leaf-or-lab-90-pp21-train), [91](https://www.kaggle.com/code/azizulabedinazmi/leaf-or-lab-91-pp21-submit) |
 
@@ -247,15 +249,21 @@ Notebooks 04 (open-set) and 05 (severity) are outlines only.
 
 ## 7. Discussion
 
-- **Report more than one field set.** A method's rank on PlantDoc predicted its rank on tomato (ρ = 0.75) and apple
+- **Report more than one field set.** A method's rank on PlantDoc predicted its rank on tomato (ρ = 0.75; 0.49 on the stricter 480-photo set) and apple
   (0.56) only loosely, and potato not at all (0.01). A paper that tests one fix on PlantDoc alone can report the
   opposite of what happens on another farm's photos.
 - **Check field sets against each other.** A third of a tomato set published in 2026 copies PlantDoc, so a model
   tuned on PlantDoc would look better on it than it is.
 - **The background is not the main shortcut.** Removing or swapping the background costs little; blur, resolution
   and leaf scale cost far more ([03](notebooks/03_field_gap.ipynb)).
-- **Image-text encoders transfer best so far**, but not uniformly: three of 12 methods beat the ResNet-50 on all four
-  field sets, all built on BioCLIP-2 or SigLIP2, and their tomato gains vary by seed.
+- **Image-text encoders transfer best so far**, but not uniformly. On the notebook 09 tomato set, three of 12 methods
+  beat the ResNet-50 on all four field sets. With the stricter copy rule of notebook 14 (pHash and filename checks
+  added; 480 clean tomato photos), **no method's 95% bootstrap interval is above the ResNet-50 on all four**: BioCLIP-2
+  probe vs ResNet-50 on clean tomato is +2.6 [−2.6, 7.5].
+- **A large PlantDoc gain can be crop recognition only.** Scored within each crop's own classes, the DINOv2-L probe's
+  +23.5 PlantDoc gain becomes −0.5; SigLIP2 zero-shot keeps +15.4 ([14](notebooks/14_review_analyses.ipynb)).
+- **The probe strength matters.** Chosen on validation, C is 1000–3000 for every probe, and PlantDoc accuracy falls
+  (SigLIP2 57.5 → 48.9, BioCLIP-2 58.4 → 52.2). The C = 10 field numbers in the tables are the optimistic setting.
 
 ## 8. Pitfalls and how the notebooks handle them
 

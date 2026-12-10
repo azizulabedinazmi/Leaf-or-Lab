@@ -1,0 +1,4 @@
+check,value
+"tomato vs PlantVillage train, max DINOv2-L cosine",0.8909
+potato photos with cos >= 0.90 (any encoder) or phash <= 6 to PlantDoc,620.0
+potato photos with phash <= 6 to PlantDoc,0.0

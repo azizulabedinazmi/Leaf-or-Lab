@@ -1,0 +1,15 @@
+{
+  "id": "azizulabedinazmi/leaf-or-lab-14-review-analyses",
+  "title": "Leaf Or Lab 14 Review Analyses",
+  "code_file": "14_review_analyses.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["azizulabedinazmi/leaf-or-lab-10-near-copy-check", "azizulabedinazmi/leaf-or-lab-13-full-probs"],
+  "model_sources": []
+}
