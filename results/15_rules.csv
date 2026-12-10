@@ -1,0 +1,4 @@
+rule,value,holds
+1 field background is a main cause (drop >= 10 points),10.88,True
+2 field context hurts (box crops >= +10 points),5.5,False
+3 field context is a class cue (context only >= 2x chance),0.641,False

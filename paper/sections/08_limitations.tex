@@ -4,7 +4,7 @@
 
 \paragraph{Visual judgments and the copy rule.} The copy judgments cover 12 pairs per cosine band. They were made by an AI assistant from side-by-side montages, which are in the repository so that readers can check them, and the band between 0.92 and 0.95 contained two pairs judged different. The embedding rule was refined after a first set of tomato scores existed, and the filename and hash tests were added after review; we did not compare model scores across rules when setting them, and all reported tomato numbers use the final rule. Some copies may remain undetected, and some flagged photos may be different shots of the same plant.\draftnote{author: confirm the 48 judgments in results/10\_pair\_judgments.csv, then say so here.}
 
-\paragraph{One seed for the background test.} The counterfactual background test and the first diagnosis used one ResNet-50 seed; the confirmed diagnosis in \cref{tab:diagnosis} uses four models but one seed each.
+\paragraph{Background tests.} The lab background test and the first diagnosis used one ResNet-50 seed, and the confirmed diagnosis in \cref{tab:diagnosis} uses four models but one seed each; the field-side test uses three. Field backgrounds come from PlantDoc photos, which are partly web images, some with watermarks, and a pasted leaf keeps its lab lighting and sharp mask edge, so the field-background conditions mix the background with a compositing artefact. The PlantDoc boxes are the release's own annotations; we did not check them.
 
 \paragraph{Synthetic factors.} The synthetic factors are applied one at a time to lab images. Real field photos combine several, and their severities are not matched to each other or to any field set.
 

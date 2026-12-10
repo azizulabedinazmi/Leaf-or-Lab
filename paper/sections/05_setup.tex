@@ -4,9 +4,10 @@
 
 \paragraph{Statistics.} To compare a model with the ResNet-50 on one field set, we give each test image the fraction of a model's three seeds that classify it correctly, take the difference between the two models per image, and resample the images with replacement 10{,}000 times. We report the mean difference with a 95\% percentile interval and a two-sided bootstrap $p$-value. The three effects in the abstract are tested on four field sets each, and Holm's step-down method corrects these 12 $p$-values. Rank agreement between field sets is Spearman's $\rho$ over model and method rows, with a 95\% interval from 2{,}000 resamples of the rows.
 
-\paragraph{Rules fixed in advance.} The project fixed three decision rules before the corresponding experiments ran.
+\paragraph{Rules fixed in advance.} The project fixed four sets of decision rules before the corresponding experiments ran.
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item \textbf{Background (go/no-go).} The background counts as the main shortcut if swap costs at least 10 points against normal lab accuracy, or if background-only accuracy is far above chance.
+  \item \textbf{Field-side background.} Set after the round-one review, before the test ran, with the same 10-point threshold: field backgrounds are a main cause of the drop if they cost the ResNet-50 at least 10 points of lab accuracy (mean of seeds); field context hurts if box crops raise its PlantDoc accuracy by at least 10 points; the context is a class cue if context-only accuracy is at least twice chance.
   \item \textbf{Field-fix gate.} A fix passes if it gains at least 5 points over the ResNet-50 on PlantDoc on every seed and loses at most 1 point of lab test accuracy.
   \item \textbf{Copies.} The first tomato copy rule (cosine $\geq 0.90$) was fixed before tomato scores were computed. The refined rule was set by visual inspection of sampled pairs after a first set of tomato scores existed, without comparing model accuracy across rules; the filename and pHash tests were added after the round-one review of this paper.
 \end{itemize}

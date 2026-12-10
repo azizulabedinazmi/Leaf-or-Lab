@@ -1,0 +1,21 @@
+{
+  "id": "azizulabedinazmi/leaf-or-lab-15-field-background",
+  "title": "Leaf Or Lab 15 Field Background",
+  "code_file": "15_field_background.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "abdallahalidev/plantvillage-dataset"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "azizulabedinazmi/leaf-or-lab-00-data",
+    "azizulabedinazmi/leaf-or-lab-01-leakage-splits",
+    "azizulabedinazmi/leaf-or-lab-07-confirm"
+  ],
+  "model_sources": []
+}

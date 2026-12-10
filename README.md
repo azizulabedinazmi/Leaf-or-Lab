@@ -250,6 +250,7 @@ Every experiment is a Jupyter notebook that runs on Kaggle (free T4 GPU) and als
 | 12 | [12_second_arch](notebooks/12_second_arch.ipynb) | ConvNeXt-T and EfficientNet-B0 baselines | [open](https://www.kaggle.com/code/azizulabedinazmi/leaf-or-lab-12-second-arch) |
 | 13 | [13_full_probs](notebooks/13_full_probs.ipynb) | Full class probabilities for every model, seed and image; probe strength chosen on validation; pHash copy check | [open](https://www.kaggle.com/code/azizulabedinazmi/leaf-or-lab-13-full-probs) |
 | 14 | [14_review_analyses](notebooks/14_review_analyses.ipynb) | Review analyses: stricter copy rule, paired bootstrap with Holm, within-crop PlantDoc, per-class recall, prompts | [open](https://www.kaggle.com/code/azizulabedinazmi/leaf-or-lab-14-review-analyses) |
+| 15 | [15_field_background](notebooks/15_field_background.ipynb) | Field-side background test: lab leaves on real PlantDoc field backgrounds, PlantDoc box crops and context only, 3 seeds | [open](https://www.kaggle.com/code/azizulabedinazmi/leaf-or-lab-15-field-background) |
 | 80 | [80_paper_exports](notebooks/80_paper_exports.ipynb) | Writes every number, table and figure of the paper from `results/` | local |
 | 90–91 | [90_pp21_train](notebooks/90_pp21_train.ipynb), [91_pp21_submit](notebooks/91_pp21_submit.ipynb) | Side project: Plant Pathology 2021 late submission (0.818 private F1) | [90](https://www.kaggle.com/code/azizulabedinazmi/leaf-or-lab-90-pp21-train), [91](https://www.kaggle.com/code/azizulabedinazmi/leaf-or-lab-91-pp21-submit) |
 
@@ -265,7 +266,9 @@ Notebooks 04 (open-set) and 05 (severity) are outlines only.
   on PlantDoc would look better on it than it is.
 - **A class-specific background is not the main shortcut.** Swapping the background between classes costs little;
   blur, resolution and leaf scale cost far more ([03](notebooks/03_field_gap.ipynb)). Unfamiliar backgrounds cost
-  more than a swap (leaf on black: −11.5).
+  more than a swap (leaf on black: −11.5). A real field background, cut from PlantDoc photos with their leaf boxes,
+  costs the ResNet-50 10.9 points, no more than black (11.1); a half-size leaf on it drops the model to 34.0%, and
+  cropping PlantDoc photos to their leaves gains only 5.5 points ([15](notebooks/15_field_background.ipynb)).
 - **Image-text encoders transfer best so far**, but not uniformly. Three BioCLIP-2 rows are ahead of the ResNet-50 on
   all four field sets in the mean, but **no method's 95% bootstrap interval is above the ResNet-50 on all four**:
   BioCLIP-2 probe vs ResNet-50 on clean tomato is +2.6 [−2.3, 7.5]. Against ConvNeXt-T and EfficientNet-B0 it is
