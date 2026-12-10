@@ -1,0 +1,16 @@
+\section{Balanced and chance-normalised accuracy}\label{app:balanced}
+
+The field sets differ in their number of classes and in class balance, so mapped top-1 accuracy is not comparable across sets. \Cref{tab:balanced} gives, for every row of \cref{tab:fourfields}, balanced accuracy (the mean of per-class recalls) and chance-normalised accuracy, $(a - 1/K)/(1 - 1/K)$ for $K$ classes, both as means over seeds.
+
+\begin{table*}[h]
+  \centering
+  \caption{Balanced and chance-normalised accuracy (\%) on the four field sets, mean over seeds. Tomato: the \res{KClean} clean photos. PD: PlantDoc.}
+  \label{tab:balanced}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \input{generated/tab_balanced.tex}
+\end{table*}
+
+\section{Zero-shot prompts}\label{app:prompts}
+
+Each class's text embedding averages several prompts built from the crop and disease names and a short description of the visible symptoms; the prompts are listed in notebook 06 of the repository. With the class names alone, PlantDoc accuracy falls for all three image-text models: CLIP from \res{ZClipEnsPD} to \res{ZClipNamesPD}\%, SigLIP2 from \res{ZSigEnsPD} to \res{ZSigNamesPD}\% and BioCLIP-2 from \res{ZBioEnsPD} to \res{ZBioNamesPD}\%. On potato the names alone do slightly better (SigLIP2 \res{ZSigNamesPotato}\% against \res{ZSigEnsPotato}\%), so the potato reversal does not come from the prompt descriptions.

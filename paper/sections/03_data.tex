@@ -6,10 +6,10 @@
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item \textbf{PlantDoc}~\citep{singh2020plantdoc}: web-collected photos of 13 crops; \res{NPlantDoc} images in \res{ClsPlantDoc} classes.
   \item \textbf{Apple}: Plant Pathology 2021~\citep{thapa2020,pp2021}, orchard photos from Cornell; 500 photos for each of \res{ClsApple} classes, \res{NApple} in total. The photos were released without captions, so they are less likely than PlantDoc to appear in web image-text data.
-  \item \textbf{Tomato}~\citep{malik2026tomato}: phone photos from Pakistan, released in 2026 (CC BY 4.0). We use only the \res{NTomatoAll} original photos in \res{ClsTomatoAll} classes; the set's larger count consists of augmented copies of them. \Cref{sec:results-copies} removes copies of PlantDoc images, leaving a \emph{clean} subset. The four-set comparison (\cref{tab:fourfields}) removes every photo with DINOv2-L cosine $\geq 0.90$ to a PlantDoc image (\res{NTomatoClean} left), the rule fixed before any model was scored; the later experiments use the refined rule of \cref{sec:results-copies} (\res{NTomatoCleanNew} left). The \emph{phone} subset keeps photos whose short side is at least 1000 pixels.
+  \item \textbf{Tomato}~\citep{malik2026tomato}: phone photos from Pakistan, released in 2026 (CC BY 4.0). We use only the \res{NTomatoAll} original photos in \res{ClsTomatoAll} classes; the set's larger count consists of augmented copies of them. \Cref{sec:results-copies} removes copies of PlantDoc images; every tomato result in this paper uses the \res{KClean} \emph{clean} photos left (an earlier, looser rule left \res{NTomatoClean}). The \emph{phone} subset keeps clean photos whose short side is at least 1000 pixels (\res{KCleanPhone}).
   \item \textbf{Potato}~\citep{laizer2023potato}: photos from Tanzania (CC BY 4.0); 500 per class, \res{NPotato} in \res{ClsPotato} classes. Of the zip members named \texttt{.jpg}, \res{PotatoSkipped} could not be opened; \res{PotatoAppleDouble} of them start with the AppleDouble header and are macOS metadata files, not photos.
 \end{itemize}
-No apple or potato photo is a near-duplicate of a PlantVillage training image (maximum DINOv2-L cosine \res{MaxCosPV}).
+No apple or potato photo is a near-duplicate of a PlantVillage training image (maximum DINOv2-L cosine \res{MaxCosPV}), and no tomato photo either (\res{KTomPVMaxCos}).
 
 \begin{table}[t]
   \centering
@@ -23,11 +23,10 @@ No apple or potato photo is a near-duplicate of a PlantVillage training image (m
     PlantDoc & \res{NPlantDoc} & \res{ClsPlantDoc} & web, 2019 \\
     \pprowtint Apple & \res{NApple} & \res{ClsApple} & orchard, USA \\
     Tomato (all) & \res{NTomatoAll} & \res{ClsTomatoAll} & phone, Pakistan, 2026 \\
-    \pprowtint Tomato (clean, cos rule) & \res{NTomatoClean} & \res{ClsTomatoClean} & cosine $\geq 0.90$ removed \\
-    Tomato (clean, refined) & \res{NTomatoCleanNew} & \res{ClsTomatoClean} & refined rule, \cref{sec:results-copies} \\
-    \pprowtint Tomato phone (clean) & \res{NTomatoPhoneClean} & \res{ClsTomatoClean} & short side $\geq$ 1000\,px \\
-    Potato & \res{NPotato} & \res{ClsPotato} & field, Tanzania \\
-    \pprowtint Lab test (subset) & 2{,}000 & 38 & PlantVillage, grouped \\
+    \pprowtint Tomato (clean) & \res{KClean} & \res{ClsTomatoClean} & copies removed \\
+    Tomato phone (clean) & \res{KCleanPhone} & \res{ClsTomatoClean} & short side $\geq$ 1000\,px \\
+    \pprowtint Potato & \res{NPotato} & \res{ClsPotato} & field, Tanzania \\
+    Lab test (subset) & 2{,}000 & 38 & PlantVillage, grouped \\
     \bottomrule
   \end{tabular}
 \end{table}
