@@ -1,0 +1,6 @@
+model,method,C
+dinov2l_probe,chosen,3000.0
+clip_l14_dfn2b,chosen,1000.0
+siglip2_so400m,chosen,1000.0
+bioclip2,chosen,1000.0
+bioclip2,chosen_probe+knn,1000.0

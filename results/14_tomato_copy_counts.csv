@@ -1,0 +1,14 @@
+quantity,value
+n_tomato,830
+refined,288
+filename,273
+phash,321
+filename_not_refined,49
+phash_not_refined,55
+copy,350
+copy_strict,641
+clean,480
+clean_phone,210
+clean_strict,189
+augmented_name,44
+augmented_name_clean,26

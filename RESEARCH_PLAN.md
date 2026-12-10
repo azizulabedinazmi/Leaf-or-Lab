@@ -386,6 +386,63 @@ probe as in notebook 09 (C = 10). Mean of 3 seeds:
   within 1 point of ResNet-50, and it was not tested against ConvNeXt-T (99.8%).
 - The project rule "3 seeds and a second architecture" is now met for the CNN baseline.
 
+## Notebooks 13–14 results: analyses asked for by the round-1 council review (2026-12-10)
+
+Notebook 13 (Kaggle T4) re-ran every trained model and foundation-model head and saved the 38-class probabilities
+of every image (`13_probs.npz`). Notebook 14 (local CPU) computed every analysis below from those probabilities.
+Seeds: 3 trained models per row, or 3 random 90% training subsets for probes.
+
+**Copy rule (council item 1).** A tomato photo counts as a PlantDoc copy if any of three tests flags it: the refined
+cosine rule (288 photos), the filename test (273) or pHash ≤ 6 of 64 bits in any of 8 orientations (321). Together
+these flag 350 of 830, leaving **480 clean** (210 phone photos). The pHash and filename tests add 62 photos the cosine
+rule missed. A strict variant (any encoder cos ≥ 0.90) flags 641 and leaves 189. Copies by class range from 13%
+(healthy) to 67% (Septoria leaf spot). No tomato photo is close to the PlantVillage training split (max DINOv2-L
+cos 0.891). Potato has no pHash copy of PlantDoc. However, 620 of 1,500 potato photos reach cos ≥ 0.90 on some
+encoder, so the cosine test alone is too loose for potato.
+
+**All-seed table, 480 clean tomato photos** (`14_table_acc.csv`; balanced and chance-normalised versions are in
+`14_table_balanced.csv` and `14_table_chance_norm.csv`). With the stricter copy rule, ResNet-50 scores 31.0 on clean
+tomato. BioCLIP-2 probe scores 33.6, SigLIP2 probe + zero-shot 28.3 and BioCLIP-2 probe + zero-shot 32.1.
+**The README claim "three rows beat ResNet-50 on all four sets" does not hold on the 480-photo set.**
+
+**Paired bootstrap with Holm correction over 12 claims** (`14_claims_bootstrap.csv`, 10,000 resamples):
+
+| Effect vs ResNet-50 | PlantDoc | Apple | Tomato clean | Potato |
+|---|---|---|---|---|
+| DINOv2-L probe | +23.5 [21.5, 25.6] | −10.8 [−12.9, −8.8] | −11.3 [−15.6, −6.9] | +1.3 n.s. |
+| SigLIP2 SO400M zero-shot | +41.5 [39.3, 43.8] | +9.8 [7.2, 12.5] | +11.0 [4.9, 17.1] | −14.3 [−17.6, −11.0] |
+| ResNet-50 + 3 augs | +4.5 [3.2, 5.8] | +1.1 n.s. | −8.8 [−11.5, −6.0] | +4.4 [2.9, 6.0] |
+
+- **No row's 95% interval is above ResNet-50 on all four field sets** (`14_rows_ahead_on_all_four_ci.csv` is empty).
+  BioCLIP-2 probe vs ResNet-50 on clean tomato is +2.6 [−2.6, 7.5]. It is clearly ahead of ConvNeXt-T (+9.7 [4.7, 14.4])
+  and EfficientNet-B0 (+5.9 [1.2, 11.0]) there (`14_bioclip2_vs_cnns_bootstrap.csv`).
+- **Rank agreement** (Spearman with PlantDoc, 13 rows of notebook 09; `14_rank_agreement.csv`): apple 0.56
+  [0.13, 0.82], tomato clean 0.49 [−0.06, 0.79], potato 0.01 [−0.50, 0.58]. The potato result holds in every row subset.
+
+**Crop identification vs disease (council item 3)** (`14_plantdoc_within_crop*.csv`, `14_matched_crop_claims.csv`).
+Within-crop accuracy keeps only PlantDoc crops with at least two classes (1,882 images) and counts a prediction
+correct only among that crop's classes. The DINOv2-L probe's +23.5 PlantDoc gain becomes **−0.5 within crop**: its
+gain is crop recognition, not disease recognition. SigLIP2 zero-shot keeps +15.4 within crop, the three augmentations
++0.7. On PlantDoc images of the matching crop, the DINOv2-L probe is −7.3 on apple (field set −10.8). SigLIP2
+zero-shot is −2.6 on potato (field set −14.3). The sign agrees with the field set in 8 of the 9 effect × crop cells; the exception is the DINOv2-L probe on tomato (+1.3 on PlantDoc tomato, −11.3 on the field set).
+
+**C chosen on validation (council item 4)** (`14_chosen_C.csv`). The validation sweep picks C = 1000–3000 for every
+probe, far above the C = 10 used in notebook 09. With the chosen C, PlantDoc accuracy falls for every probe: DINOv2-L
+51.5 → 48.7, CLIP 48.4 → 40.0, SigLIP2 57.5 → 48.9, BioCLIP-2 58.4 → 52.2. Lab accuracy rises by about 1 point. The
+C = 10 field numbers are therefore an optimistic choice that no validation set would make; the paper must report both.
+
+**Per-class recall** (`14_per_class_recall.csv`): BioCLIP-2's clean-tomato score hides a near-total miss on early
+blight (recall 0.01 vs ResNet-50 0.49). SigLIP2 zero-shot misses potato early blight (0.03), which accounts for most
+of its potato loss.
+
+**Zero-shot prompts** (`14_zeroshot_prompts.csv`): the prompt ensemble beats class names alone on PlantDoc for all
+three models (SigLIP2 69.5 vs 66.1, CLIP 65.1 vs 58.0, BioCLIP-2 49.5 vs 45.8).
+
+**What changes in the paper and README:** replace the 542-photo clean tomato set with the 480-photo set; drop "beats
+ResNet-50 on all four sets" for every row; report the within-crop decomposition next to every PlantDoc gain; report
+the validation-chosen C alongside C = 10. The main claim (PlantDoc gains do not predict gains on other field sets)
+is unchanged and is stronger: the biggest PlantDoc gain (DINOv2-L) is crop recognition only.
+
 ## Gates for the pivot
 
 - **Diagnosis is a result** if one or two factors explain most of the drop (e.g. a colour/white-balance shift alone
