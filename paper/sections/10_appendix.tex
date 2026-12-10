@@ -11,6 +11,53 @@ The field sets differ in their number of classes and in class balance, so mapped
   \input{generated/tab_balanced.tex}
 \end{table*}
 
+\section{Class mapping and sampling}\label{app:mapping}
+
+\Cref{tab:mapping} lists every field-set label we use and the PlantVillage class it maps to. Labels without a PlantVillage counterpart are dropped. The mapping tables are read from the notebooks that applied them, and the photo counts from the result files.
+
+\paragraph{PlantDoc.} We pool PlantDoc's train and test folders, since no model is trained on PlantDoc. All \res{NPlantDocSourceClasses} mapped classes have photos, but the smallest has only \res{NPlantDocSmallest}.
+
+\paragraph{Apple.} From the Plant Pathology 2021 training labels we keep photos with exactly one of four labels: healthy, scab, rust and frog-eye leaf spot. Photos with several labels, the \emph{complex} label or powdery mildew are dropped. Frog-eye leaf spot is caused by the same fungus as PlantVillage's apple black rot and maps to that class. We shuffle the photos with a fixed seed and keep the first 500 of each label.
+
+\paragraph{Tomato.} We use only the photos in the set's \emph{raw} folder; the rest of the release consists of augmented copies of them. \Cref{tab:mapping} gives each class before and after removing PlantDoc copies.
+
+\paragraph{Potato.} For each class archive we shuffle the files with a fixed seed and keep the first 500 that open as images (\cref{sec:data}).
+
+\paragraph{Lab test sets.} Lab accuracy in \cref{tab:fourfields} uses 2{,}000 photos drawn at random, with a fixed seed, from the grouped test split. The background test (\cref{tab:background}) uses the \res{NTestGrouped} grouped test photos whose segmented copy gives a usable mask, defined as a leaf covering between 5\% and 95\% of the image.
+
+\begin{table*}[t]
+  \centering
+  \caption{Field-set labels, the PlantVillage class each maps to, and the number of photos. Tomato: all / clean.}
+  \label{tab:mapping}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \input{generated/tab_mapping.tex}
+\end{table*}
+
+\section{Models}\label{app:models}
+
+\Cref{tab:models} lists the encoders. Parameter counts cover the image encoder only and are counted from the architectures in \texttt{timm} and \texttt{open\_clip}. Trained models and DINOv2 probes see 224-pixel inputs; the image-text models use their own preprocessing.
+
+\begin{table*}[t]
+  \centering
+  \caption{Image encoders: parameters (millions), input size, pretraining data and how each is used.}
+  \label{tab:models}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \input{generated/tab_models.tex}
+\end{table*}
+
 \section{Zero-shot prompts}\label{app:prompts}
 
-Each class's text embedding averages several prompts built from the crop and disease names and a short description of the visible symptoms; the prompts are listed in notebook 06 of the repository. With the class names alone, PlantDoc accuracy falls for all three image-text models: CLIP from \res{ZClipEnsPD} to \res{ZClipNamesPD}\%, SigLIP2 from \res{ZSigEnsPD} to \res{ZSigNamesPD}\% and BioCLIP-2 from \res{ZBioEnsPD} to \res{ZBioNamesPD}\%. On potato the names alone do slightly better (SigLIP2 \res{ZSigNamesPotato}\% against \res{ZSigEnsPotato}\%), so the potato reversal does not come from the prompt descriptions.
+For a diseased class with crop $c$ and disease $d$ (both in lower case, from the PlantVillage class name) and symptom phrase $s$ (\cref{tab:symptoms}), the prompt ensemble is: ``a photo of a $c$ leaf with $d$.'', ``a close-up photo of a $c$ leaf affected by $d$.'', ``a $c$ plant leaf showing symptoms of $d$.'', ``a $c$ leaf with $s$.'' and ``a photo of a $c$ leaf showing $s$, caused by $d$.'' For a healthy class it is: ``a photo of a healthy $c$ leaf.'', ``a close-up photo of a healthy green $c$ leaf.'', ``a healthy $c$ plant leaf with no disease.'', ``a $c$ leaf that is uniformly green with no spots or lesions.'' and ``a photo of a clean, healthy $c$ leaf without any disease symptoms.'' An article ``a'' before a vowel becomes ``an''. The first three prompts of each class form the \emph{names-only} variant. A class's text embedding is the mean of its normalised prompt embeddings.
+
+With the class names alone, PlantDoc accuracy falls for all three image-text models: CLIP from \res{ZClipEnsPD} to \res{ZClipNamesPD}\%, SigLIP2 from \res{ZSigEnsPD} to \res{ZSigNamesPD}\% and BioCLIP-2 from \res{ZBioEnsPD} to \res{ZBioNamesPD}\%. On potato the names alone do slightly better (SigLIP2 \res{ZSigNamesPotato}\% against \res{ZSigEnsPotato}\%), so the potato reversal does not come from the symptom phrases.
+
+\begin{table}[t]
+  \centering
+  \caption{Symptom phrases used in the zero-shot prompts, for the diseased classes of the four field sets.}
+  \label{tab:symptoms}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \input{generated/tab_symptoms.tex}
+\end{table}
