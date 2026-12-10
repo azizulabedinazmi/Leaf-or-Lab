@@ -1,0 +1,15 @@
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Model & Params (M) & Input & Pretraining data & Used as \\
+\midrule
+ResNet-50 & 24 & 224 & ImageNet-1k (supervised) & fine-tuned \\
+\pprowtint ConvNeXt-T & 28 & 224 & ImageNet-1k (supervised) & fine-tuned \\
+EfficientNet-B0 & 4 & 224 & ImageNet-1k (supervised) & fine-tuned \\
+\pprowtint DINOv2-S & 22 & 224 & LVD-142M (self-supervised) & fine-tuned, probe \\
+DINOv2-B & 86 & 224 & LVD-142M (self-supervised) & probe \\
+\pprowtint DINOv2-L & 303 & 224 & LVD-142M (self-supervised) & probe \\
+CLIP ViT-L/14 (DFN) & 304 & 224 & DFN-2B web image-text pairs & probe, zero-shot \\
+\pprowtint SigLIP2 SO400M & 428 & 224 & WebLI image-text pairs & probe, zero-shot \\
+BioCLIP-2 & 304 & 224 & TreeOfLife-200M organism images and text & probe, zero-shot \\
+\bottomrule
+\end{tabular}
