@@ -21,3 +21,4 @@ paper/*.synctex.gz
 # notebook copies made at push time
 kaggle/kernels/*/*.ipynb
 kaggle/outputs/
+
