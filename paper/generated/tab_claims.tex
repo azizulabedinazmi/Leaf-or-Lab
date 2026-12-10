@@ -1,0 +1,20 @@
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Effect & Set & Gain [95\% CI] & $p_{\mathrm{Holm}}$ & Same crop \\
+\midrule
+DINOv2-L & PlantDoc & +23.5 [21.5, 25.6] & $<$0.001 & within: \ensuremath{-}0.5 \\
+ & Apple & \ensuremath{-}10.8 [\ensuremath{-}12.9, \ensuremath{-}8.8] & $<$0.001 & \ensuremath{-}7.3 \\
+ & Tomato & \ensuremath{-}11.3 [\ensuremath{-}15.6, \ensuremath{-}6.9] & $<$0.001 & +1.3 \\
+ & Potato & +1.3 [\ensuremath{-}1.2, 3.8] & 0.40 & +1.9 \\
+\midrule
+SigLIP2 ZS & PlantDoc & +41.5 [39.3, 43.8] & $<$0.001 & within: +15.4 \\
+ & Apple & +9.8 [7.2, 12.4] & $<$0.001 & +26.9 \\
+ & Tomato & +11.0 [4.9, 17.1] & 0.01 & +10.1 \\
+ & Potato & \ensuremath{-}14.3 [\ensuremath{-}17.6, \ensuremath{-}11.0] & $<$0.001 & \ensuremath{-}2.5 \\
+\midrule
+3 augs & PlantDoc & +4.5 [3.2, 5.8] & $<$0.001 & within: +0.7 \\
+ & Apple & +1.1 [\ensuremath{-}0.6, 2.7] & 0.40 & +3.3 \\
+ & Tomato & \ensuremath{-}8.8 [\ensuremath{-}11.5, \ensuremath{-}6.0] & $<$0.001 & \ensuremath{-}0.9 \\
+ & Potato & +4.4 [2.9, 6.0] & $<$0.001 & +6.0 \\
+\bottomrule
+\end{tabular}

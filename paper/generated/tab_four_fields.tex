@@ -3,17 +3,29 @@
  & PlantDoc & Apple & \multicolumn{2}{c}{Tomato (clean)} & Potato & Lab \\ \cmidrule(lr){4-5}
 Model & & & all & phone & & \\
 \midrule
-ResNet-50 (trained) & 28.0 & 44.6 & 31.3 & 36.9 & 80.1 & 99.4 \\
-\pprowtint ResNet-50 + 3 augs & 32.5 & 45.7 & 22.1$^{\downarrow}$ & 24.7$^{\downarrow}$ & 84.5 & 98.7 \\
-DINOv2-S fine-tuned & 27.4$^{\downarrow}$ & 43.9$^{\downarrow}$ & 22.9$^{\downarrow}$ & 16.8$^{\downarrow}$ & 78.2$^{\downarrow}$ & 99.8 \\
+ResNet-50 & 28.0{\tiny$\pm$0.9} & 44.6{\tiny$\pm$1.1} & 31.0{\tiny$\pm$5.7} & 36.5{\tiny$\pm$5.7} & 80.1{\tiny$\pm$4.1} & 99.4{\tiny$\pm$0.2} \\
+\pprowtint ResNet-50 + 3 augs & 32.5{\tiny$\pm$0.6}$^{\uparrow}$ & 45.7{\tiny$\pm$0.7} & 22.3{\tiny$\pm$3.0}$^{\downarrow}$ & 24.9{\tiny$\pm$2.4}$^{\downarrow}$ & 84.5{\tiny$\pm$1.7}$^{\uparrow}$ & 98.7{\tiny$\pm$0.0} \\
+DINOv2-S fine-tuned & 27.4{\tiny$\pm$0.9} & 43.9{\tiny$\pm$4.4} & 22.2{\tiny$\pm$2.0}$^{\downarrow}$ & 17.1{\tiny$\pm$4.6}$^{\downarrow}$ & 78.2{\tiny$\pm$3.7} & 99.8{\tiny$\pm$0.0} \\
+\pprowtint ConvNeXt-T & 28.4{\tiny$\pm$0.5} & 42.8{\tiny$\pm$4.7}$^{\downarrow}$ & 24.0{\tiny$\pm$0.7}$^{\downarrow}$ & 22.7{\tiny$\pm$5.1}$^{\downarrow}$ & 87.9{\tiny$\pm$2.8}$^{\uparrow}$ & 99.9{\tiny$\pm$0.1} \\
+EfficientNet-B0 & 23.1{\tiny$\pm$1.0}$^{\downarrow}$ & 37.3{\tiny$\pm$2.1}$^{\downarrow}$ & 27.7{\tiny$\pm$5.2}$^{\downarrow}$ & 31.9{\tiny$\pm$3.9} & 71.9{\tiny$\pm$5.8}$^{\downarrow}$ & 99.7{\tiny$\pm$0.1} \\
 \midrule
-\pprowtint DINOv2-L probe & 51.5 & 33.8$^{\downarrow}$ & 24.9$^{\downarrow}$ & 13.9$^{\downarrow}$ & 81.4 & 98.6 \\
-CLIP L/14 DFN probe & 48.4 & 57.3 & 24.9$^{\downarrow}$ & 18.4$^{\downarrow}$ & 93.7 & 98.3 \\
-\pprowtint SigLIP2 SO400M probe & 57.5 & 67.7 & 25.6$^{\downarrow}$ & 16.8$^{\downarrow}$ & 93.2 & 98.0 \\
-BioCLIP-2 probe & 58.4 & 58.0 & 37.3 & 47.4 & 91.0 & 98.0 \\
+\pprowtint DINOv2-L probe & 51.5{\tiny$\pm$0.2}$^{\uparrow}$ & 33.8{\tiny$\pm$0.1}$^{\downarrow}$ & 19.7{\tiny$\pm$0.7}$^{\downarrow}$ & 13.8{\tiny$\pm$0.8}$^{\downarrow}$ & 81.4{\tiny$\pm$1.4} & 98.6{\tiny$\pm$0.1} \\
+CLIP L/14 DFN probe & 48.4{\tiny$\pm$0.0}$^{\uparrow}$ & 57.3{\tiny$\pm$0.1}$^{\uparrow}$ & 19.1{\tiny$\pm$0.8}$^{\downarrow}$ & 18.3{\tiny$\pm$1.5}$^{\downarrow}$ & 93.7$^{\uparrow}$ & 98.3{\tiny$\pm$0.0} \\
+\pprowtint SigLIP2 SO400M probe & 57.5{\tiny$\pm$0.2}$^{\uparrow}$ & 67.7{\tiny$\pm$0.5}$^{\uparrow}$ & 18.7{\tiny$\pm$0.5}$^{\downarrow}$ & 16.0{\tiny$\pm$0.7}$^{\downarrow}$ & 93.2{\tiny$\pm$0.7}$^{\uparrow}$ & 98.0{\tiny$\pm$0.1} \\
+BioCLIP-2 probe & 58.4{\tiny$\pm$0.3}$^{\uparrow}$ & 58.0{\tiny$\pm$0.3}$^{\uparrow}$ & 33.6{\tiny$\pm$0.7} & 45.2{\tiny$\pm$0.5} & 91.0{\tiny$\pm$0.1}$^{\uparrow}$ & 98.0 \\
 \midrule
-\pprowtint CLIP L/14 DFN zero-shot & 65.1 & 53.2 & 42.3 & 43.8 & 65.7$^{\downarrow}$ & 28.4 \\
-SigLIP2 SO400M zero-shot & 69.5 & 54.4 & 44.2 & 47.9 & 65.8$^{\downarrow}$ & 53.1 \\
-\pprowtint BioCLIP-2 zero-shot & 49.5 & 40.2$^{\downarrow}$ & 19.0$^{\downarrow}$ & 23.7$^{\downarrow}$ & 53.9$^{\downarrow}$ & 24.4 \\
+\pprowtint DINOv2-L probe (val C) & 48.7{\tiny$\pm$1.0}$^{\uparrow}$ & 38.4{\tiny$\pm$0.5}$^{\downarrow}$ & 17.6{\tiny$\pm$0.1}$^{\downarrow}$ & 15.7{\tiny$\pm$0.5}$^{\downarrow}$ & 86.9{\tiny$\pm$2.6}$^{\uparrow}$ & 99.4{\tiny$\pm$0.1} \\
+CLIP L/14 DFN probe (val C) & 40.0{\tiny$\pm$1.1}$^{\uparrow}$ & 57.2{\tiny$\pm$1.0}$^{\uparrow}$ & 19.2{\tiny$\pm$3.4}$^{\downarrow}$ & 23.7{\tiny$\pm$6.7}$^{\downarrow}$ & 90.5{\tiny$\pm$2.5}$^{\uparrow}$ & 99.1{\tiny$\pm$0.2} \\
+\pprowtint SigLIP2 SO400M probe (val C) & 48.9{\tiny$\pm$0.8}$^{\uparrow}$ & 69.9{\tiny$\pm$0.2}$^{\uparrow}$ & 22.6{\tiny$\pm$0.8}$^{\downarrow}$ & 18.7{\tiny$\pm$1.5}$^{\downarrow}$ & 91.5{\tiny$\pm$0.3}$^{\uparrow}$ & 99.0{\tiny$\pm$0.1} \\
+BioCLIP-2 probe (val C) & 52.2{\tiny$\pm$1.2}$^{\uparrow}$ & 54.4{\tiny$\pm$0.7}$^{\uparrow}$ & 30.0{\tiny$\pm$2.0} & 40.0{\tiny$\pm$1.9} & 93.1{\tiny$\pm$0.4}$^{\uparrow}$ & 98.9{\tiny$\pm$0.1} \\
+\pprowtint BioCLIP-2 probe + $k$NN (val C) & 57.4{\tiny$\pm$0.7}$^{\uparrow}$ & 61.2{\tiny$\pm$0.0}$^{\uparrow}$ & 32.6{\tiny$\pm$1.0} & 43.3{\tiny$\pm$1.3} & 91.6{\tiny$\pm$0.5}$^{\uparrow}$ & 99.0{\tiny$\pm$0.2} \\
+\midrule
+CLIP L/14 DFN zero-shot & 65.1$^{\uparrow}$ & 53.2$^{\uparrow}$ & 41.2$^{\uparrow}$ & 44.8 & 65.7$^{\downarrow}$ & 28.4 \\
+\pprowtint SigLIP2 SO400M zero-shot & 69.5$^{\uparrow}$ & 54.4$^{\uparrow}$ & 42.1$^{\uparrow}$ & 46.7$^{\uparrow}$ & 65.8$^{\downarrow}$ & 53.2 \\
+BioCLIP-2 zero-shot & 49.5$^{\uparrow}$ & 40.2$^{\downarrow}$ & 17.9$^{\downarrow}$ & 25.2$^{\downarrow}$ & 53.9$^{\downarrow}$ & 24.5 \\
+\midrule
+\pprowtint CLIP L/14 DFN probe + zero-shot & 51.3{\tiny$\pm$0.2}$^{\uparrow}$ & 58.4{\tiny$\pm$0.5}$^{\uparrow}$ & 19.6{\tiny$\pm$1.0}$^{\downarrow}$ & 19.7{\tiny$\pm$1.7}$^{\downarrow}$ & 92.8{\tiny$\pm$0.3}$^{\uparrow}$ & 98.2{\tiny$\pm$0.0} \\
+SigLIP2 SO400M probe + zero-shot & 70.0{\tiny$\pm$0.3}$^{\uparrow}$ & 62.2{\tiny$\pm$0.2}$^{\uparrow}$ & 28.3{\tiny$\pm$0.5} & 25.2{\tiny$\pm$0.5}$^{\downarrow}$ & 85.0{\tiny$\pm$0.8}$^{\uparrow}$ & 96.2{\tiny$\pm$0.1} \\
+\pprowtint BioCLIP-2 probe + zero-shot & 66.7{\tiny$\pm$0.1}$^{\uparrow}$ & 67.3{\tiny$\pm$0.4}$^{\uparrow}$ & 32.1{\tiny$\pm$0.8} & 45.4{\tiny$\pm$0.5}$^{\uparrow}$ & 84.0{\tiny$\pm$0.4}$^{\uparrow}$ & 96.6{\tiny$\pm$0.1} \\
 \bottomrule
 \end{tabular}

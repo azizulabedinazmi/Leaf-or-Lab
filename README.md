@@ -36,19 +36,20 @@ encoders (linear probe, zero-shot, and both together) are all trained on the sam
 PlantVillage. They are tested on **four field sets**: PlantDoc, Plant Pathology 2021 (apple orchards), a 2026 tomato
 set from Pakistan and a potato set from Tanzania, with accuracy restricted to each field set's classes and 3 seeds.
 
-Conclusions often **reverse** between field sets. A frozen DINOv2-L probe gains **+23.5 points** on PlantDoc and
-loses **10.8** on apple; SigLIP2 zero-shot gains **+41.5** on PlantDoc and loses **14.3** on potato; colour,
-background and scale augmentations together gain **+4.5** on PlantDoc and lose **9.2** on tomato. Across 13 methods, the PlantDoc ranking
-says nothing about the potato ranking (Spearman ρ = **0.01**). A near-copy audit finds that **288 of the 830** tomato
-photos (35%), published in 2026, are copies of PlantDoc images. Moving each leaf onto another class's lab
-background costs only **3.3 points**, so the background is not the main shortcut.
+Conclusions often **reverse** between field sets, beyond paired-bootstrap noise after Holm correction. A frozen
+DINOv2-L probe gains **+23.5 points** on PlantDoc and loses **10.8** on apple; SigLIP2 zero-shot gains **+41.5** on
+PlantDoc and loses **14.3** on potato; colour, background and scale augmentations together gain **+4.5** on PlantDoc and
+lose **8.8** on tomato. Scored within each crop's own classes, the DINOv2-L PlantDoc gain is **−0.5**: it recognises
+crops, not diseases. A near-copy audit (embeddings, filenames, perceptual hashes) finds that **350 of the 830** tomato
+photos (42%), published in 2026, are copies of PlantDoc images. Moving each leaf onto another class's lab background
+costs only **3.3 points**, so a class-specific lab background is not the main shortcut.
 
 <div align="center">
 
 <!-- AUTO:HEADLINE:START -->
-| Lab → field (ResNet-50) | DINOv2-L probe | SigLIP2 zero-shot | 3 augmentations | PlantDoc rank vs potato rank | Tomato photos copying PlantDoc |
+| Lab → field (ResNet-50) | DINOv2-L probe | SigLIP2 zero-shot | 3 augmentations | DINOv2-L PlantDoc gain within crop | Tomato photos copying PlantDoc |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **99.4% → 28.0%** | +23.5 PlantDoc<br>**−10.8 apple** | +41.5 PlantDoc<br>**−14.3 potato** | +4.5 PlantDoc<br>**−9.2 tomato** | ρ = **0.01** | **288 of 830** |
+| **99.4% → 28.0%** | +23.5 PlantDoc<br>**−10.8 apple** | +41.5 PlantDoc<br>**−14.3 potato** | +4.5 PlantDoc<br>**−8.8 tomato** | **−0.5** | **350 of 830** |
 <!-- AUTO:HEADLINE:END -->
 
 </div>
@@ -56,8 +57,8 @@ background costs only **3.3 points**, so the background is not the main shortcut
 > [!NOTE]
 > **Independent research, draft under revision.** A simulated peer review and an LLM council
 > ([`paper/reviews/round1`](paper/reviews/round1)) asked for crop-matched PlantDoc scores, bootstrap intervals and a
-> stricter copy screen. Notebooks 13 and 14 have now run them (see [Discussion](#7-discussion)); the tables below are
-> still the notebook 09 versions and the paper is being revised to match. Not
+> stricter copy screen. Notebooks 13 and 14 add these, and the README and paper now use their numbers; a second review
+> round is still to come. Not
 > affiliated with the dataset owners, and **not an agronomic tool**. See
 > [Independent research and disclaimer](#15-independent-research-and-disclaimer).
 
@@ -151,23 +152,30 @@ rule counts a tomato photo as a PlantDoc copy at cosine ≥ 0.93, or ≥ 0.90 wh
 ### 5.1 Four field sets (mean of 3 seeds)
 
 <!-- AUTO:FOURFIELDS:START -->
-| Method | Lab | PlantDoc | Apple | Tomato (clean) | Potato | Field sets ahead of ResNet-50 |
+| Method | Lab | PlantDoc | Apple | Tomato (clean) | Potato | Ahead of ResNet-50 (mean / beyond noise) |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **BioCLIP-2 probe + zero-shot** | 96.6 | 66.7 <sub>(+38.7)</sub> | 67.3 <sub>(+22.6)</sub> | 35.5 <sub>(+4.2)</sub> | 84.0 <sub>(+3.9)</sub> | 4 of 4 |
-| **SigLIP2 probe + zero-shot** | 96.2 | 70.0 <sub>(+42.0)</sub> | 62.2 <sub>(+17.6)</sub> | 35.2 <sub>(+4.0)</sub> | 85.0 <sub>(+4.9)</sub> | 4 of 4 |
-| **BioCLIP-2 probe** | 98.0 | 58.4 <sub>(+30.4)</sub> | 58.0 <sub>(+13.4)</sub> | 37.3 <sub>(+6.0)</sub> | 91.0 <sub>(+10.8)</sub> | 4 of 4 |
-| SigLIP2 probe | 98.0 | 57.5 <sub>(+29.5)</sub> | 67.7 <sub>(+23.1)</sub> | 25.6 <sub>(−5.7)</sub> | 93.2 <sub>(+13.1)</sub> | 3 of 4 |
-| SigLIP2 zero-shot | 53.1 | 69.5 <sub>(+41.5)</sub> | 54.4 <sub>(+9.8)</sub> | 44.2 <sub>(+12.9)</sub> | 65.8 <sub>(−14.3)</sub> | 3 of 4 |
-| CLIP L/14 probe + zero-shot | 98.2 | 51.3 <sub>(+23.3)</sub> | 58.5 <sub>(+13.8)</sub> | 25.4 <sub>(−5.9)</sub> | 92.8 <sub>(+12.7)</sub> | 3 of 4 |
-| CLIP L/14 zero-shot | 28.4 | 65.1 <sub>(+37.1)</sub> | 53.2 <sub>(+8.6)</sub> | 42.3 <sub>(+11.0)</sub> | 65.7 <sub>(−14.4)</sub> | 3 of 4 |
-| CLIP L/14 probe | 98.3 | 48.4 <sub>(+20.4)</sub> | 57.3 <sub>(+12.7)</sub> | 24.9 <sub>(−6.4)</sub> | 93.7 <sub>(+13.6)</sub> | 3 of 4 |
-| DINOv2-L probe | 98.6 | 51.5 <sub>(+23.5)</sub> | 33.8 <sub>(−10.8)</sub> | 24.9 <sub>(−6.4)</sub> | 81.4 <sub>(+1.3)</sub> | 2 of 4 |
-| ResNet-50 + 3 augs | 98.7 | 32.5 <sub>(+4.5)</sub> | 45.7 <sub>(+1.1)</sub> | 22.1 <sub>(−9.2)</sub> | 84.5 <sub>(+4.4)</sub> | 3 of 4 |
-| ResNet-50 (baseline) | 99.4 | 28.0 | 44.6 | 31.3 | 80.1 | — |
-| DINOv2-S fine-tuned | 99.8 | 27.4 <sub>(−0.6)</sub> | 43.9 <sub>(−0.8)</sub> | 22.9 <sub>(−8.4)</sub> | 78.2 <sub>(−1.9)</sub> | 0 of 4 |
-| BioCLIP-2 zero-shot | 24.4 | 49.5 <sub>(+21.5)</sub> | 40.2 <sub>(−4.4)</sub> | 19.0 <sub>(−12.3)</sub> | 53.9 <sub>(−26.2)</sub> | 1 of 4 |
+| **BioCLIP-2 probe + zero-shot** | 96.6 | 66.7 <sub>(+38.7 ↑)</sub> | 67.3 <sub>(+22.7 ↑)</sub> | 32.1 <sub>(+1.0)</sub> | 84.0 <sub>(+3.9 ↑)</sub> | 4 / 3 of 4 |
+| SigLIP2 SO400M probe + zero-shot | 96.2 | 70.0 <sub>(+42.0 ↑)</sub> | 62.2 <sub>(+17.6 ↑)</sub> | 28.3 <sub>(−2.7)</sub> | 85.0 <sub>(+4.9 ↑)</sub> | 3 / 3 of 4 |
+| **BioCLIP-2 probe + kNN (val C)** | 99.0 | 57.4 <sub>(+29.4 ↑)</sub> | 61.2 <sub>(+16.6 ↑)</sub> | 32.6 <sub>(+1.6)</sub> | 91.6 <sub>(+11.5 ↑)</sub> | 4 / 3 of 4 |
+| **BioCLIP-2 probe** | 98.0 | 58.4 <sub>(+30.4 ↑)</sub> | 58.0 <sub>(+13.4 ↑)</sub> | 33.6 <sub>(+2.6)</sub> | 91.0 <sub>(+10.8 ↑)</sub> | 4 / 3 of 4 |
+| SigLIP2 SO400M probe | 98.0 | 57.5 <sub>(+29.5 ↑)</sub> | 67.7 <sub>(+23.1 ↑)</sub> | 18.7 <sub>(−12.4 ↓)</sub> | 93.2 <sub>(+13.1 ↑)</sub> | 3 / 3 of 4 |
+| SigLIP2 SO400M probe (val C) | 99.0 | 48.9 <sub>(+20.9 ↑)</sub> | 69.9 <sub>(+25.3 ↑)</sub> | 22.6 <sub>(−8.5 ↓)</sub> | 91.5 <sub>(+11.4 ↑)</sub> | 3 / 3 of 4 |
+| SigLIP2 SO400M zero-shot | 53.2 | 69.5 <sub>(+41.5 ↑)</sub> | 54.4 <sub>(+9.8 ↑)</sub> | 42.1 <sub>(+11.0 ↑)</sub> | 65.8 <sub>(−14.3 ↓)</sub> | 3 / 3 of 4 |
+| BioCLIP-2 probe (val C) | 98.9 | 52.2 <sub>(+24.2 ↑)</sub> | 54.4 <sub>(+9.8 ↑)</sub> | 30.0 <sub>(−1.0)</sub> | 93.1 <sub>(+13.0 ↑)</sub> | 3 / 3 of 4 |
+| CLIP L/14 DFN zero-shot | 28.4 | 65.1 <sub>(+37.1 ↑)</sub> | 53.2 <sub>(+8.6 ↑)</sub> | 41.2 <sub>(+10.2 ↑)</sub> | 65.7 <sub>(−14.5 ↓)</sub> | 3 / 3 of 4 |
+| CLIP L/14 DFN probe + zero-shot | 98.2 | 51.3 <sub>(+23.3 ↑)</sub> | 58.4 <sub>(+13.8 ↑)</sub> | 19.6 <sub>(−11.5 ↓)</sub> | 92.8 <sub>(+12.6 ↑)</sub> | 3 / 3 of 4 |
+| CLIP L/14 DFN probe | 98.3 | 48.4 <sub>(+20.4 ↑)</sub> | 57.3 <sub>(+12.7 ↑)</sub> | 19.1 <sub>(−11.9 ↓)</sub> | 93.7 <sub>(+13.5 ↑)</sub> | 3 / 3 of 4 |
+| CLIP L/14 DFN probe (val C) | 99.1 | 40.0 <sub>(+12.0 ↑)</sub> | 57.2 <sub>(+12.6 ↑)</sub> | 19.2 <sub>(−11.9 ↓)</sub> | 90.5 <sub>(+10.4 ↑)</sub> | 3 / 3 of 4 |
+| DINOv2-L probe (val C) | 99.4 | 48.7 <sub>(+20.7 ↑)</sub> | 38.4 <sub>(−6.2 ↓)</sub> | 17.6 <sub>(−13.4 ↓)</sub> | 86.9 <sub>(+6.8 ↑)</sub> | 2 / 2 of 4 |
+| DINOv2-L probe | 98.6 | 51.5 <sub>(+23.5 ↑)</sub> | 33.8 <sub>(−10.8 ↓)</sub> | 19.7 <sub>(−11.3 ↓)</sub> | 81.4 <sub>(+1.3)</sub> | 2 / 1 of 4 |
+| ResNet-50 + 3 augs | 98.7 | 32.5 <sub>(+4.5 ↑)</sub> | 45.7 <sub>(+1.1)</sub> | 22.3 <sub>(−8.8 ↓)</sub> | 84.5 <sub>(+4.4 ↑)</sub> | 3 / 2 of 4 |
+| ResNet-50 | 99.4 | 28.0 | 44.6 | 31.0 | 80.1 | — |
+| ConvNeXt-T | 99.9 | 28.4 <sub>(+0.4)</sub> | 42.8 <sub>(−1.8 ↓)</sub> | 24.0 <sub>(−7.1 ↓)</sub> | 87.9 <sub>(+7.8 ↑)</sub> | 2 / 1 of 4 |
+| DINOv2-S fine-tuned | 99.8 | 27.4 <sub>(−0.6)</sub> | 43.9 <sub>(−0.8)</sub> | 22.2 <sub>(−8.9 ↓)</sub> | 78.2 <sub>(−1.9)</sub> | 0 / 0 of 4 |
+| BioCLIP-2 zero-shot | 24.5 | 49.5 <sub>(+21.5 ↑)</sub> | 40.2 <sub>(−4.4 ↓)</sub> | 17.9 <sub>(−13.1 ↓)</sub> | 53.9 <sub>(−26.2 ↓)</sub> | 1 / 1 of 4 |
+| EfficientNet-B0 | 99.7 | 23.1 <sub>(−4.9 ↓)</sub> | 37.3 <sub>(−7.3 ↓)</sub> | 27.7 <sub>(−3.3 ↓)</sub> | 71.9 <sub>(−8.2 ↓)</sub> | 0 / 0 of 4 |
 
-<sub>Mapped accuracy (%), mean of 3 seeds (zero-shot rows: one deterministic run); in brackets the gain over the ResNet-50 in points. Lab = 2,000 images of the grouped PlantVillage test split. Tomato uses the photos left after the 0.90 copy cut. Bold: ahead of the ResNet-50 on all four field sets. Source: [`results/09_four_field_sets.csv`](results/09_four_field_sets.csv).</sub>
+<sub>Mapped accuracy (%), mean of 3 seeds (zero-shot rows: one deterministic run); in brackets the gain over the ResNet-50 in points, ↑/↓ when its 95% paired-bootstrap interval is above/below zero. Probes use C = 10 unless marked val C (chosen on validation). Lab = 2,000 images of the grouped PlantVillage test split. Tomato: the 480 photos left after removing PlantDoc copies (embedding, filename and hash tests). Bold: ahead of the ResNet-50 on all four field sets in the mean. Source: [`results/14_long.csv`](results/14_long.csv), [`results/14_all_vs_baseline_bootstrap.csv`](results/14_all_vs_baseline_bootstrap.csv).</sub>
 <!-- AUTO:FOURFIELDS:END -->
 
 ### 5.2 Tomato photos that copy PlantDoc
@@ -175,7 +183,7 @@ rule counts a tomato photo as a PlantDoc copy at cosine ≥ 0.93, or ≥ 0.90 wh
 <p align="center">
   <img src="paper/figures/fig_tomato_copies.png" alt="Similarity of each tomato photo to its nearest PlantDoc image, with the copy threshold" width="70%">
 </p>
-<p align="center"><sub><b>Figure 3.</b> Each tomato photo's similarity to its nearest PlantDoc image. 288 of 830 (35%) are copies under the refined rule; the tables use the photos that are not.</sub></p>
+<p align="center"><sub><b>Figure 3.</b> Each tomato photo's similarity to its nearest PlantDoc image. The refined embedding rule flags 288 of 830; filename and perceptual-hash tests raise this to 350 (42%). The tables use the 480 photos left.</sub></p>
 
 ### 5.3 Is the field gap specific to ResNet-50?
 
@@ -249,17 +257,19 @@ Notebooks 04 (open-set) and 05 (severity) are outlines only.
 
 ## 7. Discussion
 
-- **Report more than one field set.** A method's rank on PlantDoc predicted its rank on tomato (ρ = 0.75; 0.49 on the stricter 480-photo set) and apple
-  (0.56) only loosely, and potato not at all (0.01). A paper that tests one fix on PlantDoc alone can report the
-  opposite of what happens on another farm's photos.
-- **Check field sets against each other.** A third of a tomato set published in 2026 copies PlantDoc, so a model
-  tuned on PlantDoc would look better on it than it is.
-- **The background is not the main shortcut.** Removing or swapping the background costs little; blur, resolution
-  and leaf scale cost far more ([03](notebooks/03_field_gap.ipynb)).
-- **Image-text encoders transfer best so far**, but not uniformly. On the notebook 09 tomato set, three of 12 methods
-  beat the ResNet-50 on all four field sets. With the stricter copy rule of notebook 14 (pHash and filename checks
-  added; 480 clean tomato photos), **no method's 95% bootstrap interval is above the ResNet-50 on all four**: BioCLIP-2
-  probe vs ResNet-50 on clean tomato is +2.6 [−2.6, 7.5].
+- **Report more than one field set.** A paper that tests one fix on PlantDoc alone can report the opposite of what
+  happens on another farm's photos. How well the PlantDoc ranking predicts another set depends on the methods
+  compared: for potato, Spearman ρ is 0.01 over the 13 rows of the first run but 0.68 over the 7 rows without any
+  zero-shot component, and every interval is wide ([14](notebooks/14_review_analyses.ipynb)).
+- **Check field sets against each other.** 42% of a tomato set published in 2026 copies PlantDoc, so a model tuned
+  on PlantDoc would look better on it than it is.
+- **A class-specific background is not the main shortcut.** Swapping the background between classes costs little;
+  blur, resolution and leaf scale cost far more ([03](notebooks/03_field_gap.ipynb)). Unfamiliar backgrounds cost
+  more than a swap (leaf on black: −11.5).
+- **Image-text encoders transfer best so far**, but not uniformly. Three BioCLIP-2 rows are ahead of the ResNet-50 on
+  all four field sets in the mean, but **no method's 95% bootstrap interval is above the ResNet-50 on all four**:
+  BioCLIP-2 probe vs ResNet-50 on clean tomato is +2.6 [−2.3, 7.5]. Against ConvNeXt-T and EfficientNet-B0 it is
+  ahead beyond noise on every set.
 - **A large PlantDoc gain can be crop recognition only.** Scored within each crop's own classes, the DINOv2-L probe's
   +23.5 PlantDoc gain becomes −0.5; SigLIP2 zero-shot keeps +15.4 ([14](notebooks/14_review_analyses.ipynb)).
 - **The probe strength matters.** Chosen on validation, C is 1000–3000 for every probe, and PlantDoc accuracy falls

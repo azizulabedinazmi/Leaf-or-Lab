@@ -417,7 +417,7 @@ tomato. BioCLIP-2 probe scores 33.6, SigLIP2 probe + zero-shot 28.3 and BioCLIP-
   BioCLIP-2 probe vs ResNet-50 on clean tomato is +2.6 [−2.6, 7.5]. It is clearly ahead of ConvNeXt-T (+9.7 [4.7, 14.4])
   and EfficientNet-B0 (+5.9 [1.2, 11.0]) there (`14_bioclip2_vs_cnns_bootstrap.csv`).
 - **Rank agreement** (Spearman with PlantDoc, 13 rows of notebook 09; `14_rank_agreement.csv`): apple 0.56
-  [0.13, 0.82], tomato clean 0.49 [−0.06, 0.79], potato 0.01 [−0.50, 0.58]. The potato result holds in every row subset.
+  [0.13, 0.82], tomato clean 0.49 [−0.06, 0.79], potato 0.01 [−0.50, 0.58]. Without the zero-shot rows, potato rises to 0.37 (10 rows) and 0.68 (7 PlantVillage-trained rows), with wide intervals: the potato result depends on including the zero-shot rows.
 
 **Crop identification vs disease (council item 3)** (`14_plantdoc_within_crop*.csv`, `14_matched_crop_claims.csv`).
 Within-crop accuracy keeps only PlantDoc crops with at least two classes (1,882 images) and counts a prediction

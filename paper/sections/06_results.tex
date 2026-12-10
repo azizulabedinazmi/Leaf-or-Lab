@@ -1,39 +1,66 @@
 \section{Results}\label{sec:results}
 
 \begin{ppkeybox}[Key result]
-\small On PlantDoc, a frozen DINOv2-L probe, SigLIP2 zero-shot classification and training-time augmentation all beat a ResNet-50 (\res{GDinoLProbePD}, \res{GSigZsPD} and \res{GAllThreePD} points). Each of them is below the ResNet-50 on at least one of the three other field sets. Only the BioCLIP-2 probe is ahead on all four.
+\small On PlantDoc, a frozen DINOv2-L probe and SigLIP2 zero-shot classification beat a ResNet-50 by \res{HDinoLPD} and \res{HSigZsPD} points. Each is clearly below the ResNet-50 on another field set (\res{HDinoLApple} on apple, \res{HSigZsPotato} on potato), and the DINOv2-L gain disappears when PlantDoc is scored within crop (\res{WDinoLWithin}). No model is ahead of the ResNet-50 on all four field sets beyond bootstrap noise.
 \end{ppkeybox}
 
 \begin{table*}[t]
   \centering
-  \caption{Mapped accuracy (\%) on four field sets and on 2,000 lab test images, mean of three seeds (zero-shot rows are deterministic). Tomato uses the clean subset under the cosine rule (\res{NTomatoClean} photos; \emph{phone}: \res{NTomatoPhoneClean} photos with short side $\geq$ 1000\,px). $^{\downarrow}$: below the ResNet-50 on that set. Chance: PlantDoc 3.6, apple 25, tomato 16.7, potato 33.3, lab 2.6.}
+  \caption{Mapped accuracy (\%) on four field sets and on 2,000 lab test images, mean $\pm$ standard deviation over three seeds (zero-shot rows: one deterministic run). Tomato: the \res{KClean} clean photos (\emph{phone}: the \res{KCleanPhone} with short side $\geq$ 1000\,px). $^{\uparrow}$/$^{\downarrow}$: the 95\% paired-bootstrap interval of the difference to the ResNet-50 is above/below zero (no mark: the interval contains zero; not corrected for multiple comparisons). Probes use $C=10$ unless marked \emph{val C}. Chance: PlantDoc 3.6, apple 25, tomato 16.7, potato 33.3, lab 2.6.}
   \label{tab:fourfields}
-  \small
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
   \input{generated/tab_four_fields.tex}
 \end{table*}
 
 \subsection{Field sets disagree}\label{sec:results-fields}
 
-\Cref{tab:fourfields} and \cref{fig:gains} show the four field sets side by side. Three effects that a PlantDoc-only study would report do not hold elsewhere.
+\Cref{tab:fourfields} gives every model on every set, and \cref{tab:claims} tests the three effects that a PlantDoc-only study would report. \res{NClaimsSig} of the \res{NClaims} differences are beyond noise after Holm correction; two reversals are large and one is smaller.
 
-\paragraph{Frozen DINOv2.} The DINOv2-L probe is \res{GDinoLProbePD} points ahead of the ResNet-50 on PlantDoc, and its gain grows with model size from S to L (\res{DinoSPD}, \res{DinoBPD}, \res{DinoLPD}\%). On apple it is \res{GDinoLProbeApple} points and on clean tomato \res{GDinoLProbeTomClean} points relative to the ResNet-50. Fine-tuning DINOv2-S end to end gives the best lab accuracy (\res{DinoSFtLab}\%) and returns to the ResNet-50 level on every field set.
+\begin{table}[t]
+  \centering
+  \caption{Three PlantDoc effects against the ResNet-50 on each field set: mean gain (points) with a 95\% paired-bootstrap interval and Holm-corrected $p$ over the \res{NClaims} tests. \emph{Same crop}: the gain on PlantDoc photos of the field set's crop; on the PlantDoc row, the gain in within-crop accuracy. ZS: zero-shot (\cref{sec:results-crop}).}
+  \label{tab:claims}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \input{generated/tab_claims.tex}
+\end{table}
 
-\paragraph{Zero-shot.} SigLIP2 SO400M with text prompts alone reaches \res{FSigZsPD}\% on PlantDoc, \res{GSigZsPD} points above the ResNet-50 and above every PlantVillage-trained model. On PlantDoc, training a linear probe on PlantVillage lowers its accuracy to \res{FSigProbePD}\%, which suggests that lab training hurts. On apple the order reverses (zero-shot \res{FSigZsApple}\%, probe \res{FSigProbeApple}\%), and on potato zero-shot is \res{GSigZsPotato} points relative to the ResNet-50. On clean tomato, zero-shot is again ahead (\res{FSigZsTomClean}\%).
+\paragraph{Frozen DINOv2.} The DINOv2-L probe is \res{HDinoLPD} points ahead of the ResNet-50 on PlantDoc, and its PlantDoc accuracy grows with model size from S to L (\res{DinoSPD}, \res{DinoBPD}, \res{DinoLPD}\%). On apple it is \res{HDinoLApple} [\res{HDinoLAppleLo}, \res{HDinoLAppleHi}] points and on clean tomato \res{HDinoLTom} [\res{HDinoLTomLo}, \res{HDinoLTomHi}]; on potato the difference is within noise. Fine-tuning DINOv2-S end to end with our five-epoch recipe gives the best lab accuracy (\res{MDinoSFtLab}\%) and returns to the ResNet-50 level on PlantDoc and apple.
 
-\paragraph{Augmentation.} The three augmentations together add \res{GAllThreePD} points on PlantDoc (minimum over seeds \res{AllThreeGainMin}), which misses the gate. They change clean tomato by \res{GAllThreeTomClean} and phone tomato by \res{GAllThreeTomPhoneClean} points.
+\paragraph{Zero-shot.} SigLIP2 SO400M with text prompts alone reaches \res{MSigZsPD}\% on PlantDoc, \res{HSigZsPD} points above the ResNet-50 and above every model trained or probed on PlantVillage alone. It is also ahead on apple (\res{HSigZsApple}) and clean tomato (\res{HSigZsTom}), but \res{HSigZsPotato} [\res{HSigZsPotatoLo}, \res{HSigZsPotatoHi}] points behind on potato, where most of the loss is one class: its recall for potato early blight is \res{RecSigZsPotEarly}, against \res{RecBasePotEarly} for the ResNet-50.
 
-\paragraph{Rank agreement.} Over all 13 model and method rows of this run (the ten in \cref{tab:fourfields} and three probe + zero-shot ensembles), the Spearman correlation between PlantDoc accuracy and accuracy on another set is \res{RhoPDApple} for apple ($p \leq \res{PvalPDApple}$), \res{RhoPDTom} for clean tomato ($p \leq \res{PvalPDTom}$) and \res{RhoPDPotato} for potato ($p \leq \res{PvalPDPotato}$). PlantDoc is a reasonable guide to tomato and a weak one to apple; it carries no information about potato.
+\paragraph{Augmentation.} The three augmentations together add \res{HAugsPD} [\res{HAugsPDLo}, \res{HAugsPDHi}] points on PlantDoc, which misses the 5-point gate, and \res{HAugsPotato} on potato. They lose \res{HAugsTom} [\res{HAugsTomLo}, \res{HAugsTomHi}] points on clean tomato. This is the smaller of the three reversals: a PlantDoc-only study would have reported a modest gain, not a fix.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig_field_gains.pdf}
-  \caption{Gain in mapped accuracy over the ResNet-50 on each field set (points, mean of three seeds). Lines connect the same model across sets; a line that crosses zero is a conclusion that changes with the field set.}
+  \caption{Gain in mapped accuracy over the ResNet-50 on each field set (points, mean of three seeds) with 95\% paired-bootstrap intervals. A line that crosses zero is a conclusion that changes with the field set.}
   \label{fig:gains}
 \end{figure}
 
+\subsection{PlantDoc gains can be crop recognition}\label{sec:results-crop}
+
+PlantDoc contains 13 crops and its classes name both crop and disease, so a model gains accuracy by recognising the crop. The ResNet-50 names the right crop for \res{WBaseCropAcc}\% of PlantDoc photos and scores \res{WBaseWithin}\% within crop. The DINOv2-L probe raises crop accuracy by \res{WDinoLCrop} points and within-crop accuracy by \res{WDinoLWithin}: its whole PlantDoc gain is crop recognition. SigLIP2 zero-shot keeps \res{WSigZsWithin} within crop, the BioCLIP-2 probe \res{WBioWithin} and the augmentations \res{WAugsWithin}.
+
+The same split explains most reversals in \cref{tab:claims}. Scored on the PlantDoc photos of the field set's own crop, the DINOv2-L probe changes accuracy by \res{SDinoLApple} points on PlantDoc apple, SigLIP2 zero-shot by \res{SSigZsPotato} on PlantDoc potato and the augmentations by \res{SAugsTomato} on PlantDoc tomato: in \res{NSameSign} of the \res{NSameCropCells} effect and crop pairs, the same-crop PlantDoc gain has the sign of the field-set gain. A PlantDoc result is therefore closer to the field sets once crop recognition is taken out; the exception is DINOv2-L on tomato (\res{SDinoLTomato} on PlantDoc tomato, \res{HDinoLTom} on the field set).
+
+\subsection{Rank agreement depends on the rows compared}\label{sec:results-rank}
+
+\begin{table}[t]
+  \centering
+  \caption{Spearman $\rho$ between the PlantDoc accuracy of model and method rows and their accuracy on another field set, with a 95\% interval from resampling the rows. \emph{First run}: the 13 rows of the first four-set comparison (three trained, four probes, three zero-shot, three probe + zero-shot).}
+  \label{tab:rank}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \input{generated/tab_rank.tex}
+\end{table}
+
+\Cref{tab:rank} correlates PlantDoc accuracy with accuracy on each other set. Over the \res{NRowsNine} rows of our first run, $\rho$ is \res{RhoNineApple} for apple, \res{RhoNineTom} for clean tomato and \res{RhoNinePotato} for potato. The potato value depends on the zero-shot rows, which are strong on PlantDoc and weak on potato: without them $\rho$ is \res{RhoNoZsPotato} (\res{NRowsNoZs} rows), and over the \res{NRowsPV} rows without any zero-shot component \res{RhoPVPotato}. Every interval is wide. With ten or twenty rows, PlantDoc gives at best a rough ordering for the other sets, and none for potato when zero-shot methods are among those compared.
+
 \subsection{A 2026 field set contains PlantDoc images}\label{sec:results-copies}
 
-The tomato set was released in 2026 as phone photos from Pakistan, after the training cut-off of every encoder we test, which made it a candidate for a contamination-free check. Before scoring any model on it, we searched it for PlantDoc images. \res{TomGeNinetyFive} of its \res{NTomatoAll} photos have a DINOv2-L cosine of at least 0.95 to a PlantDoc image (maximum \res{TomMaxCos}), and \res{TomGeNinety} have at least 0.90. For \res{CopySameClassPct}\% of the photos at 0.90 or above, the nearest PlantDoc image carries the same class.
+The tomato set was released in 2026 as phone photos from Pakistan, after the training cut-off of every encoder we test, which made it a candidate for a contamination-free check. Before scoring any model on it, we searched it for PlantDoc images. \res{TomGeNinetyFive} of its \res{NTomatoAll} photos have a DINOv2-L cosine of at least 0.95 to a PlantDoc image (maximum \res{TomMaxCos}), and \res{TomGeNinety} have at least 0.90.
 
 To decide which of these are copies, we sampled 12 pairs from each cosine band and looked at each tomato photo next to its nearest PlantDoc image (judgments are listed in the repository).
 \begin{itemize}[leftmargin=*,itemsep=1pt]
@@ -42,18 +69,18 @@ To decide which of these are copies, we sampled 12 pairs from each cosine band a
   \item 0.90--0.92: \res{BandCSame} of \res{BandCN};
   \item 0.85--0.90 (control): \res{BandDSame} of \res{BandDN}.
 \end{itemize}
-Copies also tend to keep PlantDoc's pixel size (\cref{fig:copies}): \res{SameSizeTop}\% of photos at cosine $\geq 0.95$ have exactly the size of their PlantDoc match, against \res{SameSizeLow}\% in the control band. The refined rule marks a photo as a copy if its cosine is at least 0.93, or at least 0.90 with the same pixel size. It flags \res{NCopies} photos (\res{CopiesPct}\% of the set), against \res{NCopiesOld} under the first rule.
+Copies also tend to keep PlantDoc's pixel size (\cref{fig:copies}): \res{SameSizeTop}\% of photos at cosine $\geq 0.95$ have exactly the size of their PlantDoc match, against \res{SameSizeLow}\% in the control band. The refined embedding rule marks a photo as a copy if its cosine is at least 0.93, or at least 0.90 with the same pixel size; it flags \res{KRefined} photos.
 
-Removing copies lowers every tomato score but keeps the order of the two models. With all \res{NTomatoAll} photos, the ResNet-50 scores \res{FBaseTomAll}\% and the BioCLIP-2 probe \res{FBioProbeTomAll}\%; on the clean subset they score \res{FBaseTomClean}\% and \res{FBioProbeTomClean}\%. Re-scoring the saved seed-0 predictions on the \res{NTomatoCleanNew} photos left by the refined rule gives \res{RSBaseClean}\% and \res{RSBioProbeClean}\% (gain \res{RSBioProbeCleanGain}), so the choice between the two rules does not change the comparison.
+Two tests that do not depend on an embedding find more. \res{KFilename} tomato files carry the exact name of a PlantDoc file, and \res{KPhash} match a PlantDoc image by perceptual hash in some orientation; together they add \res{KAddedToRefined} photos that the embedding rule missed. A photo flagged by any of the three tests is a copy: \res{KCopy} of \res{NTomato} (\res{KCopyPct}\%), leaving \res{KClean} clean photos. The share of copies ranges from \res{KClassShareMin}\% to \res{KClassShareMax}\% across the six classes, so removing them also changes the class balance. For \res{KCopyOtherClassPct}\% of the copies, the nearest PlantDoc image carries a different class, a label disagreement between the two sets. A stricter rule that also removes every photo with cosine $\geq 0.90$ under any of the four encoders would leave only \res{KCleanStrict} photos; we do not use it. The potato set has no perceptual-hash match to PlantDoc, but \res{KPotatoCosNinety} of its \res{NPotato} close-up photos exceed cosine 0.90 under some encoder, so a cosine threshold alone is not a usable copy test there.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig_tomato_copies.pdf}
-  \caption{Share of tomato photos whose pixel size equals that of their nearest PlantDoc image, by DINOv2-L cosine band. Visual inspection of 12 pairs per band found the same photo in nearly all pairs above 0.92 and in none below. The dashed line marks the refined copy rule.}
+  \caption{Share of tomato photos whose pixel size equals that of their nearest PlantDoc image, by DINOv2-L cosine band. Visual inspection of 12 pairs per band found the same photo in nearly all pairs above 0.92 and in none below. The dashed line marks the refined embedding rule.}
   \label{fig:copies}
 \end{figure}
 
-\subsection{The background is not the main cause}\label{sec:results-background}
+\subsection{A class-specific lab background is not the main cue}\label{sec:results-background}
 
 \begin{table}[t]
   \centering
@@ -76,7 +103,7 @@ Removing copies lowers every tomato score but keeps the order of the two models.
   \end{tabular}
 \end{table}
 
-\Cref{tab:background} gives the background test. Putting each leaf on the background of another class costs \res{SwapDropPts} points, and the background alone gives \res{LabBgOnly}\%, \res{BgOnlyTimesChance} times chance. The rule fixed in advance required a swap drop of at least 10 points, so the background-shortcut hypothesis fails. The model does use the background a little, but that explains a small part of the fall to \res{PDMappedTwo}\% on PlantDoc.
+\Cref{tab:background} gives the background test. Putting each leaf on the background of another class costs \res{SwapDropPts} points, and the background alone gives \res{LabBgOnly}\%, \res{BgOnlyTimesChance} times chance. The rule fixed in advance required a swap drop of at least 10 points, so the hypothesis that the model reads a class-specific background fails. Backgrounds unlike PlantVillage's cost more: \res{NoiseBgDropPts} points for smooth noise and \res{LeafOnlyDropPts} for black. The test therefore rules out a class shortcut in the background, not sensitivity to an unfamiliar background, and it is run on lab leaves, not field photos.
 
 \begin{table}[t]
   \centering
@@ -88,43 +115,47 @@ Removing copies lowers every tomato score but keeps the order of the two models.
   \input{generated/tab_diagnosis.tex}
 \end{table}
 
-\Cref{tab:diagnosis} shows what does break the ResNet-50. Blur costs \res{BaseDropBlurTwo} points at severity 2 and a small leaf in a large frame \res{BaseDropSmallLeafThree} at severity 3; distractor leaves behind the target cost only \res{BaseDropClutterThree}. Each augmentation fixes its own factor (small leaf: \res{AllThreeDropSmallLeafThree}; white balance: \res{AllThreeDropWhiteBalThree}) but not blur. The frozen DINOv2-S probe is nearly immune to blur and low resolution (\res{DinoSDropBlurTwo} and \res{DinoSDropLowResTwo}); fine-tuning brings part of that weakness back and adds a large white-balance drop (\res{DinoSFtDropWhiteBalThree}). None of these factors alone predicts the field results: the augmented ResNet-50, which handles small leaves and colour shifts, still loses on tomato (\cref{tab:fourfields}).
+\Cref{tab:diagnosis} shows what does break the ResNet-50. Blur costs \res{BaseDropBlurTwo} points at severity 2 and a small leaf in a large frame \res{BaseDropSmallLeafThree} at severity 3; distractor leaves behind the target cost only \res{BaseDropClutterThree}. Each augmentation fixes its own factor (small leaf: \res{AllThreeDropSmallLeafThree}; white balance: \res{AllThreeDropWhiteBalThree}) but not blur. The frozen DINOv2-S probe is nearly immune to blur and low resolution (\res{DinoSDropBlurTwo} and \res{DinoSDropLowResTwo}); fine-tuning brings part of that weakness back and adds a large white-balance drop (\res{DinoSFtDropWhiteBalThree}). None of these factors alone predicts the field results: the augmented ResNet-50, which handles small leaves and colour shifts, still loses on tomato.
 
-\subsection{BioCLIP-2 holds on all four sets}\label{sec:results-bioclip}
+\subsection{BioCLIP-2: ahead in the mean, not on every set}\label{sec:results-bioclip}
 
 \begin{table*}[t]
   \centering
-  \caption{CNNs trained with one recipe against the BioCLIP-2 probe ($C=10$), mean of three seeds, mapped accuracy (\%). Tomato uses the refined copy rule (\res{NTomatoCleanNew} photos).}
+  \caption{CNNs trained with one recipe against the BioCLIP-2 probe ($C=10$), mean of three seeds, mapped accuracy (\%), as first reported with the earlier tomato rule (\res{NTomatoCleanNew} clean photos). \Cref{tab:fourfields} gives the same models on the \res{KClean}-photo set.}
   \label{tab:archs}
   \small
   \input{generated/tab_archs.tex}
 \end{table*}
 
-The BioCLIP-2 probe is the only model in \cref{tab:fourfields} above the ResNet-50 on every field set: \res{GBioProbePD} on PlantDoc, \res{GBioProbeApple} on apple, \res{GBioProbeTomClean} on clean tomato, \res{GBioProbeTomPhoneClean} on phone tomato and \res{GBioProbePotato} on potato, at a lab cost of \res{GBioProbeLabTwoK} points. To check that the ResNet-50 is not an unusually weak baseline, we trained ConvNeXt-T and EfficientNet-B0 with the same recipe (\cref{tab:archs}). Both reach higher lab accuracy than the ResNet-50 and neither does better in the field. Comparing the BioCLIP-2 probe with each CNN seed by seed on the four field sets gives \res{NCnnComparisons} comparisons; BioCLIP-2 is ahead in all but \res{NCnnLosses}, a loss of \res{WorstCnnLoss} points on clean tomato against one ResNet-50 seed.
+In the mean, \res{NRowsAheadAllFourMean} rows of \cref{tab:fourfields} are ahead of the ResNet-50 on all four field sets, all built on BioCLIP-2: the probe, the probe + $k$NN and the probe + zero-shot ensemble. None is ahead beyond noise on clean tomato: the probe's gain there is \res{DBioTom} [\res{DBioTomLo}, \res{DBioTomHi}] points, against \res{DBioPD} on PlantDoc, \res{DBioApple} on apple and \res{DBioPotato} on potato, all with intervals above zero. Its tomato score also hides a class it almost never finds: recall for tomato early blight is \res{RecBioTomEarly}, against \res{RecBaseTomEarly} for the ResNet-50.
 
-The plain probe loses \res{GBioProbeLabTwoK} lab points, so it misses the lab side of the gate. We swept $C$ and added a $k$NN head, choosing the setting on PlantVillage validation accuracy only. The chosen model, probe + $k$NN at $C=\res{GateSetting}$, scores \res{GateEnsLab}\% in the lab (\res{GateEnsLabGain} against \res{GateBaseLab}\%) and gains \res{GateEnsPDGain} on PlantDoc, \res{GateEnsAppleGain} on apple, \res{GateEnsTomCleanGain} on clean tomato and \res{GateEnsPotatoGain} on potato. On every seed, the lab loss is between \res{GateLabLossMin} and \res{GateLabLossMax} points and the PlantDoc gain between \res{GatePDMin} and \res{GatePDMax}, so it passes the gate. \Cref{fig:gate} shows the price: a weaker regulariser buys lab accuracy with field accuracy.
+To check that the ResNet-50 is not an unusually weak baseline, we trained ConvNeXt-T and EfficientNet-B0 with the same recipe (\cref{tab:archs}). Both reach higher lab accuracy than the ResNet-50 and neither does better in the field. Against the three CNNs on the four sets, the BioCLIP-2 probe's interval is above zero in \res{NBioCnnAheadCI} of \res{NBioCnnCI} comparisons; the exception is clean tomato against the ResNet-50. On clean tomato it is \res{BioVsCnxTom} [\res{BioVsCnxTomLo}, \res{BioVsCnxTomHi}] points ahead of ConvNeXt-T and \res{BioVsEffTom} [\res{BioVsEffTomLo}, \res{BioVsEffTomHi}] ahead of EfficientNet-B0.
+
+The plain probe loses \res{GBioProbeLabTwoK} lab points, so it misses the lab side of the gate. A weaker regulariser buys lab accuracy with field accuracy (\cref{fig:gate}). Choosing $C$ on PlantVillage validation accuracy picks values of \res{ValCMin} to \res{ValCMax} for every probe, and every probe then loses PlantDoc accuracy against $C=10$: DINOv2-L \res{MDinoLPD} to \res{MDinoLVPD}\%, SigLIP2 \res{MSigPD} to \res{MSigVPD}\% and BioCLIP-2 \res{MBioPD} to \res{MBioVPD}\%. The $C=10$ rows are therefore the field-friendly setting, which no validation set would have chosen. A $k$NN head recovers most of the loss: the BioCLIP-2 probe + $k$NN with validation-chosen $C$ scores \res{MBioKnnVLab}\% in the lab and \res{MBioKnnVPD}\% on PlantDoc. On every seed it gains at least \res{VGatePDMin} points on PlantDoc and loses at most \res{VGateLabLossMax} lab points, so it \res{VGatePass} the gate. Its other gains are \res{DBioKnnVApple} on apple, \res{DBioKnnVPotato} on potato and \res{DBioKnnVTom} [\res{DBioKnnVTomLo}, \res{DBioKnnVTomHi}] on clean tomato.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig_gate_tradeoff.pdf}
-  \caption{BioCLIP-2 probe and probe + $k$NN as the inverse regularisation $C$ grows, mean of three seeds. Dotted: ResNet-50. Dashed: the lab side of the gate (at most 1 point below the ResNet-50).}
+  \caption{BioCLIP-2 probe and probe + $k$NN as the inverse regularisation $C$ grows (first sweep, $C \leq 300$), mean of three seeds. Dotted: ResNet-50. Dashed: the lab side of the gate (at most 1 point below the ResNet-50).}
   \label{fig:gate}
 \end{figure}
 
 \begin{table}[t]
   \centering
-  \caption{Claims and outcomes. Rules for (1) and (4) were fixed before the experiments.}
+  \caption{Claims and outcomes. Rules for (1) and (5) were fixed before the experiments.}
   \label{tab:verdicts}
   \small
   \begin{tabular}{@{}p{0.70\linewidth}c@{}}
     \toprule
     Claim & Holds \\
     \midrule
-    (1) The lab background is the main shortcut & no \\
-    \pprowtint (2) PlantDoc gains of DINOv2-L, zero-shot and augmentation hold on other field sets & no \\
-    (3) The 2026 tomato set is independent of PlantDoc & no \\
-    \pprowtint (4) A frozen BioCLIP-2 model passes the field-fix gate & yes \\
-    (5) BioCLIP-2 probe beats trained CNNs on all four field sets & \makecell{all but \res{NCnnLosses}\\of \res{NCnnComparisons}} \\
+    (1) A class-specific lab background is the main shortcut & no \\
+    \pprowtint (2) PlantDoc gains of DINOv2-L and SigLIP2 zero-shot hold on other field sets & no \\
+    (3) The DINOv2-L PlantDoc gain is disease recognition & no \\
+    \pprowtint (4) The 2026 tomato set is independent of PlantDoc & no \\
+    (5) A frozen BioCLIP-2 model passes the field-fix gate & yes \\
+    \pprowtint (6) BioCLIP-2 probe beats the ResNet-50 on all four field sets beyond noise & no \\
+    (7) BioCLIP-2 probe beats ConvNeXt-T and EfficientNet-B0 on all four & yes \\
     \bottomrule
   \end{tabular}
 \end{table}
