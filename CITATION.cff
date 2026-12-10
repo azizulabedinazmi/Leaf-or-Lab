@@ -1,25 +1,80 @@
 cff-version: 1.2.0
-message: "If you use this code or these results, please cite it as below."
-title: "One Field Set Is Not Enough: Lab-to-Field Conclusions for PlantVillage Models Change with the Test Set"
+message: "If you use this work, please cite it as below and credit Azizul Abedin Azmi."
 type: software
+title: "One Field Set Is Not Enough: Lab-to-Field Conclusions for PlantVillage Models Change with the Test Set"
 authors:
-  - family-names: Azmi
-    given-names: Azizul Abedin
+  - given-names: "Azizul Abedin"
+    family-names: "Azmi"
     orcid: "https://orcid.org/0009-0003-5269-6900"
-repository-code: "https://github.com/azizulabedinazmi/Leaf-or-Lab"
 license: MIT
+repository-code: "https://github.com/azizulabedinazmi/Leaf-or-Lab"
+url: "https://github.com/azizulabedinazmi/Leaf-or-Lab"
 date-released: "2026-12-10"
+identifiers:
+  - type: url
+    value: "https://github.com/azizulabedinazmi/Leaf-or-Lab"
+    description: "Source code, executed notebooks, result tables and paper draft"
+  - type: url
+    value: "https://www.kaggle.com/code/azizulabedinazmi/leaf-or-lab-09-four-field-sets"
+    description: "Kaggle notebook: four field test sets (Tesla T4 run); the other notebooks are linked from the README"
+abstract: >-
+  PlantVillage-trained plant disease classifiers (ResNet-50, ConvNeXt-T, EfficientNet-B0, fine-tuned DINOv2-S) and
+  frozen DINOv2-L, CLIP, SigLIP2 and BioCLIP-2 encoders are tested on four field datasets: PlantDoc, Plant Pathology
+  2021 apple, a 2026 Pakistan tomato set and a Tanzania potato set, with a leak-free grouped split and 3 seeds.
+  Conclusions drawn from PlantDoc alone often reverse on the other field sets, a near-copy audit finds that 35% of
+  the tomato photos are copies of PlantDoc images, and an exact-mask background test shows that the lab background
+  is not the main shortcut.
 keywords:
   - plant disease detection
+  - plant disease classification
   - PlantVillage
   - PlantDoc
   - domain shift
   - out-of-distribution generalisation
   - data leakage
   - near-duplicate detection
+  - dataset contamination
   - foundation models
-  - BioCLIP
-abstract: >-
-  PlantVillage-trained plant disease classifiers are tested on four field datasets (PlantDoc, Plant Pathology 2021
-  apple, a 2026 Pakistan tomato set and a Tanzania potato set) with a leak-free split. Conclusions drawn from PlantDoc
-  alone often reverse on the other field sets, and 35% of the tomato photos are copies of PlantDoc images.
+  - DINOv2
+  - SigLIP2
+  - BioCLIP-2
+  - precision agriculture
+references:
+  - type: generic
+    title: "An open access repository of images on plant health to enable the development of mobile disease diagnostics"
+    authors:
+      - family-names: "Hughes"
+        given-names: "David P."
+      - family-names: "Salathé"
+        given-names: "Marcel"
+    year: 2015
+    identifiers:
+      - type: url
+        value: "https://arxiv.org/abs/1511.08060"
+  - type: conference-paper
+    title: "PlantDoc: A Dataset for Visual Plant Disease Detection"
+    authors:
+      - family-names: "Singh"
+        given-names: "Davinder"
+      - name: "et al."
+    year: 2020
+    doi: "10.1145/3371158.3371196"
+  - type: data
+    title: "Tomato Leaf Disease Classification Dataset in Pakistan"
+    authors:
+      - family-names: "Malik"
+        given-names: "Mohammad Naeem"
+      - family-names: "Ali"
+        given-names: "Syed Hashir"
+      - family-names: "Ali"
+        given-names: "Hamid"
+    year: 2026
+    doi: "10.17632/3mbnb82mxd.1"
+  - type: data
+    title: "Irish Potato Imagery Dataset for Early Detection of Crop Diseases"
+    authors:
+      - family-names: "Laizer"
+        given-names: "Hudson"
+      - name: "et al."
+    year: 2023
+    doi: "10.5281/zenodo.8286529"
