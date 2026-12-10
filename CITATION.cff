@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite it as below."
+title: "One Field Set Is Not Enough: Lab-to-Field Conclusions for PlantVillage Models Change with the Test Set"
+type: software
+authors:
+  - family-names: Azmi
+    given-names: Azizul Abedin
+    orcid: "https://orcid.org/0009-0003-5269-6900"
+repository-code: "https://github.com/azizulabedinazmi/Leaf-or-Lab"
+license: MIT
+date-released: "2026-12-10"
+keywords:
+  - plant disease detection
+  - PlantVillage
+  - PlantDoc
+  - domain shift
+  - out-of-distribution generalisation
+  - data leakage
+  - near-duplicate detection
+  - foundation models
+  - BioCLIP
+abstract: >-
+  PlantVillage-trained plant disease classifiers are tested on four field datasets (PlantDoc, Plant Pathology 2021
+  apple, a 2026 Pakistan tomato set and a Tanzania potato set) with a leak-free split. Conclusions drawn from PlantDoc
+  alone often reverse on the other field sets, and 35% of the tomato photos are copies of PlantDoc images.
