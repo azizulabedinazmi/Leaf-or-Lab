@@ -1,0 +1,13 @@
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{6}{c}{Lab leaves, background} & \multicolumn{4}{c}{PlantDoc photos} \\
+\cmidrule(lr){2-7}\cmidrule(l){8-11}
+Model & Lab & Black & Swap & Field & Lab half & Field half & PD & Boxes & Context & Crops \\
+\midrule
+ResNet-50 & 99.2 & 88.2 (\ensuremath{-}11.1) & 95.4 (\ensuremath{-}3.8) & 88.3 (\ensuremath{-}10.9) & 72.4 (\ensuremath{-}26.9) & 34.0 (\ensuremath{-}65.2) & 28.0 & 20.3 (\ensuremath{-}7.7) & 2.3 (\ensuremath{-}25.7) & 33.5 (+5.5) \\
+\pprowtint ResNet-50 + 3 augs & 98.5 & 97.3 (\ensuremath{-}1.2) & 97.7 (\ensuremath{-}0.8) & 95.8 (\ensuremath{-}2.6) & 94.5 (\ensuremath{-}3.9) & 77.2 (\ensuremath{-}21.2) & 32.5 & 35.8 (+3.2) & 11.1 (\ensuremath{-}21.5) & 37.8 (+5.2) \\
+DINOv2-L probe & 98.6 & 92.7 (\ensuremath{-}5.9) & 94.2 (\ensuremath{-}4.4) & 57.8 (\ensuremath{-}40.8) & 88.2 (\ensuremath{-}10.4) & 16.3 (\ensuremath{-}82.3) & 52.0 & 52.0 (+0.0) & 28.4 (\ensuremath{-}23.6) & 53.8 (+1.8) \\
+\pprowtint BioCLIP-2 probe & 98.0 & 87.7 (\ensuremath{-}10.3) & 92.0 (\ensuremath{-}6.0) & 75.3 (\ensuremath{-}22.7) & 87.2 (\ensuremath{-}10.8) & 50.1 (\ensuremath{-}47.9) & 58.9 & 52.4 (\ensuremath{-}6.5) & 20.7 (\ensuremath{-}38.2) & 55.0 (\ensuremath{-}3.9) \\
+SigLIP2 zero-shot & 50.1 & 45.2 (\ensuremath{-}4.9) & 40.6 (\ensuremath{-}9.6) & 28.6 (\ensuremath{-}21.5) & 31.8 (\ensuremath{-}18.4) & 12.6 (\ensuremath{-}37.5) & 70.2 & 64.4 (\ensuremath{-}5.9) & 36.6 (\ensuremath{-}33.6) & 68.3 (\ensuremath{-}1.9) \\
+\bottomrule
+\end{tabular}

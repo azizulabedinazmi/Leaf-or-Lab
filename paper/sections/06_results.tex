@@ -82,6 +82,15 @@ Two tests that do not depend on an embedding find more. \res{KFilename} tomato f
 
 \subsection{A class-specific lab background is not the main cue}\label{sec:results-background}
 
+\begin{table*}[t]
+  \centering
+  \caption{Field-side background test: accuracy (\%) and, in brackets, the change in points against the unchanged images. Left: \res{FNLabImages} grouped-test lab leaves on black, on another class's lab background (swap), on a PlantDoc field background, and at half size on their own lab background or on a field background. Right: \res{FNOneClass} PlantDoc photos as they are (PD), with everything outside the leaf boxes grey (boxes), with the boxes grey (context), and \res{FNCrops} box crops scored per box. Mean of three seeds (SigLIP2 zero-shot: one run). PlantDoc chance is \res{FNChancePD}\%.}
+  \label{tab:fieldbg}
+  \footnotesize
+  \setlength{\tabcolsep}{2.6pt}
+  \input{generated/tab_field_background.tex}
+\end{table*}
+
 \begin{table}[t]
   \centering
   \caption{ResNet-50 accuracy (\%) on the grouped lab test split (\res{NTestGrouped} images with a usable mask) under exact-mask counterfactuals, one seed. Chance is 2.6\%.}
@@ -104,6 +113,10 @@ Two tests that do not depend on an embedding find more. \res{KFilename} tomato f
 \end{table}
 
 \Cref{tab:background} gives the background test. Putting each leaf on the background of another class costs \res{SwapDropPts} points, and the background alone gives \res{LabBgOnly}\%, \res{BgOnlyTimesChance} times chance. The rule fixed in advance required a swap drop of at least 10 points, so the hypothesis that the model reads a class-specific background fails. Backgrounds unlike PlantVillage's cost more: \res{NoiseBgDropPts} points for smooth noise and \res{LeafOnlyDropPts} for black. The test therefore rules out a class shortcut in the background, not sensitivity to an unfamiliar background, and it is run on lab leaves, not field photos.
+
+\paragraph{Field backgrounds.} \Cref{tab:fieldbg} repeats the test with real field backgrounds and three seeds. A field background costs the ResNet-50 \res{FBaseFieldDrop} points (95\% interval \res{FBaseFieldDropLo} to \res{FBaseFieldDropHi}), so the rule fixed in advance is met, but only at its threshold, and a black background costs the same model \res{FBaseBlackDrop} points. For the CNN, a field background is one more unfamiliar background, not a special one. With the three augmentations the cost falls to \res{FAugsFieldDrop} points. The frozen probes lose far more on field backgrounds than on black (DINOv2-L \res{FDinoLFieldDrop} points against \res{FDinoLBlackDrop}, BioCLIP-2 \res{FBioFieldDrop} against \res{FBioBlackDrop}): their classifiers were fitted to lab features, and field clutter moves those features further. Leaf size matters most. At half size on a field background the ResNet-50 falls to \res{FBaseFieldHalfAcc}\%, a drop of \res{FBaseFieldHalfDrop} points, against \res{FBaseLabHalfDrop} at half size on its own lab background; with the augmentations the drop is \res{FAugsFieldHalfDrop} points. A small leaf in a cluttered scene, which is what many PlantDoc photos show, breaks the model where neither change alone does.
+
+\paragraph{Field context.} On PlantDoc, cropping each photo to its leaf boxes raises the ResNet-50 by \res{FBaseCropGain} points, below the 10-point rule, and greying out everything outside the boxes lowers it by \res{FBaseBoxGreyDrop} points rather than helping. With the boxes greyed out, the ResNet-50 scores \res{FBaseContextAcc}\%, below chance, so for the CNN the context carries no class information and does not explain its low PlantDoc accuracy. The frozen and zero-shot models score far above chance on the context alone (DINOv2-L \res{FDinoLContextAcc}\%, BioCLIP-2 \res{FBioContextAcc}\%, SigLIP2 zero-shot \res{FSigZsContextAcc}\%). The context holds the rest of the plant and unboxed leaves, which name the crop, in line with the crop recognition found in \cref{sec:results-crop}.
 
 \begin{table}[t]
   \centering
@@ -142,7 +155,7 @@ The plain probe loses \res{GBioProbeLabTwoK} lab points, so it misses the lab si
 
 \begin{table}[t]
   \centering
-  \caption{Claims and outcomes. Rules for (1) and (5) were fixed before the experiments.}
+  \caption{Claims and outcomes. Rules for (1), (1a--c) and (5) were fixed before the experiments.}
   \label{tab:verdicts}
   \small
   \begin{tabular}{@{}p{0.70\linewidth}c@{}}
@@ -150,6 +163,9 @@ The plain probe loses \res{GBioProbeLabTwoK} lab points, so it misses the lab si
     Claim & Holds \\
     \midrule
     (1) A class-specific lab background is the main shortcut & no \\
+    (1a) Field backgrounds cost the ResNet-50 at least 10 lab points & \res{FRuleOne} \\
+    (1b) Cropping PlantDoc photos to the leaves gains at least 10 points & \res{FRuleTwo} \\
+    (1c) PlantDoc context alone is a class cue for the ResNet-50 & \res{FRuleThree} \\
     \pprowtint (2) PlantDoc gains of DINOv2-L and SigLIP2 zero-shot hold on other field sets & no \\
     (3) The DINOv2-L PlantDoc gain is disease recognition & no \\
     \pprowtint (4) The 2026 tomato set is independent of PlantDoc & no \\

@@ -443,6 +443,27 @@ ResNet-50 on all four sets" for every row; report the within-crop decomposition 
 the validation-chosen C alongside C = 10. The main claim (PlantDoc gains do not predict gains on other field sets)
 is unchanged and is stronger: the biggest PlantDoc gain (DINOv2-L) is crop recognition only.
 
+## Notebook 15 results: field-side background test (2026-12-11, Kaggle T4, 3 seeds)
+
+Review item 8. PlantDoc's detection release gives leaf boxes for 2,562 of our 2,578 PlantDoc photos. Field
+backgrounds are the largest box-free rectangle of a PlantDoc photo (381 qualify); 2,000 lab leaves; 2,523 PlantDoc
+photos whose boxes all carry the photo's class; 8,733 box crops. Rules were fixed before the run (10-point threshold,
+as in notebook 02). Numbers from `results/15_changes.csv` and `results/15_rules.csv`:
+
+| Rule (ResNet-50, mean of 3 seeds) | Value | Holds |
+|---|---|---|
+| 1 Field background costs >= 10 lab points | 10.9 (interval 9.7 to 12.1) | yes, at the threshold |
+| 2 Box crops gain >= 10 PlantDoc points | +5.5 | no |
+| 3 Context alone >= 2x chance | 0.64x chance (2.3% vs 3.6%) | no |
+
+- A black background costs the same ResNet-50 11.1 points, so a field background is no worse than any unfamiliar one.
+  With the 3 augmentations the field-background cost is 2.6 points.
+- Leaf size is what breaks it: a half-size leaf on a field background gives 34.0% (-65.2), against -26.9 at half
+  size on its own lab background (augs model: -21.2 vs -3.9).
+- Frozen probes lose far more on field backgrounds than on black (DINOv2-L -40.8 vs -5.9; BioCLIP-2 -22.7 vs -10.3).
+- PlantDoc context alone gives 2.3% for the ResNet-50 (below chance) but 20.7-36.6% for the frozen and zero-shot
+  models: the surroundings name the crop for them, in line with the within-crop result of notebook 14.
+
 ## Gates for the pivot
 
 - **Diagnosis is a result** if one or two factors explain most of the drop (e.g. a colour/white-balance shift alone
