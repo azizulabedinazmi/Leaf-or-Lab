@@ -7,7 +7,7 @@
   Push in order (later notebooks read earlier notebooks' outputs via `kernel_sources`), wait for each to finish,
   watch for long queues, and pull result files into `kaggle/outputs/`. GPU notebooks start with
   `assert torch.cuda.is_available()` so they fail fast instead of silently running on CPU.
-- Kernels stay **private** until the project is finished (see RESEARCH_PLAN step 7).
+- Kernels are **public** (released 2026-12-10) and belong in the Kaggle collection https://www.kaggle.com/work/collections/19767487.
 - The same notebooks also run locally (VS Code, kernel `.venv`): a shared first cell detects Kaggle vs local.
   Manifests store paths relative to each dataset root.
 - Use `python -m uv` (the bare `uv` command is broken on this machine).
