@@ -14,7 +14,6 @@
 [![Paper draft](https://img.shields.io/badge/Paper-draft%20PDF-b31b1b)](paper/main.pdf)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/Docs%20%26%20figures-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs)
-[![Independent research](https://img.shields.io/badge/Type-Independent%20research-8A2BE2)](#15-independent-research-and-disclaimer)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--5269--6900-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-5269-6900)
 
 <img src="paper/figures/fig_field_gains.png" alt="Gain of each method over a PlantVillage-trained ResNet-50 on PlantDoc, apple, tomato and potato field photos; several lines cross zero" width="92%">
@@ -55,12 +54,12 @@ costs only **3.3 points**, so a class-specific lab background is not the main sh
 </div>
 
 > [!NOTE]
-> **Independent research, draft under revision.** A simulated peer review and an LLM council
+> **Draft under revision.** A simulated peer review and an LLM council
 > ([`paper/reviews/round1`](paper/reviews/round1)) asked for crop-matched PlantDoc scores, bootstrap intervals and a
 > stricter copy screen. Notebooks 13 and 14 add these, and the README and paper now use their numbers; a second review
 > round is still to come. Not
 > affiliated with the dataset owners, and **not an agronomic tool**. See
-> [Independent research and disclaimer](#15-independent-research-and-disclaimer).
+> [Disclaimer](#15-disclaimer).
 
 ## Table of contents
 
@@ -78,7 +77,7 @@ costs only **3.3 points**, so a class-specific lab background is not the main sh
 12. [Paper](#12-paper)
 13. [Citation](#13-citation)
 14. [License](#14-license)
-15. [Independent research and disclaimer](#15-independent-research-and-disclaimer)
+15. [Disclaimer](#15-disclaimer)
 
 ---
 
@@ -413,9 +412,9 @@ For the documentation and figures, the credit must include the name **"Azizul Ab
 the terms on their own pages (section 2). Some figures show example photos from them for illustration only. The Kaggle
 copies of the notebooks are published by Kaggle under Apache 2.0.
 
-## 15. Independent research and disclaimer
+## 15. Disclaimer
 
-- **Purpose.** Independent research by Azizul Abedin Azmi, not a commercial product or service.
+- **Purpose.** A personal research project by Azizul Abedin Azmi, not a commercial product or service.
 - **No affiliation.** Not affiliated with, sponsored or endorsed by the creators of PlantVillage, PlantDoc, Plant
   Pathology 2021, the Pakistan tomato or Tanzania potato datasets, or by Kaggle.
 - **Data.** No dataset images are redistributed here. The example figures are for illustration only.
