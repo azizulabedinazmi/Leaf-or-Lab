@@ -11,7 +11,7 @@
 [![timm](https://img.shields.io/badge/timm%20%2B%20open__clip-ResNet%20%7C%20DINOv2%20%7C%20SigLIP2%20%7C%20BioCLIP--2-FFB000)](https://github.com/huggingface/pytorch-image-models)
 [![Kaggle notebooks](https://img.shields.io/badge/Kaggle-Notebooks%20(T4%20runs)-20BEFF?logo=kaggle&logoColor=white)](#6-notebooks)
 [![Dataset](https://img.shields.io/badge/Dataset-PlantVillage-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/abdallahalidev/plantvillage-dataset)
-[![Paper draft](https://img.shields.io/badge/Paper-draft%20PDF-b31b1b)](paper/main.pdf)
+[![Paper draft](https://img.shields.io/badge/Paper-draft%20PDF-b31b1b)](Leaf-or-Lab-Paper.pdf)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/Docs%20%26%20figures-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--5269--6900-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-5269-6900)
@@ -339,7 +339,8 @@ Leaf-or-Lab/
 ├── notebooks/            # every experiment, executed, with outputs
 ├── kaggle/kernels/       # Kaggle settings (kernel-metadata.json) for each notebook
 ├── results/              # result tables (CSV), figures and Kaggle logs
-├── paper/                # LaTeX paper draft, generated numbers and tables, figures, reviews
+├── Leaf-or-Lab-Paper.pdf # The paper (draft PDF)
+├── paper/                # LaTeX source, generated numbers and tables, figures, reviews
 ├── docs/                 # related work and the discoverability plan
 ├── RESEARCH_PLAN.md      # studies, go/no-go gates and the running log of results
 ├── CITATION.cff          # "Cite this repository" metadata
@@ -367,7 +368,7 @@ Leaf-or-Lab/
 ## 12. Paper
 
 *One Field Set Is Not Enough: Lab-to-Field Conclusions for PlantVillage Models Change with the Test Set.* Draft in
-[`paper/`](paper) (LaTeX, [PDF](paper/main.pdf)). Every number in it is written by
+[`paper/`](paper) (LaTeX, [PDF](Leaf-or-Lab-Paper.pdf)). Every number in it is written by
 [notebook 80](notebooks/80_paper_exports.ipynb) from the result tables; none is typed by hand.
 
 ## 13. Citation
